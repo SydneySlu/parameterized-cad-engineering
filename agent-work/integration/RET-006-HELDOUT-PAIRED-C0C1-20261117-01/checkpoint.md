@@ -2,6 +2,7 @@
 
 - Task: `RET-006-HELDOUT-PAIRED-C0C1-20261117-01`
 - Status: `review` (scope-preparation draft; not accepted/frozen, no implementation or execution approval)
+- Scope-preparation commit: `221a3359cecea22f619ad4394cd7432043ae4ccc`
 - Base: `main`/`origin/main` `d4cd61ac5cc890d5f6bea1d1e46d52e812b67736`
 - Working branch: `codex/RET-006-HELDOUT-C0C1-SCOPE`
 - Worktree: shared repository `/Users/syd/Desktop/参数化 cad 工程辅助设计`

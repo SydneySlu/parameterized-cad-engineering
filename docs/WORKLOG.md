@@ -3650,3 +3650,4 @@ commit=待提交
 - hashes：inputs=`a4cec11482c13e29cd00a1fcae24b6a939c2dc9eafb9cff86e26f01c1cda7840`；labels=`661701ffc4dcef3a362e3361847eadf84c0723136ec47137322094d2062f0e19`；prompt=`18cc180fca975da89ed01e10b750ecf023cf800a30e84f99664191ede2faafe9`；contract=`6e7c6022325273cedb5a0ba637c6165fd4237b16f63e362bb6844c5029a11d66`；RET-002 config=`424322f51da78df2a154043d284d307ae285c7d2a2cb659f5517a6ecb847cfc5`；RET-001 manifest=`b7b6c737ec19986d005f3a2df3904929b1e05bb85d0efc35e6110112b2e7f297`。
 - 边界/状态：本轮仅准备并核验 scope；未实现 profile/runner，未创建 batch/ledger，未跑 formal preflight，未读凭据或 `.env`，未访问网络/模型，未运行 CAD/STEP，未读取历史 raw 正文；`FORMAL_EVALUATION_ALLOWED=False` 保持。状态 `review`，待独立只读复核和负责人接受 exact committed scope/hash。
 - 下一步：先完成独立复核；若通过，再由负责人接受 exact scope/hash。之后实现 RET-006 专用 profile/runner 并做离线验证；formal preflight 与真实请求批准仍是后续独立 gates。
+- 提交：scope-preparation commit `221a335`；本轮仅本地分支提交，未 push/merge。
