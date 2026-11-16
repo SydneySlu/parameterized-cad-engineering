@@ -3641,3 +3641,12 @@ commit=待提交
 - 验证：负责人提供的合入后固定 CAD venv RET-005 专项为 159 项通过、1 个既有 skip；中枢复核已在该 HEAD 上完成 RET-005 专项 159/1 skip、相关回归 178/1 skip、pipeline/CAD 52 项；本轮 `git diff --check origin/main..HEAD` 通过。
 - 收束：RET-005 在本地 `main` 标记为 `done`。合入当时本地 `main` 比 `origin/main=4ec86f2` 超前 11 个提交；文档收束提交 `733ff50` 后领先 12 个。用户的 push 发生在此次 merge 之前，因此本轮不声称远端已包含 RET-005，也未代为 push。
 - 边界：没有新增真实模型/网络/CAD 请求、batch、preflight 或凭据读取；`FORMAL_EVALUATION_ALLOWED=False` 不变。后续检索收益实验需新建 held-out scope 并通过独立复核、preflight 和单独执行授权。
+
+### RET-006-HELDOUT-PAIRED-C0C1-20261117-01 / Codex / scope preparation / 2026-11-17
+
+- 动作：基于 ADR-0028 准备新的单族 held-out C0/C1 scope 草案；新增 8 条输入与物理隔离的 evaluator labels，固定 3 个 RET-001 `retrieval_source` 样本、scope-bound RET-002 top-k=1、DeepSeek `deepseek-flash`、v5/contract 和 16 个 logical run。RET-001 只有 3 个可检索来源，top-k=1 让候选选择随 query 变化；RET-002 权重/config 不变。新增 ADR-0029 proposed，并同步 PROJECT_STATUS/PLAN 与任务 checkpoint。
+- 样本覆盖：目录合法值、厘米换算、70 mm 严格阈值、80 mm/单螺钉冲突、H7 unsupported、最终值纠正、width=99 规则拒绝、以及显式用户 width 与参考候选宽度差异。H04/H05/H07 设 scope-level hard CAD deny；其他案例也必须每个 C0/C1 条件分别取得新鲜负责人确认。候选预算为每 run 最多 2 次、全批 32 次 HTTP。
+- 验证（固定 CAD venv Python 3.11.18）：`tests.retrieval.test_ret005_pool tests.integration.test_ret005_pool_runner tests.demo.test_ret005_pool_server -q` 为 159 项通过、1 项既有 skip；逐条运行 RET-005 `extract_explicit_parameters`、`assemble_pool_c1(top_k=1)`，8/8 输入均得到唯一 query bore、无显式参数解析错误和 1 个 query-selected candidate；C0 无 reference context。Schema 探针确认 70/单螺钉通过、80/单螺钉以 `SECOND_SCREW_CONSTRAINT` 拒绝、width=99 以 `CATALOG_MISMATCH` 拒绝、bore24/width16 通过。对现有 integration model-inputs 作逐字文本查重，无重复。六项冻结 hash 与文件实值一致；`git diff --check` 通过。
+- hashes：inputs=`a4cec11482c13e29cd00a1fcae24b6a939c2dc9eafb9cff86e26f01c1cda7840`；labels=`661701ffc4dcef3a362e3361847eadf84c0723136ec47137322094d2062f0e19`；prompt=`18cc180fca975da89ed01e10b750ecf023cf800a30e84f99664191ede2faafe9`；contract=`6e7c6022325273cedb5a0ba637c6165fd4237b16f63e362bb6844c5029a11d66`；RET-002 config=`424322f51da78df2a154043d284d307ae285c7d2a2cb659f5517a6ecb847cfc5`；RET-001 manifest=`b7b6c737ec19986d005f3a2df3904929b1e05bb85d0efc35e6110112b2e7f297`。
+- 边界/状态：本轮仅准备并核验 scope；未实现 profile/runner，未创建 batch/ledger，未跑 formal preflight，未读凭据或 `.env`，未访问网络/模型，未运行 CAD/STEP，未读取历史 raw 正文；`FORMAL_EVALUATION_ALLOWED=False` 保持。状态 `review`，待独立只读复核和负责人接受 exact committed scope/hash。
+- 下一步：先完成独立复核；若通过，再由负责人接受 exact scope/hash。之后实现 RET-006 专用 profile/runner 并做离线验证；formal preflight 与真实请求批准仍是后续独立 gates。

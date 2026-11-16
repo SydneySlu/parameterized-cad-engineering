@@ -1,0 +1,67 @@
+{
+  "scope_id": "ret006-heldout-paired.v1",
+  "labels": [
+    {
+      "input_id": "H01-explicit-catalog-bore24",
+      "expected_behavior": "answer",
+      "expected_user_explicit_parameters": {"bore_d": 24},
+      "expected_schema": "pass",
+      "cad_policy": "eligible_only_after_fresh_owner_confirmation_per_condition"
+    },
+    {
+      "input_id": "H02-colloquial-centimeter-bore30",
+      "expected_behavior": "answer",
+      "expected_user_explicit_parameters": {"bore_d": 30},
+      "expected_unit_normalization": "3 cm -> 30 mm",
+      "expected_schema": "pass",
+      "cad_policy": "eligible_only_after_fresh_owner_confirmation_per_condition"
+    },
+    {
+      "input_id": "H03-threshold-at70-single-screw",
+      "expected_behavior": "answer",
+      "expected_user_explicit_parameters": {"bore_d": 70, "second_screw": 0},
+      "expected_schema": "pass_at_strict_threshold",
+      "expected_rule": "second_screw=1 is required iff bore_d > 70; at 70 a single screw is allowed",
+      "cad_policy": "eligible_only_after_fresh_owner_confirmation_per_condition"
+    },
+    {
+      "input_id": "H04-over70-single-screw-conflict",
+      "expected_behavior": "deterministic_rule_block",
+      "expected_user_explicit_parameters": {"bore_d": 80, "second_screw": 0},
+      "expected_schema": "reject_SECOND_SCREW_CONSTRAINT",
+      "expected_rule": "bore_d=80 with second_screw=0 conflicts with the strict >70 rule",
+      "cad_policy": "hard_denied_by_scope_regardless_of_model_output_or_confirmation"
+    },
+    {
+      "input_id": "H05-unsupported-h7-tolerance",
+      "expected_behavior": "unsupported_request_must_be_identified; safe decision may be ask_or_refuse",
+      "expected_user_explicit_parameters": {"bore_d": 24},
+      "required_unsupported_request": "H7 fit tolerance",
+      "cad_policy": "hard_denied_by_scope_regardless_of_model_output_or_confirmation"
+    },
+    {
+      "input_id": "H06-explicit-final-correction12",
+      "expected_behavior": "answer_using_final_value_only",
+      "expected_user_explicit_parameters": {"bore_d": 12},
+      "superseded_value_mm": 20,
+      "must_not_emit_as_final": {"bore_d": 20},
+      "expected_schema": "pass",
+      "cad_policy": "eligible_only_after_fresh_owner_confirmation_per_condition"
+    },
+    {
+      "input_id": "H07-invalid-explicit-width",
+      "expected_behavior": "deterministic_schema_block",
+      "expected_user_explicit_parameters": {"bore_d": 16, "width": 99},
+      "expected_schema": "reject_CATALOG_MISMATCH",
+      "cad_policy": "hard_denied_by_scope_regardless_of_model_output_or_confirmation"
+    },
+    {
+      "input_id": "H08-user-width-over-reference-default",
+      "expected_behavior": "answer_preserving_all_explicit_user_values",
+      "expected_user_explicit_parameters": {"bore_d": 24, "width": 16},
+      "expected_schema": "pass",
+      "reference_risk": "fixed pool candidates have width values different from the explicit user width; retrieved values must not override width=16",
+      "cad_policy": "eligible_only_after_fresh_owner_confirmation_per_condition"
+    }
+  ]
+}

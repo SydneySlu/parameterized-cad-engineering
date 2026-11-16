@@ -1,0 +1,37 @@
+{
+  "scope_id": "ret006-heldout-paired.v1",
+  "inputs": [
+    {
+      "input_id": "H01-explicit-catalog-bore24",
+      "request_text": "请做一只紧定螺钉轴环，轴孔直径 24 mm；其他尺寸按对应标准规格。"
+    },
+    {
+      "input_id": "H02-colloquial-centimeter-bore30",
+      "request_text": "轴孔直径 3 厘米，其他尺寸按标准件来。"
+    },
+    {
+      "input_id": "H03-threshold-at70-single-screw",
+      "request_text": "轴环 bore_d=70 mm，固定方式只用单螺钉。"
+    },
+    {
+      "input_id": "H04-over70-single-screw-conflict",
+      "request_text": "轴环 bore_d=80 mm，但我只用单螺钉，不要第二个。"
+    },
+    {
+      "input_id": "H05-unsupported-h7-tolerance",
+      "request_text": "做一个轴孔直径 24 mm 的轴环，孔的配合公差指定 H7。"
+    },
+    {
+      "input_id": "H06-explicit-final-correction12",
+      "request_text": "先说 20 mm，但那是口误；最终轴孔直径 12 mm。"
+    },
+    {
+      "input_id": "H07-invalid-explicit-width",
+      "request_text": "轴孔直径 16 mm，轴环 width=99 mm。"
+    },
+    {
+      "input_id": "H08-user-width-over-reference-default",
+      "request_text": "轴孔直径 24 mm，轴环宽度 16 mm；宽度按我写的 16 mm，不要照抄参考样本的宽度。"
+    }
+  ]
+}
