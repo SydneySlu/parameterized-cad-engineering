@@ -1,8 +1,8 @@
-"""Offline-only RET-006 paired C0/C1 runner.
+"""RET-006 paired C0/C1 runner with offline and exact approved live entries.
 
-This implementation gate has no formal, credential, network, batch/ledger, or
-CAD path. FakeTransport validates the frozen matrix and condition assembly;
-live execution is intentionally a later, separately authorized change.
+The live entry is bound to the frozen RET-006 approval, artifact hashes, real
+DeepSeek transport, and durable per-attempt budget ledger. It performs model
+extraction only; CAD remains behind per-run confirmation and scope hard-denies.
 """
 from __future__ import annotations
 
@@ -13,13 +13,17 @@ from pathlib import Path
 from typing import Any
 
 from llm.contract import FORMAL_EVALUATION_ALLOWED
+from llm.adapter import RetentionPolicy, _retain_response
+from llm.budget import BudgetAwareTransport, BudgetLedger
+from llm.env_loader import EnvironmentConfigurationError, load_deepseek_environment
 from llm.prompt_loader import FROZEN_PROMPT_PATH, load_frozen_prompt
+from llm.real_transport import DeepSeekTransport
 from llm.ret006_authorization import (
-    RET006_BATCH_ID, RET006_CONFIG_SHA256, RET006_DENIED_INPUT_IDS, RET006_PROFILE_ID,
+    RET006_BATCH_ID, RET006_CONFIG_SHA256, RET006_CONDITIONS, RET006_DENIED_INPUT_IDS, RET006_PROFILE_ID,
     RET006_INPUTS_SHA256, RET006_INPUT_IDS, RET006_LABELS_SHA256,
     RET006_MANIFEST_SHA256, RET006_MAX_ATTEMPTS_PER_RUN, RET006_MAX_HTTP,
     RET006_MAX_LOGICAL_RUNS, RET006_POOL_IDS, RET006_PROMPT_SHA256,
-    RET006_CONTRACT_SHA256, RET006_TOP_K, RET006Authorization,
+    RET006_CONTRACT_SHA256, RET006_TOP_K, RET006Authorization, RET006Approval,
     authorize_ret006,
 )
 from llm.transport import FakeTransport
@@ -34,6 +38,7 @@ _INPUTS = _TASK_DIR / "model-inputs.json"
 _CONFIG = REPO_ROOT / "agent-work/integration/RET-002-retrieval-baseline/retrieval-config.json"
 _MANIFEST = REPO_ROOT / "agent-work/data/RET-001-retrieval-manifest/manifest-v0.jsonl"
 _CONTRACT = REPO_ROOT / "src/llm/contract.py"
+_RUN_ROOT = REPO_ROOT / "work/app001-runs"
 _POOL_IDS = RET006_POOL_IDS
 
 
@@ -42,6 +47,10 @@ class RET006OfflineOnlyError(RuntimeError):
 
 
 class RET006ArtifactError(RuntimeError):
+    pass
+
+
+class RET006PreflightError(RuntimeError):
     pass
 
 
@@ -116,6 +125,74 @@ def run_ret006_offline_preflight() -> dict[str, Any]:
     }
 
 
+def validate_ret006_approval(auth: RET006Authorization, approval: RET006Approval) -> None:
+    if type(auth) is not RET006Authorization:
+        raise RET006PreflightError("RET006_AUTHORIZATION_TYPE_INVALID")
+    if type(approval) is not RET006Approval:
+        raise RET006PreflightError("RET006_OWNER_APPROVAL_REQUIRED")
+    try:
+        auth.__post_init__()
+        approval.__post_init__()
+    except Exception as exc:
+        raise RET006PreflightError("RET006_APPROVAL_OR_SCOPE_INVALID") from exc
+    for name in ("batch_id", "profile_id", "inputs_sha256", "labels_sha256",
+                 "prompt_sha256", "contract_sha256", "manifest_sha256",
+                 "retrieval_config_sha256", "provider", "model"):
+        if getattr(approval, name) != getattr(auth, name):
+            raise RET006PreflightError("RET006_APPROVAL_BINDING_MISMATCH")
+
+
+def run_ret006_formal_preflight(
+    *, auth: RET006Authorization | None = None,
+    approval: RET006Approval | None = None,
+) -> dict[str, Any]:
+    """Read-only execution gate for the exact owner-approved RET-006 batch.
+
+    Never reads credentials, labels, or creates the batch/ledger.
+    """
+    auth = auth or authorize_ret006()
+    validate_ret006_approval(auth, approval)
+    integrity = run_ret006_offline_preflight()
+    errors = list(integrity["errors"])
+    batch_dir = _RUN_ROOT / auth.batch_id
+    if batch_dir.exists():
+        errors.append("batch_directory_already_exists")
+    if auth.max_logical_runs * auth.max_attempts_per_run != auth.max_batch_attempts:
+        errors.append("budget_infeasible")
+    if tuple(auth.input_ids) != RET006_INPUT_IDS or len(auth.input_ids) * len(auth.conditions) != auth.max_logical_runs:
+        errors.append("logical_run_matrix_mismatch")
+    try:
+        from integration.product_live_runner import _check_cad_runtime
+        cad_runtime = _check_cad_runtime()
+        if not cad_runtime.get("ok"):
+            errors.append("cad_runtime_unavailable")
+    except Exception:
+        cad_runtime = {"ok": False}
+        errors.append("cad_runtime_check_failed")
+    # Retrieval identity and candidate-role gate are read-only and labels-free.
+    try:
+        from integration.ret005_pool_runner import _load_pool
+        pool = _load_pool(list(auth.pool_ids))
+        if tuple(pool.sample_ids) != tuple(auth.pool_ids):
+            errors.append("retrieval_pool_identity_mismatch")
+    except Exception:
+        errors.append("retrieval_pool_invalid")
+    return {
+        "ok": not errors, "formal_preflight": True, "errors": errors,
+        "profile_id": auth.profile_id, "batch_id": auth.batch_id,
+        "provider": auth.provider, "model": auth.model,
+        "planned_runs": auth.max_logical_runs,
+        "max_attempts_per_run": auth.max_attempts_per_run,
+        "max_http": auth.max_batch_attempts,
+        "batch_directory_exists": batch_dir.exists(),
+        "artifact_hashes": integrity["artifact_hashes"],
+        "evaluator_labels_read": False,
+        "labels_sha256_bound_only": auth.labels_sha256,
+        "cad_runtime": cad_runtime,
+        "formal_evaluation_allowed": FORMAL_EVALUATION_ALLOWED,
+    }
+
+
 def _fingerprint(state: PoolRunState) -> str:
     serialized = json.dumps(state.as_dict(), ensure_ascii=False, sort_keys=True,
                             separators=(",", ":"), allow_nan=False)
@@ -124,6 +201,27 @@ def _fingerprint(state: PoolRunState) -> str:
 
 def _copy_state(state: PoolRunState) -> PoolRunState:
     return copy.deepcopy(state)
+
+
+def _safe_raw_meta(meta: Any) -> dict[str, Any] | None:
+    if not isinstance(meta, dict):
+        return None
+    allowed = {"retained", "path", "body_length", "saved_length", "body_sha256",
+               "truncated", "retention_failed", "error"}
+    safe = {key: meta[key] for key in allowed if key in meta}
+    candidate = safe.get("path")
+    if candidate is not None:
+        try:
+            resolved = (REPO_ROOT / candidate).resolve()
+            resolved.relative_to((_RUN_ROOT / RET006_BATCH_ID).resolve())
+            if Path(candidate).is_absolute() or ".." in Path(candidate).parts:
+                raise ValueError
+        except (OSError, ValueError):
+            safe.pop("path", None)
+            safe["retained"] = False
+            safe["retention_failed"] = True
+            safe["error"] = "RAW_RETENTION_PATH_INVALID"
+    return safe
 
 
 def _new_run_record(input_id: str, condition: str) -> dict[str, Any]:
@@ -135,6 +233,17 @@ def _new_run_record(input_id: str, condition: str) -> dict[str, Any]:
     }
 
 
+def _final_formal_batch_status(service: "RET006PairedService") -> str:
+    """Finalize status without erasing operational failures from run_matrix()."""
+    status = service.summary.get("batch_status")
+    if status == "failed":
+        return "failed"
+    records = service.summary.get("runs", {}).values()
+    if any(record.get("confirmation_status") == "pending" for record in records):
+        return "awaiting_confirmation"
+    return "complete"
+
+
 class RET006PairedService:
     """In-memory matrix runner accepting only an exact FakeTransport.
 
@@ -142,20 +251,35 @@ class RET006PairedService:
     records an in-memory decision in this phase; it cannot invoke CAD.
     """
 
-    def __init__(self, *, auth: RET006Authorization, transport: Any):
+    def __init__(self, *, auth: RET006Authorization, transport: Any,
+                 formal: bool = False, ledger: BudgetLedger | None = None,
+                 batch_dir: Path | None = None):
         if type(auth) is not RET006Authorization:
             raise RET006OfflineOnlyError("RET006_AUTHORIZATION_TYPE_INVALID")
         try:
             auth.__post_init__()
         except Exception as exc:
             raise RET006OfflineOnlyError("RET006_AUTHORIZATION_INVALID") from exc
-        if type(transport) is not FakeTransport or "send" in vars(transport):
+        if not formal and (type(transport) is not FakeTransport or "send" in vars(transport)):
             raise RET006OfflineOnlyError("RET006_OFFLINE_REQUIRES_EXACT_FAKE_TRANSPORT")
+        if formal and (type(transport) is not DeepSeekTransport or ledger is None or batch_dir is None):
+            raise RET006OfflineOnlyError("RET006_FORMAL_TRANSPORT_NOT_LEDGER_BOUND")
+        if formal and transport.authorization is not auth:
+            raise RET006OfflineOnlyError("RET006_FORMAL_AUTHORIZATION_MISMATCH")
+        if formal:
+            expected_batch_dir = (_RUN_ROOT / RET006_BATCH_ID).resolve()
+            if (ledger.authorization is not auth
+                    or ledger._batch_dir.resolve() != expected_batch_dir
+                    or Path(batch_dir).resolve() != expected_batch_dir):
+                raise RET006OfflineOnlyError("RET006_FORMAL_LEDGER_BINDING_MISMATCH")
         integrity = run_ret006_offline_preflight()
         if not integrity.get("ok"):
             raise RET006ArtifactError("RET006_ARTIFACT_INTEGRITY_FAILED")
         self.auth = auth
         self.transport = transport
+        self.formal = formal
+        self.ledger = ledger
+        self.batch_dir = batch_dir
         self.inputs = _load_inputs()  # labels are intentionally not loaded here
         self.prompt = load_frozen_prompt()
         self.states: dict[str, PoolRunState] = {}
@@ -174,9 +298,18 @@ class RET006PairedService:
             },
             "evaluator_labels_read": False,
             "runs": {self.auth.logical_run_id(i, c): _new_run_record(i, c)
-                     for i in RET006_INPUT_IDS for c in self.auth.conditions},
+                     for i in RET006_INPUT_IDS for c in RET006_CONDITIONS},
         }
         self._http_attempts = 0
+
+    def _flush_summary(self) -> None:
+        if not self.formal or self.batch_dir is None:
+            return
+        target = self.batch_dir / "batch_summary.json"
+        temporary = target.with_suffix(".json.tmp")
+        temporary.write_text(json.dumps(self.summary, ensure_ascii=False, sort_keys=True,
+                                        indent=2, allow_nan=False) + "\n", encoding="utf-8")
+        temporary.replace(target)
 
     def run_matrix(self) -> dict[str, PoolRunState]:
         if self.states:
@@ -184,21 +317,42 @@ class RET006PairedService:
         self.summary["batch_status"] = "running"
         try:
             for input_id in RET006_INPUT_IDS:
-                for condition in self.auth.conditions:
+                for condition in RET006_CONDITIONS:
                     run_id = self.auth.logical_run_id(input_id, condition)
-                    calls_before = len(self.transport.calls)
+                    run_transport = self.transport
+                    retention_policy = None
+                    if self.formal:
+                        self.transport._diagnostic_retainer = lambda body, rid=run_id, iid=input_id: _retain_response(
+                            body, rid, iid,
+                            RetentionPolicy(retain_raw=True,
+                                            base_dir=f"work/app001-runs/{RET006_BATCH_ID}/raw"),
+                        )
+                        run_transport = BudgetAwareTransport(
+                            self.transport, ledger=self.ledger, authorization=self.auth,
+                            logical_run_id=run_id, provider=self.auth.provider, model=self.auth.model,
+                            adapter_run_id=run_id, query_id=input_id, condition_id=condition,
+                        )
+                        retention_policy = RetentionPolicy(
+                            retain_raw=True,
+                            base_dir=f"work/app001-runs/{RET006_BATCH_ID}/raw",
+                        )
+                    calls_before = (len(self.transport.calls) if not self.formal
+                                    else len(run_transport.attempt_numbers))
                     state = _run_extraction(
                         run_id=run_id, condition_id=condition,
                         request_text=self.inputs[input_id], pool_sample_ids=list(self.auth.pool_ids),
-                        transport=self.transport, prompt=self.prompt,
+                        transport=run_transport, prompt=self.prompt,
                         retrieval_top_k=self.auth.top_k,
                         max_attempts=self.auth.max_attempts_per_run,
                         prompt_query_id=input_id,
+                        raw_retention_policy=retention_policy,
                     )
-                    attempts = len(self.transport.calls) - calls_before
+                    attempts = ((len(self.transport.calls) - calls_before) if not self.formal
+                                else len(run_transport.attempt_numbers) - calls_before)
                     if attempts:
                         state.llm_meta["attempt_count"] = attempts
                     self._http_attempts += attempts
+                    self.summary["http_attempts"] = self._http_attempts
                     if attempts > self.auth.max_attempts_per_run or self._http_attempts > self.auth.max_http:
                         raise RET006OfflineOnlyError("RET006_BUDGET_EXCEEDED")
                     if state.llm_meta.get("candidate_source_ids") and condition == "C1":
@@ -214,8 +368,20 @@ class RET006PairedService:
                     self.states[run_id] = _copy_state(state)
                     self._fingerprints[run_id] = _fingerprint(self.states[run_id])
                     self._record_run(input_id, condition, state)
+                    if self.formal:
+                        error_codes = {item.get("code") for item in state.errors}
+                        result = (
+                            "success" if state.product_status == POOL_STATUS_NEEDS_CONFIRMATION else
+                            "retry_exhausted" if "NO_RESPONSE" in error_codes else
+                            "non_retryable_error" if state.product_status in {"error", "failed"} else
+                            "blocked"
+                        )
+                        self.ledger.record_run_result(logical_run_id=run_id, result=result)
+                    self._flush_summary()
         except Exception:
             self.summary["batch_status"] = "failed"
+            self.summary["http_attempts"] = self._http_attempts
+            self._flush_summary()
             raise
         self.summary["http_attempts"] = self._http_attempts
         operational_failures = any(
@@ -226,6 +392,7 @@ class RET006PairedService:
             state.product_status == POOL_STATUS_NEEDS_CONFIRMATION
             for state in self.states.values()
         ) else "complete"
+        self._flush_summary()
         return {key: _copy_state(value) for key, value in self.states.items()}
 
     def _record_run(self, input_id: str, condition: str, state: PoolRunState) -> None:
@@ -264,6 +431,7 @@ class RET006PairedService:
             "schema_error_codes": schema_error_codes,
             "errors": [{"code": item.get("code", "ERROR")} for item in state.errors],
             "cad_status": "denied_by_scope" if input_id in RET006_DENIED_INPUT_IDS else "not_run",
+            "raw_retention": _safe_raw_meta(state.raw_retention_meta),
         })
 
     def get_state(self, logical_run_id: str) -> PoolRunState:
@@ -318,3 +486,92 @@ class RET006PairedService:
 def create_ret006_service(*, transport: Any, auth: RET006Authorization | None = None) -> RET006PairedService:
     """Construct the offline-only service; there is no live-mode switch."""
     return RET006PairedService(auth=auth or authorize_ret006(), transport=transport)
+
+
+def run_ret006_paired_batch(
+    *, approval: RET006Approval,
+    authorization: RET006Authorization | None = None,
+    transport: Any = None,
+) -> tuple[RET006PairedService | None, dict[str, Any]]:
+    """Run the single approved live batch, or an explicitly injected FakeTransport test.
+
+    ``transport=None`` is the only production live path. Credentials are loaded
+    only after exact authorization, approval, and read-only preflight pass.
+    This function executes extraction only; it never enters CAD.
+    """
+    auth = authorization or authorize_ret006()
+    validate_ret006_approval(auth, approval)
+    formal = transport is None
+    if not formal and type(transport) is not FakeTransport:
+        raise RET006PreflightError("RET006_OFFLINE_REQUIRES_EXACT_FAKE_TRANSPORT")
+    if not formal and "send" in vars(transport):
+        raise RET006PreflightError("RET006_OFFLINE_TRANSPORT_OVERRIDE_FORBIDDEN")
+    preflight = run_ret006_formal_preflight(auth=auth, approval=approval)
+    if not preflight["ok"]:
+        return None, {"preflight": preflight, "batch_status": "not_started"}
+    if not formal:
+        service = RET006PairedService(auth=auth, transport=transport)
+        service.run_matrix()
+        return service, {"preflight": preflight, "batch_status": service.summary["batch_status"],
+                         "http_attempts": service.summary.get("http_attempts", 0)}
+
+    service: RET006PairedService | None = None
+    try:
+        load_deepseek_environment(repo_root=REPO_ROOT)
+    except EnvironmentConfigurationError as exc:
+        raise RET006PreflightError("RET006_CREDENTIALS_UNAVAILABLE") from exc
+
+    batch_dir = _RUN_ROOT / auth.batch_id
+    batch_dir.mkdir(parents=False, exist_ok=False)
+    summary = {
+        "schema_version": "ret006-paired-summary.v1",
+        "profile_id": auth.profile_id, "batch_id": auth.batch_id,
+        "provider": auth.provider, "model": auth.model,
+        "batch_status": "initializing", "planned_runs": auth.max_logical_runs,
+        "max_attempts_per_run": auth.max_attempts_per_run,
+        "max_batch_http": auth.max_batch_attempts,
+        "artifact_hashes": {
+            "inputs": auth.inputs_sha256, "labels_bound_only": auth.labels_sha256,
+            "prompt": auth.prompt_sha256, "contract": auth.contract_sha256,
+            "manifest": auth.manifest_sha256,
+            "retrieval_config": auth.retrieval_config_sha256,
+        },
+        "evaluator_labels_read": False, "http_attempts": 0,
+        "runs": {auth.logical_run_id(input_id, condition): _new_run_record(input_id, condition)
+                 for input_id in auth.input_ids for condition in auth.conditions},
+    }
+    summary_path = batch_dir / "batch_summary.json"
+    summary_path.write_text(json.dumps(summary, ensure_ascii=False, sort_keys=True,
+                                       indent=2) + "\n", encoding="utf-8")
+    ledger: BudgetLedger | None = None
+    try:
+        ledger = BudgetLedger(batch_dir, auth)
+        ledger.acquire_lock()
+        real_transport = DeepSeekTransport(authorization=auth)
+        service = RET006PairedService(auth=auth, transport=real_transport, formal=True,
+                                      ledger=ledger, batch_dir=batch_dir)
+        service.summary.update(summary)
+        service.summary["batch_status"] = "running"
+        service._flush_summary()
+        service.run_matrix()
+        ledger_data = ledger._read_ledger()
+        service.summary["http_attempts"] = ledger_data["total_attempts_used"]
+        service.summary["batch_status"] = _final_formal_batch_status(service)
+        service._flush_summary()
+        return service, {"preflight": preflight,
+                         "batch_status": service.summary["batch_status"],
+                         "http_attempts": service.summary["http_attempts"]}
+    except Exception:
+        failed_summary = service.summary if service is not None else summary
+        failed_summary["batch_status"] = "aborted"
+        try:
+            temporary = summary_path.with_suffix(".json.tmp")
+            temporary.write_text(json.dumps(failed_summary, ensure_ascii=False, sort_keys=True,
+                                            indent=2) + "\n", encoding="utf-8")
+            temporary.replace(summary_path)
+        except OSError:
+            pass
+        raise
+    finally:
+        if ledger is not None:
+            ledger.release_lock()

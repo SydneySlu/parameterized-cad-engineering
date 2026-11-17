@@ -1,7 +1,7 @@
 # RET-006 held-out paired C0/C1 — checkpoint
 
 - Task: `RET-006-HELDOUT-PAIRED-C0C1-20261117-01`
-- Status: `review` (implementation independently reviewed and owner-accepted; read-only formal preflight passed; separate live-request approval still required)
+- Status: `review` (RET-006 live entry implemented; current implementation candidate requires independent read-only review and owner acceptance of this exact implementation hash before live execution)
 - Owner scope acceptance: `e8c2338868fa464b3681e214e907d88259b8d051` (2026-11-17)
 - Implementation commit: `5d5b72b` (`feat: add RET-006 offline paired runner [RET-006]`)
 - Initial scope-preparation commits: `221a3359cecea22f619ad4394cd7432043ae4ccc`, `cfdc26d5d6e4cc50f6080818777d4452afc309c2`
@@ -85,4 +85,31 @@ Current exact artifact hashes:
 - The existing `run_ret006_offline_preflight()` helper itself remains an artifact integrity probe and reports `formal_preflight=false`; the formal result above is the combined read-only gate check, including canonical batch-directory, budget, retrieval identity, and CAD-runtime checks. This distinction is intentional.
 - No labels were opened by the runner; labels were hash-verified separately. No credentials were read, network/model called, batch/ledger/directory created, or CAD/STEP operation run. `FORMAL_EVALUATION_ALLOWED=False` remains unchanged.
 - A first ad hoc probe attempt used a nonexistent `ReferencePool.display_entries()` method and exited before producing results; it had no side effects. The corrected probe used the pool's validated candidate record and passed all checks.
-- Next gate: obtain a separate explicit owner approval for the exact live batch, provider/model, 16 logical runs, 32 HTTP cap, and credential/network use. Preflight pass does not itself authorize requests.
+- At the time of the preflight record, the live-execution approval was still outstanding. The owner has since explicitly granted the exact approval; see “Live execution approval and implementation blocker” below.
+
+## Live execution approval and implementation blocker
+
+- Owner explicitly approved batch `ret006-heldout-paired-20261117-01`, DeepSeek `deepseek-flash`, 16 logical runs (8 inputs × C0/C1), at most 2 attempts per run / 32 HTTP total, and reading configured credentials plus sending real requests.
+- Execution has not started. `RET006PairedService` still requires exact `FakeTransport`; `create_ret006_service()` is explicitly offline-only, and no RET-006 formal batch runner/approval-bound real transport path exists. The RET-004 live runner is bound to another profile, inputs, and batch and cannot be reused for this authorization.
+- Do not bypass the profile by injecting a transport or calling lower-level providers. A RET-006-specific live entry must be implemented, budget-ledger-bound, tested, and independently reviewed before the approved live calls. The already completed preflight covered the current reviewed implementation; it must be repeated after any execution-path code change.
+- The current approval covers model requests for this exact batch and budget. Any eligible CAD run still requires a fresh, per-condition/run owner confirmation after reviewing that run's extracted result; H04/H05/H07 remain permanently CAD-denied by scope.
+- No credentials read, network/model request sent, batch/ledger created, or CAD/STEP run during the attempted transition. `FORMAL_EVALUATION_ALLOWED=False` remains unchanged.
+
+## RET-006 live entry and post-implementation formal preflight
+
+- Implementation candidate: RET-006 authorization now implements the common formal authorization contract while retaining the exact profile values; a separate approval record binds the already owner-approved batch/model/scope/16 runs/2 attempts/32 HTTP/credential-network permission. The explicit batch entry checks approval and read-only preflight before credential loading, then uses exact `DeepSeekTransport` wrapped by `BudgetAwareTransport` and `BudgetLedger` at the canonical batch directory.
+- The shared extraction helper gained an optional raw-retention policy used only by the RET-006 formal entry. Raw responses remain under the ignored batch `raw/` directory; summary stores only allowlisted metadata and rejects paths escaping the batch. It still does not read evaluator labels or call CAD. H04/H05/H07 remain scope-denied; eligible runs remain `needs_confirmation` and require a fresh owner decision per input/condition before CAD.
+- Added read-only `run_ret006_formal_preflight()` checking the frozen execution artifact integrity, profile matrix/budget, retrieval pool, CAD runtime, and absence of the canonical batch directory. It reads no credentials or labels and creates no files.
+- Verification in fixed CAD venv (Python 3.11.18): `py_compile` passed; RET-006 + RET-005 pool/runner/server + RET-004 paired + conditions/retry + retrieval baseline: **264 passed, 1 existing skip**. Warnings were existing CadQuery/pyparsing and nptyping deprecations. `git diff --check` passed.
+- Post-change read-only formal preflight: `ok=true`, no errors; exact batch `ret006-heldout-paired-20261117-01`, DeepSeek `deepseek-flash`, 16 logical runs, 2 attempts/run, 32 HTTP; CAD runtime passed; labels not read; `FORMAL_EVALUATION_ALLOWED=False`; batch directory absent.
+- The new budget tests use temporary directories and a patched canonical-path guard only within the tests; they verify two per-run retry reservations, retry exhaustion accounting, out-of-scope run rejection, and no request. They did not create the authorized batch directory. Summary/raw tests check body/secret field exclusion and canonical batch containment.
+- No production credentials read, external request, formal batch/ledger/raw output, CAD, or STEP was run. This is implementation/test evidence, not live experiment evidence. The approved live request scope remains exact to this batch and does not approve CAD confirmation.
+
+## Codex review follow-up — preserve failed batch status
+
+- 中枢定向复核重跑固定 CAD venv 套件，发现 live entry 外层 finalizer 会基于 pending confirmation 重算终态，可能把 `run_matrix()` 已标记的 `failed` 覆盖成 `awaiting_confirmation`；针对 operational failure 与 pending 同时出现的情形补充状态合并 helper 和回归测试。
+- 修复规则：`failed` 优先保留；仅当矩阵成功时，pending run 才产生 `awaiting_confirmation`；无 pending 且所有矩阵运行正常时为 `complete`。
+- 当前固定 CAD venv 定向回归：**266 tests passed, 1 existing skip**；`py_compile` 和 `git diff --check` 通过。只读 formal preflight 在代码修复后再次通过，精确 batch 目录仍不存在，六项冻结哈希匹配；CAD runtime 检查通过。既有 CadQuery/pyparsing、nptyping deprecation warnings 存在。
+- 续任正常/失败案例：成功矩阵包含 pending run 时状态为 `awaiting_confirmation`；`failed` 矩阵同时含 pending run 时仍为 `failed`。离线 RET-006 matrix 正常配对与 malformed-envelope 失败分母测试均通过。
+- 本轮未读取凭据或 labels 正文，未创建 batch/ledger/raw，未访问外网/模型，未运行 CAD/STEP。`FORMAL_EVALUATION_ALLOWED=False` 保持。
+- 下一 gate：提交实现候选并提供 exact hash；独立只读复核、负责人接受该实现 hash 后，才可依既有 live 请求授权执行。模型抽取后的 eligible run 仍需逐条件新鲜负责人确认后才可进入 CAD。

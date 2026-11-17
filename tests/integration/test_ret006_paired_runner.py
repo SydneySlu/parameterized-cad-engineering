@@ -1,22 +1,29 @@
 from __future__ import annotations
 
 import json
+import tempfile
 import unittest
 from unittest.mock import patch
+from pathlib import Path
 
 from integration.ret006_paired_runner import (
     POOL_STATUS_BLOCKED, POOL_STATUS_CONFIRMED_OFFLINE,
     POOL_STATUS_NEEDS_CONFIRMATION, RET006OfflineOnlyError,
-    RET006PairedService, run_ret006_offline_preflight,
+    RET006PairedService, RET006PreflightError, run_ret006_offline_preflight,
+    run_ret006_formal_preflight, run_ret006_paired_batch, _safe_raw_meta,
+    _final_formal_batch_status,
 )
 from llm.contract import CONTRACT_VERSION, FORMAL_EVALUATION_ALLOWED, PROMPT_VERSION
 from llm.ret006_authorization import (
     RET006_DENIED_INPUT_IDS, RET006_INPUT_IDS, RET006_MAX_HTTP,
     RET006_MAX_LOGICAL_RUNS, RET006Authorization, authorize_ret006,
+    approve_ret006_live_batch,
 )
 from llm.transport import (
-    COND_HTTP_5XX, FakeTransport, TransportError, TransportResponse,
+    COND_HTTP_5XX, FakeTransport, PreparedRequest, TransportError, TransportResponse,
 )
+from llm.budget import BudgetAwareTransport, BudgetLedger, BudgetExhausted
+from llm.retry import send_with_retry
 
 
 def _envelope(*, bore: float, width: float | None = None, second_screw: int | None = None,
@@ -92,6 +99,141 @@ class TestRET006OfflineProfile(unittest.TestCase):
         self.assertFalse(result["formal_preflight"])
         self.assertFalse(result["formal_evaluation_allowed"])
         self.assertFalse(FORMAL_EVALUATION_ALLOWED)
+
+    def test_approved_formal_preflight_is_read_only_and_exactly_bound(self):
+        result = run_ret006_formal_preflight(
+            auth=authorize_ret006(), approval=approve_ret006_live_batch()
+        )
+        self.assertTrue(result["ok"], result["errors"])
+        self.assertTrue(result["formal_preflight"])
+        self.assertFalse(result["evaluator_labels_read"])
+        self.assertFalse(result["batch_directory_exists"])
+        self.assertEqual(result["planned_runs"], 16)
+        self.assertEqual(result["max_http"], 32)
+
+    def test_preflight_rejects_scope_mismatched_approval(self):
+        from dataclasses import replace
+        with self.assertRaisesRegex(ValueError, "APPROVAL_SCOPE_MISMATCH"):
+            approval = replace(approve_ret006_live_batch(), max_http=33)
+            run_ret006_formal_preflight(auth=authorize_ret006(), approval=approval)
+
+    def test_live_entry_rejects_missing_approval_before_any_side_effect(self):
+        transport = _transport_for_matrix()
+        with self.assertRaisesRegex(RET006PreflightError, "OWNER_APPROVAL_REQUIRED"):
+            run_ret006_paired_batch(approval=None, transport=transport)
+        self.assertEqual(transport.call_count, 0)
+
+    def test_live_entry_rejects_non_deepseek_transport_before_credentials(self):
+        transport = _transport_for_matrix()
+        with patch("integration.ret006_paired_runner.run_ret006_formal_preflight",
+                   side_effect=AssertionError("must reject transport first")):
+            with self.assertRaisesRegex(RET006PreflightError, "EXACT_FAKE_TRANSPORT"):
+                run_ret006_paired_batch(
+                    approval=approve_ret006_live_batch(), transport=object()
+                )
+        self.assertEqual(transport.call_count, 0)
+
+    def test_raw_metadata_summary_is_redacted_and_batch_contained(self):
+        body_secret = "API_KEY_SHOULD_NEVER_APPEAR"
+        allowed = _safe_raw_meta({
+            "retained": True,
+            "path": "work/app001-runs/ret006-heldout-paired-20261117-01/raw/response.json",
+            "body_length": 23, "saved_length": 23,
+            "body_sha256": "a" * 64, "body": body_secret,
+            "authorization": body_secret,
+        })
+        self.assertNotIn("body", allowed)
+        self.assertNotIn("authorization", allowed)
+        self.assertNotIn(body_secret, json.dumps(allowed))
+        invalid = _safe_raw_meta({
+            "retained": True, "path": "/tmp/outside.json", "body_sha256": "b" * 64,
+        })
+        self.assertFalse(invalid["retained"])
+        self.assertNotIn("path", invalid)
+        self.assertEqual(invalid["error"], "RAW_RETENTION_PATH_INVALID")
+
+
+class TestRET006BudgetReservation(unittest.TestCase):
+    def _request(self):
+        return PreparedRequest(
+            provider="DeepSeek", model="deepseek-flash", base_url="https://example.invalid",
+            endpoint="/chat/completions", body={"model": "deepseek-flash"},
+        )
+
+    def test_each_fake_attempt_is_reserved_and_retry_exhaustion_accounted(self):
+        auth = authorize_ret006()
+        run_id = auth.logical_run_id(RET006_INPUT_IDS[0], "C0")
+        fake = FakeTransport()
+        fake.queue_error(TransportError(COND_HTTP_5XX, 503, "redacted"))
+        fake.queue_error(TransportError(COND_HTTP_5XX, 503, "redacted"))
+        with tempfile.TemporaryDirectory() as directory, patch.object(
+                BudgetLedger, "_verify_canonical_batch_path", lambda self: None):
+            ledger = BudgetLedger(Path(directory) / auth.batch_id, auth)
+            ledger.acquire_lock()
+            try:
+                wrapped = BudgetAwareTransport(
+                    fake, ledger=ledger, authorization=auth, logical_run_id=run_id,
+                    provider=auth.provider, model=auth.model, adapter_run_id=run_id,
+                    query_id=RET006_INPUT_IDS[0], condition_id="C0",
+                )
+                response, outcomes, _ = send_with_retry(
+                    wrapped, self._request(), max_attempts=auth.max_attempts_per_run,
+                    sleeper=lambda _seconds: None,
+                )
+                self.assertIsNone(response)
+                self.assertEqual(len(outcomes), 2)
+                data = ledger._read_ledger()
+                self.assertEqual(data["total_attempts_used"], 2)
+                self.assertEqual(data["run_attempts_used"][run_id], 2)
+                self.assertEqual([item["outcome"] for item in data["attempts"]],
+                                 ["transient_retryable", "transient_retryable"])
+                ledger.record_run_result(logical_run_id=run_id, result="retry_exhausted")
+                self.assertEqual(ledger._read_ledger()["run_results"][run_id], "retry_exhausted")
+                with self.assertRaises(BudgetExhausted):
+                    ledger.reserve_attempt(logical_run_id=run_id, provider=auth.provider,
+                                          endpoint="/chat/completions")
+            finally:
+                ledger.release_lock()
+
+
+class TestRET006FormalBatchStatus(unittest.TestCase):
+    def test_formal_finalization_preserves_operational_failure_with_pending_runs(self):
+        service = type("ServiceSnapshot", (), {
+            "summary": {
+                "batch_status": "failed",
+                "runs": {
+                    "H01__C0": {"confirmation_status": "pending"},
+                    "H02__C0": {"confirmation_status": "not_required"},
+                },
+            },
+        })()
+        self.assertEqual(_final_formal_batch_status(service), "failed")
+
+    def test_formal_finalization_reports_pending_only_after_successful_matrix(self):
+        service = type("ServiceSnapshot", (), {
+            "summary": {
+                "batch_status": "awaiting_confirmation",
+                "runs": {
+                    "H01__C0": {"confirmation_status": "pending"},
+                    "H02__C0": {"confirmation_status": "not_required"},
+                },
+            },
+        })()
+        self.assertEqual(_final_formal_batch_status(service), "awaiting_confirmation")
+
+    def test_budget_ledger_rejects_out_of_scope_run(self):
+        auth = authorize_ret006()
+        with tempfile.TemporaryDirectory() as directory, patch.object(
+                BudgetLedger, "_verify_canonical_batch_path", lambda self: None):
+            ledger = BudgetLedger(Path(directory) / auth.batch_id, auth)
+            ledger.acquire_lock()
+            try:
+                with self.assertRaises(BudgetExhausted):
+                    ledger.reserve_attempt(logical_run_id="other-batch__C0__DeepSeek__deepseek-flash",
+                                           provider=auth.provider, endpoint="/chat/completions")
+                self.assertFalse((Path(directory) / auth.batch_id / "budget_ledger.json").exists())
+            finally:
+                ledger.release_lock()
 
     def test_non_exact_fake_transport_rejected_before_send(self):
         class Subclass(FakeTransport):

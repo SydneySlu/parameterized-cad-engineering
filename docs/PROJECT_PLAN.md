@@ -69,7 +69,7 @@
 - [x] 完成 C1 检索级诊断（RET-003；固定环境运行、上游回归、结果/报告交叉核对和中枢验收均通过；公平 C2 尚未定义，端到端收益仍需等 APP-001）
 - [x] RET-004：exact batch `ret004-paired-live-20261116-01` 已完成 4/4 次真实 DeepSeek `deepseek-flash` 请求。R01 C0/C1 均抽取 `bore_d=24`，负责人分别确认后各自完成 CAD/STEP 导出与回读；R02 C0/C1 拒绝阳极氧化并保持 CAD-deny，无 CAD/STEP。summary=`complete`，ledger 4/8 次 HTTP。独立复核 `pass`，已合入本地 `main`；四 run 的检索效果仅作描述性报告，不外推为统计结论。
 - [x] RET-005：单族受控参考池 Web 闭环已实现并 fast-forward 合入本地 `main=c24a42b`；固定 CAD venv 专项 159 项通过（1 个既有 skip），中枢独立复核 `pass`。用户可从 retrieval_source 样本选 3–5 个参考，服务在池内按 RET-002 检索并安全展示 top-k；C0/C1 共用上下文组装，显式参数优先和歧义 fail-closed，确认前阻断、确认后按 run 隔离。仅离线/FakeTransport 验证，不证明检索收益或真实 LLM 能力；无 batch、凭据读取或真实请求。下一步另建 held-out C0/C1 scope，冻结输入、标签、模型、prompt、检索配置和预算后独立复核与申请正式授权。
-- [ ] RET-006-HELDOUT-PAIRED-C0C1-20261117-01：负责人已接受 exact scope/hash `e8c2338` 与实现 HEAD `b1b0e13`；实现独立只读复核 pass，read-only formal preflight pass。16 个 logical runs、32 HTTP cap、固定三样本池/top-k=1、哈希与 CAD runtime 均通过，候选 batch 目录不存在且未创建。下一步仅为负责人对精确 batch `ret006-heldout-paired-20261117-01`、DeepSeek `deepseek-flash`、16 runs、最多 32 HTTP 及读取凭据/发起网络请求作单独明确批准；preflight 本身不授权真实请求。
+- [ ] RET-006-HELDOUT-PAIRED-C0C1-20261117-01：负责人已接受 exact scope/hash `e8c2338` 与实现 HEAD `b1b0e13`，独立复核和只读 formal preflight 均通过；负责人现已明确批准 batch `ret006-heldout-paired-20261117-01`、DeepSeek `deepseek-flash`、16 runs、最多 32 HTTP 及凭据/网络请求。但现有实现没有 RET-006 live runner（仅 FakeTransport），故尚未发送请求。先实现受同一精确 scope 约束、预算账本绑定的正式入口，固定环境测试及独立只读复核后重跑 preflight，再执行已批准 batch。每个可 CAD run 仍需单独新鲜确认，H04/H05/H07 永久 CAD-deny。
 
 ## 阶段 4：轻量版交付
 
@@ -100,6 +100,8 @@
 - [ ] 【deferred】APP-001-NEXT-REAL-MODEL-EVALUATION：12-run held-out 检索收益对照，独立研究，不再是 CAD 集成门。R2 与 CLI 补测已验收，代码保留；恢复须有明确假设、重验当前入口基线并由负责人批准具体 batch。ADR-0019 原 scope/预算不变。
 
 ## 验证分层与后续清单
+
+- [ ] RET-006 held-out C0/C1：专用 live runner 与只读 formal preflight 已实现并通过当前固定环境定向回归；中枢修复了外层 finalize 覆盖 `failed` 的状态问题。下一步独立只读复核本轮 exact implementation commit/hash，负责人接受后方可按既有授权发送模型请求。请求结束后，逐 run 审阅抽取结果；H04/H05/H07 永久 CAD-deny，其余每条件须新鲜确认才可进入 CAD。
 
 - 首期单族确定性覆盖：复用 15 行目录、Schema/IR/CAD 回归，A1 只补连接层及隔离/失败语义，避免重复堆测试。
 - 语言覆盖：主闭环后按真实用语与失败假设增加输入；不将条件/模型重复次数当独立需求，不以无限 prompt 对照代替集成。

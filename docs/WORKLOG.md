@@ -3695,3 +3695,18 @@ commit=待提交
 - 验证：固定 CAD venv 下 artifact integrity helper 报告 5 个运行依赖 artifacts 无错误；六项绑定 SHA-256（含 evaluator labels，仅做独立哈希核验）匹配 scope。profile=valid，16 logical runs × 2 attempts = 32 HTTP，与上限一致。RET-002 config、RET-001 manifest hash、`retrieval_source` 三候选池及 top-k=1 均匹配。CadQuery 2.3.0、OCP 7.9.3.0、jsonschema 4.26.0 runtime 检查通过；`work/app001-runs/ret006-heldout-paired-20261117-01` 不存在。
 - 边界：RET-006 源码 helper `run_ret006_offline_preflight()` 仍是 artifact integrity probe（返回 `formal_preflight=False`）。本次 formal 结果由外部只读检查组合得出，覆盖 scope 所列 hash/runtime/budget/batch-directory 条目。未读取凭据、labels 正文，未访问网络/模型，未创建 batch/ledger/目录，也未运行 CAD/STEP；`FORMAL_EVALUATION_ALLOWED=False` 保持。
 - 下一步：真实执行仍需负责人单独明确批准该 batch、DeepSeek `deepseek-flash`、16 logical runs、32 HTTP 上限及凭据/网络使用。此次 preflight 不构成请求授权。
+
+### RET-006-HELDOUT-PAIRED-C0C1-20261117-01 / Codex / live approval handoff / 2026-11-17
+
+- 动作：负责人批准精确 batch `ret006-heldout-paired-20261117-01`、DeepSeek `deepseek-flash`、8 输入 × C0/C1 共 16 logical runs、每 run 最多 2 次/全批最多 32 次 HTTP，并授权读取已配置凭据及真实网络请求。
+- 发现：当前 RET-006 实现仍仅接收精确 `FakeTransport`，没有 formal live entry 或 RET-006 专用预算账本路径。RET-004 runner 绑定不同 profile/batch/input，不能复用。
+- 结果：本轮未读取凭据、未发送请求、未创建 batch/ledger，也未运行 CAD/STEP；不绕过 RET-006 transport gate。任务推进为 `in_progress`，先实现 RET-006 专用 ledger-bound live runner，固定环境测试和独立复核后重复 preflight，再执行已批准请求。
+
+### RET-006-HELDOUT-PAIRED-C0C1-20261117-01 / Codex / live runner independent review follow-up / 2026-11-17
+
+- 动作：复核 RET-006 专用 live runner、authorization/approval、budget ledger、raw metadata containment 和 formal preflight；固定 CAD venv 重跑定向集成套件。
+- 发现与修复：finalizer 曾可能将 `run_matrix()` 已标记的 operational `failed` 状态改写为 `awaiting_confirmation`。改为优先保留失败状态，并增加“失败 + pending”与“成功 + pending”两类终态回归测试。
+- 验证：Python 3.11.18 固定 CAD venv；py_compile 通过；`tests.integration.test_ret006_paired_runner`、RET-005 pool/runner/server、RET-004 paired、conditions/retry、retrieval baseline 共 **266 tests passed, 1 existing skip**。只读 formal preflight `ok=true`，16 runs、2 attempts/run、32 HTTP、DeepSeek `deepseek-flash`、CAD runtime passed、batch directory absent。六项冻结 hash 匹配；`git diff --check` 通过。存在既有依赖 deprecation warnings。
+- 边界：仅固定配置与本地测试数据；没有读取凭据/labels 正文、创建正式 batch/ledger/raw、访问外网/模型或运行 CAD/STEP。`FORMAL_EVALUATION_ALLOWED=False` 不变。
+- 下一步：独立只读复核当前实现提交并由负责人接受 exact implementation hash；之后才可使用已批准的唯一 batch 请求授权。抽取结果逐 run 审阅，eligible run 需新鲜逐条件确认后才可进入 CAD，H04/H05/H07 永久禁止 CAD。
+- CAD 边界：模型抽取批准不等于每个 run 的 CAD 确认；H04/H05/H07 继续 scope-level deny，其余每个 condition/run 需要 fresh owner confirmation 后方可 CAD。
