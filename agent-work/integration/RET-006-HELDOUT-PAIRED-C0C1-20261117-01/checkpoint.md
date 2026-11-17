@@ -113,3 +113,11 @@ Current exact artifact hashes:
 - 续任正常/失败案例：成功矩阵包含 pending run 时状态为 `awaiting_confirmation`；`failed` 矩阵同时含 pending run 时仍为 `failed`。离线 RET-006 matrix 正常配对与 malformed-envelope 失败分母测试均通过。
 - 本轮未读取凭据或 labels 正文，未创建 batch/ledger/raw，未访问外网/模型，未运行 CAD/STEP。`FORMAL_EVALUATION_ALLOWED=False` 保持。
 - 下一 gate：提交实现候选并提供 exact hash；独立只读复核、负责人接受该实现 hash 后，才可依既有 live 请求授权执行。模型抽取后的 eligible run 仍需逐条件新鲜负责人确认后才可进入 CAD。
+
+## Exact implementation handoff
+
+- Live runner 基线提交：`f23e458c5839c59cf3b391dcdacbfd162bdab921`（含 working tree 中的 live-path 候选）；收束提交：`cf75ca65815a6168577bf6211f624deea1569d87`（失败终态保真修复、测试和文档）；`1738e1efd04864d5c8bf1161e2a02e52f51e9a79`（RET-006 authorization/live runner 代码）。
+- Exact review target HEAD：`1738e1efd04864d5c8bf1161e2a02e52f51e9a79`，branch `codex/RET-006-HELDOUT-C0C1-SCOPE`，提交后工作区干净。
+- Independent reviewer focus: approval is a profile-bound code object (authorization scope is exact and user authorization already exists in conversation); check that live entry never reaches credential loader before approval+formal preflight, actual requests always go through canonical-path budget ledger, raw metadata cannot escape batch, and failed/partial matrix cannot be finalized as complete. Verify summary denominator, retry cap, error evidence, hard CAD deny and that no live/CAD action is triggered by tests.
+- After independent review, ask owner to accept this exact implementation HEAD. Only then invoke the approved RET-006 live batch. That model-request approval does not authorize CAD: present each eligible C0/C1 extraction separately to the owner and require fresh confirmation before running CAD; never CAD-run H04/H05/H07.
+- No production credentials, live request, formal batch/ledger/raw, CAD or STEP was used while preparing this handoff.
