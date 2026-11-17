@@ -3688,3 +3688,10 @@ commit=待提交
 - 修复：`RET006PairedService.__init__` 现在强制调用只读 `run_ret006_offline_preflight()`；任何输入、prompt、contract、RET-002 config 或 RET-001 manifest 哈希不匹配都在运行前 fail closed。labels 正文仍不读取，formal preflight、batch/ledger、凭据、网络、模型、CAD 均不触发。
 - 测试：新增哈希失配构造失败测试并断言 `FakeTransport.call_count == 0`；固定 CAD venv 定向回归 `257 tests, OK (skipped=1)`，`py_compile`、`git diff --check` 通过。inputs、labels、prompt、contract、RET-002 config、RET-001 manifest 六项哈希均与已接受 scope 一致。
 - 状态：保持 `review`，等待再次独立只读复核；复核后负责人仍须接受精确实现 hash 才能考虑 formal preflight。
+
+### RET-006-HELDOUT-PAIRED-C0C1-20261117-01 / Codex / read-only formal preflight / 2026-11-17
+
+- 动作：负责人接受实现 HEAD `b1b0e13527a08e39635724e21177aabe91587fff` 后，按其授权对 exact RET-006 profile/batch candidate 执行只读 formal preflight。
+- 验证：固定 CAD venv 下 artifact integrity helper 报告 5 个运行依赖 artifacts 无错误；六项绑定 SHA-256（含 evaluator labels，仅做独立哈希核验）匹配 scope。profile=valid，16 logical runs × 2 attempts = 32 HTTP，与上限一致。RET-002 config、RET-001 manifest hash、`retrieval_source` 三候选池及 top-k=1 均匹配。CadQuery 2.3.0、OCP 7.9.3.0、jsonschema 4.26.0 runtime 检查通过；`work/app001-runs/ret006-heldout-paired-20261117-01` 不存在。
+- 边界：RET-006 源码 helper `run_ret006_offline_preflight()` 仍是 artifact integrity probe（返回 `formal_preflight=False`）。本次 formal 结果由外部只读检查组合得出，覆盖 scope 所列 hash/runtime/budget/batch-directory 条目。未读取凭据、labels 正文，未访问网络/模型，未创建 batch/ledger/目录，也未运行 CAD/STEP；`FORMAL_EVALUATION_ALLOWED=False` 保持。
+- 下一步：真实执行仍需负责人单独明确批准该 batch、DeepSeek `deepseek-flash`、16 logical runs、32 HTTP 上限及凭据/网络使用。此次 preflight 不构成请求授权。

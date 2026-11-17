@@ -1,7 +1,7 @@
 # RET-006 held-out paired C0/C1 — checkpoint
 
 - Task: `RET-006-HELDOUT-PAIRED-C0C1-20261117-01`
-- Status: `review` (profile/runner implementation and offline tests complete; awaiting independent review; no preflight or live-request approval)
+- Status: `review` (implementation independently reviewed and owner-accepted; read-only formal preflight passed; separate live-request approval still required)
 - Owner scope acceptance: `e8c2338868fa464b3681e214e907d88259b8d051` (2026-11-17)
 - Implementation commit: `5d5b72b` (`feat: add RET-006 offline paired runner [RET-006]`)
 - Initial scope-preparation commits: `221a3359cecea22f619ad4394cd7432043ae4ccc`, `cfdc26d5d6e4cc50f6080818777d4452afc309c2`
@@ -77,3 +77,12 @@ Current exact artifact hashes:
 - Normal/failure evidence: the offline matrix tests still exercise valid C0/C1 runs and hard-denied/schema boundary cases; the new integrity-mismatch test proves service construction raises `RET006_ARTIFACT_INTEGRITY_FAILED` before any FakeTransport call (`call_count == 0`). No CAD path is available in this implementation.
 - Not run: full repository suite, formal preflight, credential access, external network/LLM, persisted batch/ledger, CAD/STEP. `FORMAL_EVALUATION_ALLOWED=False` remains unchanged. No scope artifact or historical batch was modified.
 - Status remains `review`; after independent re-review and owner acceptance of the exact implementation hash, formal preflight can be considered as a separate gate.
+
+## Formal preflight (read-only)
+
+- Owner accepted implementation HEAD `b1b0e13527a08e39635724e21177aabe91587fff` and authorized proceeding to formal preflight.
+- Result: `pass`. The exact profile was valid; all six frozen hashes matched; prompt version loaded; RET-002 config and RET-001 manifest identities matched; the candidate pool was exactly the three frozen `retrieval_source` IDs and top-k=1; computed budget was 16 logical runs × 2 attempts = 32 HTTP, matching the cap; CAD runtime check passed with Python environment dependencies `jsonschema 4.26.0`, CadQuery `2.3.0`, OCP `7.9.3.0`; canonical candidate batch directory did not exist.
+- The existing `run_ret006_offline_preflight()` helper itself remains an artifact integrity probe and reports `formal_preflight=false`; the formal result above is the combined read-only gate check, including canonical batch-directory, budget, retrieval identity, and CAD-runtime checks. This distinction is intentional.
+- No labels were opened by the runner; labels were hash-verified separately. No credentials were read, network/model called, batch/ledger/directory created, or CAD/STEP operation run. `FORMAL_EVALUATION_ALLOWED=False` remains unchanged.
+- A first ad hoc probe attempt used a nonexistent `ReferencePool.display_entries()` method and exited before producing results; it had no side effects. The corrected probe used the pool's validated candidate record and passed all checks.
+- Next gate: obtain a separate explicit owner approval for the exact live batch, provider/model, 16 logical runs, 32 HTTP cap, and credential/network use. Preflight pass does not itself authorize requests.
