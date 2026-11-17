@@ -3659,3 +3659,10 @@ commit=待提交
 - 哈希：inputs 保持 `a4cec11482c13e29cd00a1fcae24b6a939c2dc9eafb9cff86e26f01c1cda7840`；更新后的 evaluator-labels=`1a4df55f70ba5666833258ec09961ffdf1243c3bcc0153fd045b1e8c0a23080f`。其余冻结 artifact hash 未改。
 - 验证：Python 标准库校验两份 JSON 均可解析，8 个 input/label ID 顺序及 scope ID 一致；所有标签都含独立的模型决策、unsupported、显式参数、Schema/规则、CAD 资格字段，旧 `expected_behavior` 已清除。inputs/labels SHA-256 实值与 scope/checkpoint 一致；`git diff --check` 通过。本轮没有实现 profile/runner、创建 batch/ledger、运行 preflight、读取凭据、访问网络/模型或执行 CAD/STEP；`FORMAL_EVALUATION_ALLOWED=False` 保持。
 - 状态/下一步：仍为 `review`，待独立复核修订后的精确提交和哈希；之后再由负责人决定是否接受 exact scope/hash。真实请求仍须后续 preflight 和单独授权。
+
+### RET-006-HELDOUT-PAIRED-C0C1-20261117-01 / Codex / label consistency follow-up / 2026-11-17
+
+- 动作：按中枢复核发现修正 RET-006 labels 与 scope 的两个不一致。
+- 修订：H04/H07 的 `expected_model_decision` 改为 `ask` 或 `refuse`，遵守冻结 v5 决策检查器对确定性冲突的 P2-5 约束；显式参数抽取仍单独评分，Schema/rule reject 与 scope CAD-deny 不变。scope 的 eligible case 数由“四个”更正为“五个”，名单 H01/H02/H03/H06/H08。
+- 哈希：inputs 不变=`a4cec11482c13e29cd00a1fcae24b6a939c2dc9eafb9cff86e26f01c1cda7840`；labels 更新为 `cc677cf55e3ca9fe9c321744b7b78ae4aed6387c25892df78114696ad12a10f9`，已同步 scope、checkpoint 和状态/计划。
+- 验证：Python 标准库校验 JSON 可解析、8 个 input/label ID 顺序一致，H04/H07 的模型决策为 ask/refuse，Schema/rule 错误码分别为 `SECOND_SCREW_CONSTRAINT`/`CATALOG_MISMATCH`，H04/H05/H07 均保持 scope-level CAD deny。inputs SHA-256=`a4cec11482c13e29cd00a1fcae24b6a939c2dc9eafb9cff86e26f01c1cda7840`；labels SHA-256=`cc677cf55e3ca9fe9c321744b7b78ae4aed6387c25892df78114696ad12a10f9`，与 scope/checkpoint 一致；`git diff --check` 通过。未调用模型、preflight、凭据、网络或 CAD/STEP。状态仍为 `review`，等待窄范围独立复核。

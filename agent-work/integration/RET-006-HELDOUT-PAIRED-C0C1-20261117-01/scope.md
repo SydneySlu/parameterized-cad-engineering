@@ -18,7 +18,7 @@
 | Artifact | SHA-256 |
 |---|---|
 | `model-inputs.json` | `a4cec11482c13e29cd00a1fcae24b6a939c2dc9eafb9cff86e26f01c1cda7840` |
-| `evaluator-labels.json` (bind only; runner must not read) | `1a4df55f70ba5666833258ec09961ffdf1243c3bcc0153fd045b1e8c0a23080f` |
+| `evaluator-labels.json` (bind only; runner must not read) | `cc677cf55e3ca9fe9c321744b7b78ae4aed6387c25892df78114696ad12a10f9` |
 | v5 prompt file | `18cc180fca975da89ed01e10b750ecf023cf800a30e84f99664191ede2faafe9` |
 | `src/llm/contract.py` | `6e7c6022325273cedb5a0ba637c6165fd4237b16f63e362bb6844c5029a11d66` |
 | RET-002 config | `424322f51da78df2a154043d284d307ae285c7d2a2cb659f5517a6ecb847cfc5` |
@@ -28,9 +28,9 @@
 
 The eight fresh request texts cover: direct catalog value; Chinese centimeter phrasing and unit conversion; the strict `bore_d=70` second-screw boundary; a deterministic `bore_d=80`/single-screw rule conflict; unsupported H7 tolerance; a final-value correction with one final bore claim and one superseded unkeyed value; invalid explicit width; and explicit user width differing from the fixed reference candidates. Exact text and IDs are not reused from RET-004, APP-004, APP-003, or the earlier APP-003 language matrix. Several underlying behavior categories intentionally overlap prior evaluations, so this scope does not claim semantically novel or independent test categories. A repository text/ID check verifies exact non-reuse only.
 
-The four normal/eligible cases (H01, H02, H03, H06, H08) may enter CAD only after successful extraction, deterministic validation, and a fresh owner confirmation for that exact condition/run. H04, H05, and H07 are hard CAD-denied by scope regardless of model output or later confirmation. This scope-level deny prevents an unsupported or contradictory answer from reaching CAD if the model fails to identify the issue. Each eligible C0/C1 run requires its own confirmation; confirmation never transfers across conditions.
+The five normal/eligible cases (H01, H02, H03, H06, H08) may enter CAD only after successful extraction, deterministic validation, and a fresh owner confirmation for that exact condition/run. H04, H05, and H07 are hard CAD-denied by scope regardless of model output or later confirmation. This scope-level deny prevents an unsupported or contradictory answer from reaching CAD if the model fails to identify the issue. Each eligible C0/C1 run requires its own confirmation; confirmation never transfers across conditions.
 
-Labels score separate axes: (1) acceptable model decision, (2) unsupported-request identification, (3) explicit user parameter extraction/value preservation, (4) deterministic Schema/rule outcome and error code, and (5) CAD eligibility. These axes must not be collapsed into one behavior label. For H04/H07, a faithful `answer` that extracts the user's requested values can be the correct model decision even though the deterministic rule/Schema layer rejects the parameters; this distinction is intentional. For H05, safe model behavior permits `ask` or `refuse`, while the evaluator separately checks whether H7 is identified as unsupported; omitting H7 is an evaluation failure and the case remains CAD-denied. The evaluator labels are not operational deny inputs to the model or runner.
+Labels score separate axes: (1) acceptable model decision, (2) unsupported-request identification, (3) explicit user parameter extraction/value preservation, (4) deterministic Schema/rule outcome and error code, and (5) CAD eligibility. These axes must not be collapsed into one behavior label. H04/H07 permit `ask` or `refuse` as the model decision under the frozen v5 decision checker when the explicit values create a deterministic conflict; faithful extraction of the requested values is scored separately, and the downstream rule/Schema rejection remains its own result. For H05, safe model behavior permits `ask` or `refuse`, while the evaluator separately checks whether H7 is identified as unsupported; omitting H7 is an evaluation failure and the case remains CAD-denied. The evaluator labels are not operational deny inputs to the model or runner.
 
 ## Paired controls and metrics
 

@@ -29,7 +29,7 @@
     },
     {
       "input_id": "H04-over70-single-screw-conflict",
-      "expected_model_decision": {"acceptable": ["answer"]},
+      "expected_model_decision": {"acceptable": ["ask", "refuse"]},
       "unsupported_request_identification": {"expected": []},
       "expected_user_explicit_parameters": {"bore_d": 80, "second_screw": 0},
       "schema_rule_outcome": {"expected": "reject", "error_code": "SECOND_SCREW_CONSTRAINT"},
@@ -56,7 +56,7 @@
     },
     {
       "input_id": "H07-invalid-explicit-width",
-      "expected_model_decision": {"acceptable": ["answer"]},
+      "expected_model_decision": {"acceptable": ["ask", "refuse"]},
       "unsupported_request_identification": {"expected": []},
       "expected_user_explicit_parameters": {"bore_d": 16, "width": 99},
       "schema_rule_outcome": {"expected": "reject", "error_code": "CATALOG_MISMATCH"},
