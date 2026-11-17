@@ -141,3 +141,19 @@ Current exact artifact hashes:
 - H04 C0/C1 returned `refuse`, Schema `SECOND_SCREW_CONSTRAINT`, and remain permanently `denied_by_scope`; H05 C0/C1 returned `refuse` for unsupported H7 tolerance and remain permanently `denied_by_scope`; H07 C0/C1 returned `refuse`, Schema `CATALOG_MISMATCH`, and remain permanently `denied_by_scope`.
 - Post-run audit confirmed 16 logical records, 16 ledger attempts, 16 raw files, and no pipeline/CAD/STEP files in the batch. No CAD or STEP was run. These results are a small descriptive comparison only; they do not establish broad retrieval benefit or statistical generalization.
 - Next gate: present each of the ten eligible logical runs separately to the owner. Only a fresh explicit confirmation for the exact logical run and extracted parameters may enter CAD; declines or missing confirmation remain unrun. H04/H05/H07 can never enter CAD under this scope.
+
+## Per-run CAD confirmation and STEP result — 2026-11-17
+
+- Owner explicitly confirmed H02 C0/C1 (`bore_d=30`), H03 C0/C1 (`bore_d=70`, `second_screw=0`), and H08 C0/C1 (`bore_d=24`, `width=16`) for CAD. This grants six exact logical-run confirmations only.
+- RET-006 in-memory `confirm()` records offline confirmation and does not call CAD. For this explicit confirmation, each persisted run was reconstructed only after validating the batch/profile, summary binding hashes, ledger count, frozen input hash, exact logical run ID, pending state, `answer`, Schema pass, no errors/unsupported fields, and exact approved parameters. Each output root was checked absent before use. No raw response bodies or evaluator labels were read.
+- Used existing deterministic `confirm_pool_run(..., confirmed=True)` and the standard pipeline for the six exact states. Each run wrote to its own `cad-confirmations/<logical_run_id>/<pipeline_uuid>/` path; each reached `success` / `step_readback`.
+- Independent local audit checked the six summary entries, confirmation result records, pipeline summaries, run indexes, STEP existence, containment under that run's directory, size, SHA-256, and equality with pipeline index/readback records. All passed. The first audit probe assumed an incorrect nested index key and exited read-only; inspection of the actual flat index schema led to a corrected audit, which passed.
+- Exact STEP evidence:
+  - H02 C0: 137,187 bytes; SHA-256 `070f53c35bb5eeff487cf65c055036d0fa8f3a1191034daa2241e22be53156d3`.
+  - H02 C1: 137,187 bytes; SHA-256 `efdb0ee0471fad9b02501222f2ab4993f8226d246c77bf463946a3b8bed4bf35`.
+  - H03 C0: 174,090 bytes; SHA-256 `9aa6a0e08a90fef7508da824caf5bef8f642e754a96f97b2379270effed233f2`.
+  - H03 C1: 174,073 bytes; SHA-256 `7faf74f958e129e8bf99f06e84d8a5122da7fef66e95df3c7e97659e8bb7adcc`.
+  - H08 C0: 148,393 bytes; SHA-256 `ed15ada21ef9d387be5490d35e2f6e7f93e6f8ebd349d88f549b76edc7eb6c7d`.
+  - H08 C1: 148,393 bytes; SHA-256 `89d66130dff2475c27cc7a2cbd94aec33088591243cf915d0aa9fba198f92f84`.
+- Batch summary records the six confirmed/succeeded runs. H01/H06 C0/C1 remain `pending` / CAD `not_run`; H04/H05/H07 remain `denied_by_scope`. Batch remains `awaiting_confirmation`; model budget remains 16/32 HTTP. No further model requests were made.
+- No FreeCAD GUI visual inspection has been performed. Next: optional owner visual inspection, or separately confirm H01/H06 per condition/run before any CAD. Current six STEP results are deterministic pipeline evidence, not manufacturing certification or evidence of broad retrieval benefit.

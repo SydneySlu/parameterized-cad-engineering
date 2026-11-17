@@ -3728,3 +3728,11 @@ commit=待提交
 - 证据与边界：16 个 raw 文件留在 ignored `batch/raw/`；summary 仅记录脱敏路径/hash 元数据。后审未打开 raw 正文或 labels 正文。批次内无 pipeline/CAD/STEP 文件；没有调用 CAD。检索结果仅作 8 条输入的逐例描述，不声称统计显著或普遍收益。
 - 验证：固定 CAD venv RET-006 及相关回归 **268 项通过，1 项既有 skip**；只读 formal preflight `ok=true`；批次后审计确认 16 条分母、账本 16 次、16 个 raw 文件、无 CAD/STEP。`FORMAL_EVALUATION_ALLOWED=False`。
 - 下一步：向负责人分别展示 H01/H02/H03/H06/H08 的 C0 和 C1 抽取结果；只有逐 logical run 获得新的明确确认后，才可运行对应 CAD/STEP。H04/H05/H07 永久不可进入 CAD。
+
+### RET-006-HELDOUT-PAIRED-C0C1-20261117-01 / Codex 中枢 / confirmed CAD runs / 2026-11-17
+
+- 动作：负责人新鲜确认 H02、H03、H08 的 C0/C1 六个具体 logical run 进入 CAD；仅处理这六条。
+- 门控：RET-006 `confirm()` 当前仅记录离线确认，故从完成 batch 的脱敏 summary 与哈希绑定的冻结 inputs 逐条重建状态；每条在调用前校验 exact run ID、`pending`、`answer`、Schema pass、无 errors/unsupported、抽取参数与负责人确认值精确一致，拒绝名单未命中，并确认各自输出目录此前不存在。调用现有确定性 `confirm_pool_run(..., confirmed=True)`；raw 正文和 labels 正文均未读取。
+- 结果：6/6 成功，pipeline 状态 `success`、stage `step_readback`。H02 C0/C1 参数 bore30，STEP SHA-256 分别 `070f53c35bb5eeff487cf65c055036d0fa8f3a1191034daa2241e22be53156d3` / `efdb0ee0471fad9b02501222f2ab4993f8226d246c77bf463946a3b8bed4bf35`，各 137187 bytes。H03 C0/C1 参数 bore70+second_screw0，哈希分别 `9aa6a0e08a90fef7508da824caf5bef8f642e754a96f97b2379270effed233f2` / `7faf74f958e129e8bf99f06e84d8a5122da7fef66e95df3c7e97659e8bb7adcc`，大小分别 174090/174073 bytes。H08 C0/C1 参数 bore24+width16，哈希分别 `ed15ada21ef9d387be5490d35e2f6e7f93e6f8ebd349d88f549b76edc7eb6c7d` / `89d66130dff2475c27cc7a2cbd94aec33088591243cf915d0aa9fba198f92f84`，各 148393 bytes。
+- 复核：pipeline 汇总/index、实际 STEP 文件、字节数与 SHA-256 全部一致；六个输出都在各自独立 run 目录。最初审计脚本使用了错误 index 嵌套键，只读失败；根据真实 index schema 修正后完整审计通过。剩余 H01/H06 四个 eligible run 仍 pending 且无 STEP；H04/H05/H07 永久 deny。batch summary 仍 `awaiting_confirmation`，HTTP 16/32；未增加模型请求。
+- 限制/下一步：未做 FreeCAD GUI 人工目视检查；如需要，负责人可检查六个 STEP。否则需负责人分别确认 H01/H06 的每个 C0/C1 logical run，才能运行其 CAD。当前结论只证明六个指定 run 通过确定性 pipeline 和 STEP 回读，不证明制造适用性或普遍检索收益。
