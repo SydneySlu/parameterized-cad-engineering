@@ -3680,4 +3680,4 @@ commit=待提交
 - 验证：固定 CAD venv Python 3.11.18；`py_compile` 通过；RET-006、RET-005 pool/runner/server、RET-004 paired、conditions/retry、retrieval baseline 定向套件 **256 tests OK, 1 existing skip**；`git diff --check` 通过。CadQuery/nptyping 产生既有 deprecation warnings。
 - 判别路径：C0/C1 每对渲染 prompt 除 reference-context 槽外一致，C1 只带 top-1 不可信候选；显式 width=16 保持，模型/参考冲突阻断；H04 的 ask 仍独立记录 `SECOND_SCREW_CONSTRAINT`，H05 unsupported 的 Schema 指标为 not-applicable；H04/H05/H07 始终 deny CAD。malformed output 留在 16-run denominator 并使批次失败；重试仅在一个 logical run 内发生且受 2 次限制。
 - 限制：未运行全仓测试、formal preflight、读取凭据、外部网络/模型、正式 batch/ledger 或 CAD/STEP。没有实现持久化运行/确认恢复。实现状态 `review`，等待独立只读复核；之后负责人还须接受精确实现 commit/hash，再另行考虑 formal preflight。真实请求必须独立授权。
-- 结果：代码与测试已完成，文档状态同步为 `review`；提交 hash 记为 `COMMIT_TBD` 并在提交后追加准确值。
+- 结果：代码与测试已完成，文档状态同步为 `review`；实现提交为 `5d5b72b`。本条为后续文档收束提交。

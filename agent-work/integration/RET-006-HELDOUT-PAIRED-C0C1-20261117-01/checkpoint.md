@@ -3,6 +3,7 @@
 - Task: `RET-006-HELDOUT-PAIRED-C0C1-20261117-01`
 - Status: `review` (profile/runner implementation and offline tests complete; awaiting independent review; no preflight or live-request approval)
 - Owner scope acceptance: `e8c2338868fa464b3681e214e907d88259b8d051` (2026-11-17)
+- Implementation commit: `5d5b72b` (`feat: add RET-006 offline paired runner [RET-006]`)
 - Initial scope-preparation commits: `221a3359cecea22f619ad4394cd7432043ae4ccc`, `cfdc26d5d6e4cc50f6080818777d4452afc309c2`
 - Revision status: scope accepted after independent review; runner implementation must bind these exact artifacts and remain offline-only for this implementation gate
 - Base: `main`/`origin/main` `d4cd61ac5cc890d5f6bea1d1e46d52e812b67736`
