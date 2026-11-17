@@ -3736,3 +3736,11 @@ commit=待提交
 - 结果：6/6 成功，pipeline 状态 `success`、stage `step_readback`。H02 C0/C1 参数 bore30，STEP SHA-256 分别 `070f53c35bb5eeff487cf65c055036d0fa8f3a1191034daa2241e22be53156d3` / `efdb0ee0471fad9b02501222f2ab4993f8226d246c77bf463946a3b8bed4bf35`，各 137187 bytes。H03 C0/C1 参数 bore70+second_screw0，哈希分别 `9aa6a0e08a90fef7508da824caf5bef8f642e754a96f97b2379270effed233f2` / `7faf74f958e129e8bf99f06e84d8a5122da7fef66e95df3c7e97659e8bb7adcc`，大小分别 174090/174073 bytes。H08 C0/C1 参数 bore24+width16，哈希分别 `ed15ada21ef9d387be5490d35e2f6e7f93e6f8ebd349d88f549b76edc7eb6c7d` / `89d66130dff2475c27cc7a2cbd94aec33088591243cf915d0aa9fba198f92f84`，各 148393 bytes。
 - 复核：pipeline 汇总/index、实际 STEP 文件、字节数与 SHA-256 全部一致；六个输出都在各自独立 run 目录。最初审计脚本使用了错误 index 嵌套键，只读失败；根据真实 index schema 修正后完整审计通过。剩余 H01/H06 四个 eligible run 仍 pending 且无 STEP；H04/H05/H07 永久 deny。batch summary 仍 `awaiting_confirmation`，HTTP 16/32；未增加模型请求。
 - 限制/下一步：未做 FreeCAD GUI 人工目视检查；如需要，负责人可检查六个 STEP。否则需负责人分别确认 H01/H06 的每个 C0/C1 logical run，才能运行其 CAD。当前结论只证明六个指定 run 通过确定性 pipeline 和 STEP 回读，不证明制造适用性或普遍检索收益。
+### RET-006-HELDOUT-PAIRED-C0C1-20261117-01 / Codex 中枢 / remaining confirmed CAD runs / 2026-11-17
+
+- 动作：负责人明确确认 H01 C0/C1（`bore_d=24`）及 H06 C0/C1（最终更正 `bore_d=12`）进入 CAD；本轮仅执行这四个 logical run。
+- 执行前只读核验：batch/profile、16-run summary、16 次 HTTP、冻结 inputs hash、RET-001 pool、前六条确认、四条 pending/answer/Schema pass 状态、显式参数匹配和各自输出目录不存在；逐条重新跑 deterministic Schema 验证。门控通过。
+- 结果：四条均成功到 `step_readback`。H01 C0/C1 STEP 各 148,393 bytes，SHA-256 分别 `1341eb2b5e9fbc775b23617bff192fbdae88f895e8bec5bddd730ff32dd2356e` / `e57d1892a48f1d057b6ea3420a8aa0535c9fd73a5a461511e5225cb2e34e2a7c`；H06 C0/C1 各 122,064 bytes，SHA-256 分别 `7bf9b3a184b0d7ee20d9ec3602e149ac97d47f73f1153d056cad9c24f773c9a7` / `362b76ccacfa45b8e4fe26a4d51514a0944f2d3f75513f857c08f4736010b138`。
+- 审计：固定 CAD venv 对全部十个 eligible run 的 summary/confirmation/pipeline summary/index/STEP containment/size/hash 做只读比对，全部一致；H04/H05/H07 六条仍 scope-denied 且无输出目录。batch=`complete`，HTTP 16/32；labels/raw 正文未读。第一次审计 helper 使用错误 summary 文件名，H01 C0 执行后审计停下；按真实 `summary.json`/`index.json` 结构恢复其证据，后续三条完成，未重复请求或覆盖既有产物。
+- 文档 checkpoint 提交：`8a49b45`（本条随提交 amend 记录）。
+- 下一步：负责人对十份 STEP 做 FreeCAD 人工目视检查；完成后再独立只读复核并收束 RET-006。此结果不代表制造适用性或广泛检索收益。

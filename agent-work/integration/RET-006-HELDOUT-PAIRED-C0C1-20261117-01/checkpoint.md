@@ -157,3 +157,16 @@ Current exact artifact hashes:
   - H08 C1: 148,393 bytes; SHA-256 `89d66130dff2475c27cc7a2cbd94aec33088591243cf915d0aa9fba198f92f84`.
 - Batch summary records the six confirmed/succeeded runs. H01/H06 C0/C1 remain `pending` / CAD `not_run`; H04/H05/H07 remain `denied_by_scope`. Batch remains `awaiting_confirmation`; model budget remains 16/32 HTTP. No further model requests were made.
 - No FreeCAD GUI visual inspection has been performed. Next: optional owner visual inspection, or separately confirm H01/H06 per condition/run before any CAD. Current six STEP results are deterministic pipeline evidence, not manufacturing certification or evidence of broad retrieval benefit.
+
+## Remaining eligible CAD runs confirmed — 2026-11-17
+
+- Owner explicitly confirmed H01 C0/C1 (`bore_d=24`) and H06 C0/C1 (final corrected `bore_d=12`) for CAD. This authorizes exactly four logical runs; no model requests were authorized or sent in this step.
+- Before execution, a read-only gate checked batch/profile IDs, `awaiting_confirmation`, all 16 summary rows, HTTP count 16, frozen input hash, RET-001 pool identity, the existing six confirmation records, per-run pending/`needs_confirmation`/answer/Schema-pass state, exact extracted and explicit parameters, deterministic Schema validation, denied-input exclusion, and absence of each output root.
+- All four runs reached `success` / `step_readback`; each STEP is inside its own logical-run directory. Post-run audit checked all ten eligible runs' batch records, confirmation result entries, pipeline `summary.json`/`index.json`, STEP existence, containment, size and SHA-256. It also confirmed H04/H05/H07 remain `denied_by_scope` with no run output directory. Batch summary is `complete`; HTTP attempts remain 16/32; labels and raw response bodies were not read.
+- New STEP evidence:
+  - H01 C0: 148,393 bytes; SHA-256 `1341eb2b5e9fbc775b23617bff192fbdae88f895e8bec5bddd730ff32dd2356e`.
+  - H01 C1: 148,393 bytes; SHA-256 `e57d1892a48f1d057b6ea3420a8aa0535c9fd73a5a461511e5225cb2e34e2a7c`.
+  - H06 C0: 122,064 bytes; SHA-256 `7bf9b3a184b0d7ee20d9ec3602e149ac97d47f73f1153d056cad9c24f773c9a7`.
+  - H06 C1: 122,064 bytes; SHA-256 `362b76ccacfa45b8e4fe26a4d51514a0944f2d3f75513f857c08f4736010b138`.
+- Validation command: fixed CAD venv inline read-only audit over the exact batch; result `AUDIT PASS`, 10 CAD successes, 6 scope denies, labels not read, 16 HTTP attempts. A first post-run audit helper assumed a nonexistent `pipeline_summary.json`; it stopped after H01 C0 STEP generation. The actual pipeline evidence is `summary.json` and `index.json`; H01 C0 was recovered from those files, then the remaining three runs executed and the full audit passed. No output was overwritten or model request repeated.
+- Current next step: owner performs FreeCAD visual inspection of all ten STEP files, then Codex performs final read-only closeout review. These STEP results remain deterministic pipeline/round-trip evidence, not manufacturing certification or broad retrieval-effect evidence.
