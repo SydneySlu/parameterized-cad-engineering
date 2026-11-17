@@ -3709,4 +3709,5 @@ commit=待提交
 - 验证：Python 3.11.18 固定 CAD venv；py_compile 通过；`tests.integration.test_ret006_paired_runner`、RET-005 pool/runner/server、RET-004 paired、conditions/retry、retrieval baseline 共 **266 tests passed, 1 existing skip**。只读 formal preflight `ok=true`，16 runs、2 attempts/run、32 HTTP、DeepSeek `deepseek-flash`、CAD runtime passed、batch directory absent。六项冻结 hash 匹配；`git diff --check` 通过。存在既有依赖 deprecation warnings。
 - 边界：仅固定配置与本地测试数据；没有读取凭据/labels 正文、创建正式 batch/ledger/raw、访问外网/模型或运行 CAD/STEP。`FORMAL_EVALUATION_ALLOWED=False` 不变。
 - 下一步：独立只读复核当前实现提交并由负责人接受 exact implementation hash；之后才可使用已批准的唯一 batch 请求授权。抽取结果逐 run 审阅，eligible run 需新鲜逐条件确认后才可进入 CAD，H04/H05/H07 永久禁止 CAD。
+- 提交：实现与失败状态修复 `cf75ca6`、`1738e1e`；交接记录 `9603566`、`4de1506`。Exact review target HEAD=`4de150606cf55f399b68054e274ee82c45712211`，工作区干净。
 - CAD 边界：模型抽取批准不等于每个 run 的 CAD 确认；H04/H05/H07 继续 scope-level deny，其余每个 condition/run 需要 fresh owner confirmation 后方可 CAD。
