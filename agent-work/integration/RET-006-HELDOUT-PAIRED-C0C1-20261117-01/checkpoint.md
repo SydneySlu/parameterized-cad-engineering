@@ -66,3 +66,14 @@ Current exact artifact hashes:
 - Fixed CAD venv: Python 3.11.18. `py_compile` passed. Combined RET-006 + RET-005 pool/runner/server + RET-004 paired + conditions/retry + retrieval baseline suite: 256 tests passed, 1 existing skip. `git diff --check` passed. Deprecation warnings from existing CadQuery/nptyping dependencies appeared; no test failures.
 - Not run: full repository suite, formal preflight, credential access, external network/LLM, persisted batch/ledger, CAD/STEP. `FORMAL_EVALUATION_ALLOWED=False` remains unchanged. No scope artifact or historical batch was modified.
 - Current gate: implementation is `review`; independent read-only review is required. After that, the owner must accept the exact implementation commit/hash before any formal preflight may be considered. Live requests still need separate explicit authorization.
+
+## Review follow-up: enforce artifact integrity at runner construction
+
+- Finding addressed: `RET006PairedService` now calls the read-only `run_ret006_offline_preflight()` artifact-integrity helper during construction, after exact auth/transport checks and before loading inputs or allowing any run. Any mismatched frozen input/prompt/contract/RET-002 config/RET-001 manifest fails construction with `RET006_ARTIFACT_INTEGRITY_FAILED`.
+- This helper is not a formal preflight: it does not read labels, credentials, check/create the batch directory or ledger, access network/model, or invoke CAD. The labels digest remains bound as a constant only.
+- Added a regression test that forces artifact mismatch and confirms construction fails with `transport.call_count == 0`.
+- Validation after the fix: fixed CAD venv RET-006 + RET-005 pool/runner/server + RET-004 paired + conditions/retry + retrieval baseline: `257 tests, OK (skipped=1)`; `py_compile` and `git diff --check` passed. Existing CadQuery/nptyping dependency deprecation warnings were emitted.
+- Frozen inputs, labels, prompt, contract, RET-002 config, and RET-001 manifest hashes were rechecked and match the accepted scope. Labels remain unread by the runner.
+- Normal/failure evidence: the offline matrix tests still exercise valid C0/C1 runs and hard-denied/schema boundary cases; the new integrity-mismatch test proves service construction raises `RET006_ARTIFACT_INTEGRITY_FAILED` before any FakeTransport call (`call_count == 0`). No CAD path is available in this implementation.
+- Not run: full repository suite, formal preflight, credential access, external network/LLM, persisted batch/ledger, CAD/STEP. `FORMAL_EVALUATION_ALLOWED=False` remains unchanged. No scope artifact or historical batch was modified.
+- Status remains `review`; after independent re-review and owner acceptance of the exact implementation hash, formal preflight can be considered as a separate gate.

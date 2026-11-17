@@ -151,6 +151,9 @@ class RET006PairedService:
             raise RET006OfflineOnlyError("RET006_AUTHORIZATION_INVALID") from exc
         if type(transport) is not FakeTransport or "send" in vars(transport):
             raise RET006OfflineOnlyError("RET006_OFFLINE_REQUIRES_EXACT_FAKE_TRANSPORT")
+        integrity = run_ret006_offline_preflight()
+        if not integrity.get("ok"):
+            raise RET006ArtifactError("RET006_ARTIFACT_INTEGRITY_FAILED")
         self.auth = auth
         self.transport = transport
         self.inputs = _load_inputs()  # labels are intentionally not loaded here

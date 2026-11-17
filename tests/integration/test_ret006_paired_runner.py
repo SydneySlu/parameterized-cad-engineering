@@ -106,6 +106,14 @@ class TestRET006OfflineProfile(unittest.TestCase):
         with self.assertRaisesRegex(RET006OfflineOnlyError, "EXACT_FAKE_TRANSPORT"):
             RET006PairedService(auth=authorize_ret006(), transport=transport)
 
+    def test_artifact_integrity_mismatch_fails_before_transport_call(self):
+        transport = FakeTransport()
+        with patch("integration.ret006_paired_runner.run_ret006_offline_preflight",
+                   return_value={"ok": False, "errors": ["artifact_hash_mismatch"]}):
+            with self.assertRaisesRegex(RuntimeError, "ARTIFACT_INTEGRITY_FAILED"):
+                RET006PairedService(auth=authorize_ret006(), transport=transport)
+        self.assertEqual(transport.call_count, 0)
+
 
 @unittest.skipUnless(run_ret006_offline_preflight()["ok"], "frozen RET-006 artifacts unavailable")
 class TestRET006PairedOfflineMatrix(unittest.TestCase):

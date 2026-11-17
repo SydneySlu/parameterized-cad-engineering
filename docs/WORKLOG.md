@@ -3681,3 +3681,10 @@ commit=待提交
 - 判别路径：C0/C1 每对渲染 prompt 除 reference-context 槽外一致，C1 只带 top-1 不可信候选；显式 width=16 保持，模型/参考冲突阻断；H04 的 ask 仍独立记录 `SECOND_SCREW_CONSTRAINT`，H05 unsupported 的 Schema 指标为 not-applicable；H04/H05/H07 始终 deny CAD。malformed output 留在 16-run denominator 并使批次失败；重试仅在一个 logical run 内发生且受 2 次限制。
 - 限制：未运行全仓测试、formal preflight、读取凭据、外部网络/模型、正式 batch/ledger 或 CAD/STEP。没有实现持久化运行/确认恢复。实现状态 `review`，等待独立只读复核；之后负责人还须接受精确实现 commit/hash，再另行考虑 formal preflight。真实请求必须独立授权。
 - 结果：代码与测试已完成，文档状态同步为 `review`；实现提交为 `5d5b72b`。本条为后续文档收束提交。
+
+### RET-006-HELDOUT-PAIRED-C0C1-20261117-01 / Codex / enforce artifact hashes at offline entry / 2026-11-17
+
+- 动作：处理独立复核提出的 P2：profile/runner 原先只在独立调用 integrity helper 时验证全部冻结 artifact hashes，服务构造本身没有强制运行这项校验。
+- 修复：`RET006PairedService.__init__` 现在强制调用只读 `run_ret006_offline_preflight()`；任何输入、prompt、contract、RET-002 config 或 RET-001 manifest 哈希不匹配都在运行前 fail closed。labels 正文仍不读取，formal preflight、batch/ledger、凭据、网络、模型、CAD 均不触发。
+- 测试：新增哈希失配构造失败测试并断言 `FakeTransport.call_count == 0`；固定 CAD venv 定向回归 `257 tests, OK (skipped=1)`，`py_compile`、`git diff --check` 通过。inputs、labels、prompt、contract、RET-002 config、RET-001 manifest 六项哈希均与已接受 scope 一致。
+- 状态：保持 `review`，等待再次独立只读复核；复核后负责人仍须接受精确实现 hash 才能考虑 formal preflight。
