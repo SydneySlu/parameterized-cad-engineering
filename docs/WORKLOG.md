@@ -3719,3 +3719,12 @@ commit=待提交
 - 验证：固定 CAD venv 定向套件 **268 passed, 1 existing skip**；只读 formal preflight `ok=true`、无错误，16 runs、2 attempts/run、32 HTTP，CAD runtime 通过，labels 未读，batch 目录不存在。既有 CadQuery/pyparsing/nptyping deprecation warnings。`py_compile` 与 `git diff --check` 在提交前复核。
 - 边界：未读取凭据或 labels 正文，未访问网络/模型，未创建正式 batch/ledger/raw，未运行 CAD/STEP；`FORMAL_EVALUATION_ALLOWED=False` 保持。Approval dataclass 不是签名凭证；任何 live 调用仍须以本对话中负责人真实授权为依据。
 - 状态：`review`。下一步提交 exact candidate 后交另一 Agent 只读复核；通过后由负责人接受 exact implementation hash，方可按已授权范围运行模型 batch。eligible run 仍需逐条件新鲜确认后才能进入 CAD；H04/H05/H07 永久 CAD-deny。
+
+### RET-006-HELDOUT-PAIRED-C0C1-20261117-01 / Codex 中枢 / live batch extraction / 2026-11-17
+
+- 动作：负责人接受实现 HEAD `63bf04263192c398f365ee372318253cb021fa3e`；依据此前精确批准执行唯一 batch `ret006-heldout-paired-20261117-01`，DeepSeek `deepseek-flash`，8 条冻结输入 × C0/C1。
+- 执行前：仓库根、分支、HEAD、干净状态及 batch 目录不存在均通过核对。入口再次执行只读 formal preflight：16 logical runs、每 run 2 次、总计 32 HTTP 上限；6 项冻结 hash 匹配；labels 未读；CAD runtime 通过；global gate 仍 false。
+- 结果：16/16 logical runs 完成，账本和 summary 均为 16 次 HTTP（预算 16/32），summary=`awaiting_confirmation`；每 run 均只尝试 1 次。H01/H02/H03/H06/H08 的 C0/C1 共 10 run 均为 answer、Schema pass，抽取值分别为 bore24、bore30、bore70+single screw、最终 bore12、bore24+width16，均待逐 run 新鲜确认。H04/H05/H07 的 C0/C1 共 6 run 均拒绝并保持 scope-level CAD deny；规则结果分别为 `SECOND_SCREW_CONSTRAINT`、unsupported H7 tolerance、`CATALOG_MISMATCH`。
+- 证据与边界：16 个 raw 文件留在 ignored `batch/raw/`；summary 仅记录脱敏路径/hash 元数据。后审未打开 raw 正文或 labels 正文。批次内无 pipeline/CAD/STEP 文件；没有调用 CAD。检索结果仅作 8 条输入的逐例描述，不声称统计显著或普遍收益。
+- 验证：固定 CAD venv RET-006 及相关回归 **268 项通过，1 项既有 skip**；只读 formal preflight `ok=true`；批次后审计确认 16 条分母、账本 16 次、16 个 raw 文件、无 CAD/STEP。`FORMAL_EVALUATION_ALLOWED=False`。
+- 下一步：向负责人分别展示 H01/H02/H03/H06/H08 的 C0 和 C1 抽取结果；只有逐 logical run 获得新的明确确认后，才可运行对应 CAD/STEP。H04/H05/H07 永久不可进入 CAD。

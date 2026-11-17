@@ -69,7 +69,7 @@
 - [x] 完成 C1 检索级诊断（RET-003；固定环境运行、上游回归、结果/报告交叉核对和中枢验收均通过；公平 C2 尚未定义，端到端收益仍需等 APP-001）
 - [x] RET-004：exact batch `ret004-paired-live-20261116-01` 已完成 4/4 次真实 DeepSeek `deepseek-flash` 请求。R01 C0/C1 均抽取 `bore_d=24`，负责人分别确认后各自完成 CAD/STEP 导出与回读；R02 C0/C1 拒绝阳极氧化并保持 CAD-deny，无 CAD/STEP。summary=`complete`，ledger 4/8 次 HTTP。独立复核 `pass`，已合入本地 `main`；四 run 的检索效果仅作描述性报告，不外推为统计结论。
 - [x] RET-005：单族受控参考池 Web 闭环已实现并 fast-forward 合入本地 `main=c24a42b`；固定 CAD venv 专项 159 项通过（1 个既有 skip），中枢独立复核 `pass`。用户可从 retrieval_source 样本选 3–5 个参考，服务在池内按 RET-002 检索并安全展示 top-k；C0/C1 共用上下文组装，显式参数优先和歧义 fail-closed，确认前阻断、确认后按 run 隔离。仅离线/FakeTransport 验证，不证明检索收益或真实 LLM 能力；无 batch、凭据读取或真实请求。下一步另建 held-out C0/C1 scope，冻结输入、标签、模型、prompt、检索配置和预算后独立复核与申请正式授权。
-- [ ] RET-006-HELDOUT-PAIRED-C0C1-20261117-01：负责人已接受 exact scope/hash `e8c2338` 与实现 HEAD `b1b0e13`，独立复核和只读 formal preflight 均通过；负责人现已明确批准 batch `ret006-heldout-paired-20261117-01`、DeepSeek `deepseek-flash`、16 runs、最多 32 HTTP 及凭据/网络请求。但现有实现没有 RET-006 live runner（仅 FakeTransport），故尚未发送请求。先实现受同一精确 scope 约束、预算账本绑定的正式入口，固定环境测试及独立只读复核后重跑 preflight，再执行已批准 batch。每个可 CAD run 仍需单独新鲜确认，H04/H05/H07 永久 CAD-deny。
+- [ ] RET-006-HELDOUT-PAIRED-C0C1-20261117-01：负责人接受实现 HEAD `63bf042`；独立只读复核与 268 项固定环境回归通过，formal preflight 通过。获批唯一 batch `ret006-heldout-paired-20261117-01` 已完成 16/16 次真实请求，ledger 16/32，summary=`awaiting_confirmation`。H01/H02/H03/H06/H08 的 C0/C1 均 answer 且 Schema pass，当前均待逐 run 新鲜确认；H04/H05/H07 两条件均 blocked 并永久 CAD-deny。先逐条向负责人展示待确认抽取，再仅对明确确认的 logical run 执行 CAD/STEP；没有 CAD 确认不得运行。真实对照只作逐例描述，不宣称普遍检索收益。
 
 ## 阶段 4：轻量版交付
 
@@ -101,7 +101,7 @@
 
 ## 验证分层与后续清单
 
-- [ ] RET-006 held-out C0/C1：按独立复核 findings 完成窄修候选，固定 CAD venv 定向套件 268 项通过（1 项既有 skip），只读 formal preflight 通过且正式 batch 目录不存在。当前待独立只读复核本轮 exact implementation commit/hash，以及负责人接受该精确实现 hash；通过前不得读取凭据或发送请求。`RET006Approval` 是调用方对外部会话授权的显式范围断言，不是可验证创建者身份的签名凭证；调用 live entry 仍须依据负责人在对话中的真实授权。请求结束后逐 run 审阅抽取结果；H04/H05/H07 永久 CAD-deny，其余每条件须新鲜确认才可进入 CAD。
+- [ ] RET-006 后续收束：真实 batch 已完成并等待 CAD 逐 run 确认。正式入口的 approval assertion 记录精确 scope，但不认证对象创建者身份；信任依据是负责人在对话中的真实授权。当前未确认的 eligible runs 均保持 `needs_confirmation`，H04/H05/H07 永久 CAD-deny。
 
 - 首期单族确定性覆盖：复用 15 行目录、Schema/IR/CAD 回归，A1 只补连接层及隔离/失败语义，避免重复堆测试。
 - 语言覆盖：主闭环后按真实用语与失败假设增加输入；不将条件/模型重复次数当独立需求，不以无限 prompt 对照代替集成。
