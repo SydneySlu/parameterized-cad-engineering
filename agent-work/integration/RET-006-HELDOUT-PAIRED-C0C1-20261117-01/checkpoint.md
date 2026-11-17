@@ -117,7 +117,7 @@ Current exact artifact hashes:
 ## Exact implementation handoff
 
 - Live runner 基线提交：`f23e458c5839c59cf3b391dcdacbfd162bdab921`（含 working tree 中的 live-path 候选）；收束提交：`cf75ca65815a6168577bf6211f624deea1569d87`（失败终态保真修复、测试和文档）；`1738e1efd04864d5c8bf1161e2a02e52f51e9a79`（RET-006 authorization/live runner 代码）。
-- Exact review target HEAD：`1738e1efd04864d5c8bf1161e2a02e52f51e9a79`，branch `codex/RET-006-HELDOUT-C0C1-SCOPE`，提交后工作区干净。
+- Exact review target HEAD：`96035664a6ef29ab635bf56a2de2009b12677e39`，branch `codex/RET-006-HELDOUT-C0C1-SCOPE`，提交后工作区干净。最新提交后重新运行只读 formal preflight：`ok=true`、无 errors、batch 目录不存在、CAD runtime pass、labels 未读、global formal gate false。
 - Independent reviewer focus: approval is a profile-bound code object (authorization scope is exact and user authorization already exists in conversation); check that live entry never reaches credential loader before approval+formal preflight, actual requests always go through canonical-path budget ledger, raw metadata cannot escape batch, and failed/partial matrix cannot be finalized as complete. Verify summary denominator, retry cap, error evidence, hard CAD deny and that no live/CAD action is triggered by tests.
 - After independent review, ask owner to accept this exact implementation HEAD. Only then invoke the approved RET-006 live batch. That model-request approval does not authorize CAD: present each eligible C0/C1 extraction separately to the owner and require fresh confirmation before running CAD; never CAD-run H04/H05/H07.
 - No production credentials, live request, formal batch/ledger/raw, CAD or STEP was used while preparing this handoff.
