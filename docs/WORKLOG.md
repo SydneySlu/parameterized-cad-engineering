@@ -3744,3 +3744,11 @@ commit=待提交
 - 审计：固定 CAD venv 对全部十个 eligible run 的 summary/confirmation/pipeline summary/index/STEP containment/size/hash 做只读比对，全部一致；H04/H05/H07 六条仍 scope-denied 且无输出目录。batch=`complete`，HTTP 16/32；labels/raw 正文未读。第一次审计 helper 使用错误 summary 文件名，H01 C0 执行后审计停下；按真实 `summary.json`/`index.json` 结构恢复其证据，后续三条完成，未重复请求或覆盖既有产物。
 - 文档 checkpoint 提交：`8a49b45`（本条随提交 amend 记录）。
 - 下一步：负责人对十份 STEP 做 FreeCAD 人工目视检查；完成后再独立只读复核并收束 RET-006。此结果不代表制造适用性或广泛检索收益。
+
+### RET-006-HELDOUT-PAIRED-C0C1-20261117-01 / Codex 中枢 / final read-only closeout review / 2026-11-17
+
+- 动作：负责人报告 10 份已生成 STEP 的 FreeCAD 人工目视检查无问题；中枢对 RET-006 最终批次和 CAD 证据做独立只读审计。
+- 验证：固定 CAD venv 只读脚本核对六项冻结 hash、batch/profile/model、16-run summary、16/32 ledger、10 条逐 run 确认及 STEP 文件 containment/bytes/SHA-256/pipeline summary/index；全部通过。H04/H05/H07 六条仍 `denied_by_scope`，无 CAD 输出。`FORMAL_EVALUATION_ALLOWED=False`。labels 仅读字节计算 SHA-256、未解析 JSON；raw 正文和凭据未读。`git diff --check 63bf042..HEAD` 通过；工作区审计时干净。
+- 结论：`pass`，无阻塞发现。负责人目视验收与自动化 STEP 回读证据分开记录；结果仅支持这八条输入上的逐例描述，不声称统计显著、广泛检索收益或制造认证。完整审查记录：`agent-work/reviews/RET-006-HELDOUT-PAIRED-C0C1-20261117-01-codex-closeout-review.md`。
+- 状态/下一步：任务仍为 `review`，待按项目流程合入 `main` 后才能标为 `done`。本轮未修改 batch/ledger/raw/CAD/STEP，也未触发模型或 CAD 执行。
+- 文档审查记录提交：`00a2426`（本条随提交 amend 记录）。

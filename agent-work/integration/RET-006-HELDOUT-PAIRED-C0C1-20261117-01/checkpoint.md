@@ -1,7 +1,7 @@
 # RET-006 held-out paired C0/C1 — checkpoint
 
 - Task: `RET-006-HELDOUT-PAIRED-C0C1-20261117-01`
-- Status: `review` (RET-006 live entry implemented; current implementation candidate requires independent read-only review and owner acceptance of this exact implementation hash before live execution)
+- Status: `review` (the exact implementation was accepted and the authorized batch completed; all eligible CAD runs and owner visual inspection are complete; Codex read-only closeout review passed; merge to `main` remains the final task gate)
 - Owner scope acceptance: `e8c2338868fa464b3681e214e907d88259b8d051` (2026-11-17)
 - Implementation commit: `5d5b72b` (`feat: add RET-006 offline paired runner [RET-006]`)
 - Initial scope-preparation commits: `221a3359cecea22f619ad4394cd7432043ae4ccc`, `cfdc26d5d6e4cc50f6080818777d4452afc309c2`
@@ -170,3 +170,10 @@ Current exact artifact hashes:
   - H06 C1: 122,064 bytes; SHA-256 `362b76ccacfa45b8e4fe26a4d51514a0944f2d3f75513f857c08f4736010b138`.
 - Validation command: fixed CAD venv inline read-only audit over the exact batch; result `AUDIT PASS`, 10 CAD successes, 6 scope denies, labels not read, 16 HTTP attempts. A first post-run audit helper assumed a nonexistent `pipeline_summary.json`; it stopped after H01 C0 STEP generation. The actual pipeline evidence is `summary.json` and `index.json`; H01 C0 was recovered from those files, then the remaining three runs executed and the full audit passed. No output was overwritten or model request repeated.
 - Current next step: owner performs FreeCAD visual inspection of all ten STEP files, then Codex performs final read-only closeout review. These STEP results remain deterministic pipeline/round-trip evidence, not manufacturing certification or broad retrieval-effect evidence.
+
+## Owner visual inspection and final read-only closeout — 2026-11-17
+
+- Owner reports that FreeCAD visual inspection of the generated STEP files found no issue. This is recorded as owner visual acceptance, not as a separate geometry certification.
+- Codex read-only review: `pass`; report: `agent-work/reviews/RET-006-HELDOUT-PAIRED-C0C1-20261117-01-codex-closeout-review.md`.
+- Verified exact batch/profile identity, all six frozen hashes, summary/ledger totals (16/16 HTTP, 16 planned runs, 32 cap), ten confirmed eligible runs and all corresponding STEP/pipeline summary/index hashes and sizes. H04/H05/H07 C0/C1 remain scope-denied with no CAD output. Labels JSON and raw bodies were not opened; labels hash was checked from bytes. `FORMAL_EVALUATION_ALLOWED=False` remains unchanged.
+- No blocking findings. The task remains `review` pending merge to `main`; the empirical claim remains descriptive and limited to these eight inputs.
