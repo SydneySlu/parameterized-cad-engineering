@@ -796,12 +796,12 @@ CC 必须用固定 synthetic fixtures 覆盖：合法 answer、缺 `bore_d`、�
 
 ### 决策提案
 
-1. 在 RET-005 产品闭环之后，开展一个新的、单族 held-out C0/C1 对照候选：8 条全新自然语言输入 × C0/C1，共 16 个 logical run；固定 DeepSeek `deepseek-flash`、`app001-extraction.v5` / `app001-io.v1`、现有后处理和 CAD 链路。C0/C1 的唯一变量为 `reference_context`。
+1. 在 RET-005 产品闭环之后，开展一个单族 paired C0/C1 对照候选：8 条文本和 ID 未复用的自然语言输入 × C0/C1，共 16 个 logical run；样本是既有行为类别的新措辞变体，不主张语义新颖、独立行为类别或代表性。固定 DeepSeek `deepseek-flash`、`app001-extraction.v5` / `app001-io.v1`、现有后处理和 CAD 链路。C0/C1 的唯一变量为 `reference_context`。
 2. C1 使用 RET-005 的共享 `assemble_pool_c0` / `assemble_pool_c1` 接口、固定 RET-002 distance policy/config 和距离权重、3 个已登记 `retrieval_source` 样本 `catalog-bore-006/020/050`，并在 RET-006 scope 中固定 top-k=1。RET-001 当前只有 3 个允许检索来源；top-k=3 会每次注入全部候选，只留下排序变化，因此本实验用 top-k=1 检验查询驱动的候选选择。该 override 不修改 RET-002 config。实验参考池固定，不把用户选择池作为额外变量；模型输入只允许安全参数参考和强制 untrusted 声明。
-3. 输入涵盖目录合法值、cm→mm、70 mm 严格阈值、80 mm/单螺钉冲突、H7 unsupported、最终值纠正、非法 width 和显式 width 与检索候选差异。每条输入必须能从自身文本抽取唯一 bore query；缺失/歧义 bore 不进入该配对矩阵，避免将请求前阻断误当模型对照结果。
+3. 输入涵盖目录合法值、cm→mm、70 mm 严格阈值、80 mm/单螺钉冲突、H7 unsupported、最终值纠正、非法 width 和显式 width 与检索候选差异。它们与 APP-003/APP-004/RET-004 存在行为类别重叠，故本对照回答的是这些新措辞变体上 C0/C1 的逐例差异，不称为语义 held-out 泛化。每条输入必须能从自身文本抽取唯一 bore query；缺失/歧义 bore 不进入该配对矩阵，避免将请求前阻断误当模型对照结果。
 4. 模型输入与 evaluator labels 物理分离；runner 只绑定标签 hash，不得打开标签或让标签影响 query、参考池、prompt、CAD deny 或输出。需要硬性安全阻断的样本限制写入经审查的 scope/profile，而非模型可见标签。
 5. 建议预算上限为每 logical run 2 次 HTTP、全批 32 次；失败保留在 16-run 分母。规则冲突 H04、不支持 H7 的 H05、Schema 不合格 H07 在 scope 中永久 CAD-deny。其余样本只有在抽取、Schema/规则通过并经负责人对具体 condition/run 新鲜确认后，方可 CAD。
-6. 结果只作逐例描述，重点报告显式参数保真、unsupported/冲突处理、Schema/规则、CAD 前阻断、每个获准确认 run 的 STEP/readback 和预算。n=8 不做显著性检验，不声称广泛泛化或 RET-002 普遍提升 CAD 成功率。
+6. evaluator labels 分开标注模型决策、unsupported 识别、用户显式参数抽取/保真、确定性 Schema/规则结果及 CAD 资格；不得用一个行为标签混合模型错误与下游安全拒绝。结果只作逐例描述，重点报告显式参数保真、unsupported/冲突处理、Schema/规则、CAD 前阻断、每个获准确认 run 的 STEP/readback 和预算。n=8 不做显著性检验，不声称语义 held-out 泛化、广泛泛化或 RET-002 普遍提升 CAD 成功率。
 7. 固定 inputs、labels、v5 prompt、contract、RET-001 manifest 和 RET-002 config 的 hash 记录于 scope。scope 独立复核和负责人接受 exact committed hashes 后，才可实现专用版本化 profile/runner；实现复核后可运行 formal preflight；真实请求仍需负责人单独批准具体 batch、模型和 32 次 HTTP cap。
 
 ### 边界

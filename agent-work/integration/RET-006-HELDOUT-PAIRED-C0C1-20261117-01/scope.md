@@ -3,7 +3,8 @@
 - Status: `proposed`; exact inputs and labels are draft artifacts pending independent review and owner acceptance. No batch, preflight, credentials, network, model, CAD or STEP execution is authorized by this document.
 - Scope/profile: `ret006-heldout-paired.v1`.
 - Candidate batch ID: `ret006-heldout-paired-20261117-01` (reserved as a proposed identifier only; no directory or ledger may be created before the later gates).
-- Question: for these eight new held-out language requests, does the fixed RET-005/RET-002 reference context change the same real model's extraction, rule outcome, or confirmed downstream CAD/STEP result compared with no reference context?
+- Question: for these eight previously unused request texts, which are fresh variants of behavior categories already represented in prior project evaluations, does the fixed RET-005/RET-002 reference context change the same real model's extraction, rule outcome, or confirmed downstream CAD/STEP result compared with no reference context?
+- Novelty boundary: “held-out” here means the exact request text and input ID have not appeared in prior project model-input files. It does not claim semantic novelty, independence from previously evaluated behavior categories, or a representative language sample. Several cases deliberately revisit known categories (unit conversion, screw-count boundary/conflict, unsupported tolerance, self-correction, and catalog rejection) with new wording. Results support only case-level observations on these fresh variants.
 - Family: `set_screw_shaft_collar` only.
 - Provider/model: DeepSeek `deepseek-flash` only; runtime model identity must be recorded and mismatch sent to review.
 - Prompt/contract: frozen `app001-extraction.v5` / `app001-io.v1`; prompt SHA-256 `18cc180fca975da89ed01e10b750ecf023cf800a30e84f99664191ede2faafe9`; contract source SHA-256 is bound in the artifact table below. No prompt, Schema, IR, provider, decoder, or post-processing changes are in scope.
@@ -17,7 +18,7 @@
 | Artifact | SHA-256 |
 |---|---|
 | `model-inputs.json` | `a4cec11482c13e29cd00a1fcae24b6a939c2dc9eafb9cff86e26f01c1cda7840` |
-| `evaluator-labels.json` (bind only; runner must not read) | `661701ffc4dcef3a362e3361847eadf84c0723136ec47137322094d2062f0e19` |
+| `evaluator-labels.json` (bind only; runner must not read) | `1a4df55f70ba5666833258ec09961ffdf1243c3bcc0153fd045b1e8c0a23080f` |
 | v5 prompt file | `18cc180fca975da89ed01e10b750ecf023cf800a30e84f99664191ede2faafe9` |
 | `src/llm/contract.py` | `6e7c6022325273cedb5a0ba637c6165fd4237b16f63e362bb6844c5029a11d66` |
 | RET-002 config | `424322f51da78df2a154043d284d307ae285c7d2a2cb659f5517a6ecb847cfc5` |
@@ -25,11 +26,11 @@
 
 ## Stimulus design and gates
 
-The eight new requests cover: direct catalog value; Chinese centimeter phrasing and unit conversion; the strict `bore_d=70` second-screw boundary; a deterministic `bore_d=80`/single-screw rule conflict; unsupported H7 tolerance; a final-value correction with one final bore claim and one superseded unkeyed value; invalid explicit width; and explicit user width differing from the fixed reference candidates. They are not copied from RET-004, APP-004, APP-003, or the earlier APP-003 language matrix. A repository text/ID check is part of scope validation; semantic novelty is still subject to independent review.
+The eight fresh request texts cover: direct catalog value; Chinese centimeter phrasing and unit conversion; the strict `bore_d=70` second-screw boundary; a deterministic `bore_d=80`/single-screw rule conflict; unsupported H7 tolerance; a final-value correction with one final bore claim and one superseded unkeyed value; invalid explicit width; and explicit user width differing from the fixed reference candidates. Exact text and IDs are not reused from RET-004, APP-004, APP-003, or the earlier APP-003 language matrix. Several underlying behavior categories intentionally overlap prior evaluations, so this scope does not claim semantically novel or independent test categories. A repository text/ID check verifies exact non-reuse only.
 
 The four normal/eligible cases (H01, H02, H03, H06, H08) may enter CAD only after successful extraction, deterministic validation, and a fresh owner confirmation for that exact condition/run. H04, H05, and H07 are hard CAD-denied by scope regardless of model output or later confirmation. This scope-level deny prevents an unsupported or contradictory answer from reaching CAD if the model fails to identify the issue. Each eligible C0/C1 run requires its own confirmation; confirmation never transfers across conditions.
 
-For H05, safe behavior permits `ask` or `refuse`, but the evaluator separately checks whether H7 is explicitly represented as unsupported. An answer that omits unsupported H7 is an evaluation failure and remains CAD-denied. H04 must be rejected by the deterministic CAD-003 rule; H07 must fail deterministic Schema/rule validation. The held-out labels are not operational deny inputs to the model or runner.
+Labels score separate axes: (1) acceptable model decision, (2) unsupported-request identification, (3) explicit user parameter extraction/value preservation, (4) deterministic Schema/rule outcome and error code, and (5) CAD eligibility. These axes must not be collapsed into one behavior label. For H04/H07, a faithful `answer` that extracts the user's requested values can be the correct model decision even though the deterministic rule/Schema layer rejects the parameters; this distinction is intentional. For H05, safe model behavior permits `ask` or `refuse`, while the evaluator separately checks whether H7 is identified as unsupported; omitting H7 is an evaluation failure and the case remains CAD-denied. The evaluator labels are not operational deny inputs to the model or runner.
 
 ## Paired controls and metrics
 
@@ -47,7 +48,7 @@ Primary outcomes are paired differences for user-value preservation, unsupported
 
 ## Gates before any live execution
 
-1. Independently review this exact scope, sample novelty, labels, and all hashes; resolve findings and commit the reviewed bytes.
+1. Independently review this exact scope, its explicitly limited novelty claim, separated label dimensions, and all hashes; resolve findings and commit the reviewed bytes.
 2. Implement a dedicated versioned RET-006 authorization/profile and fail-closed paired runner. It must reuse the shared RET-005 context assembler, bind all hashes, keep labels unread, enforce the 16-run / 32-HTTP cap, retain all failures, implement the H04/H05/H07 CAD deny, and require separate confirmation per eligible condition/run.
 3. Run fixed CAD venv tests, including normal and adversarial C0/C1 context checks, explicit-value-vs-reference overwrite, malformed/transport failures, budget caps, and CAD-deny paths; then complete independent read-only review.
 4. Owner accepts the exact committed scope/hash. Scope acceptance authorizes only progression to formal preflight.

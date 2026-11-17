@@ -3651,3 +3651,11 @@ commit=待提交
 - 边界/状态：本轮仅准备并核验 scope；未实现 profile/runner，未创建 batch/ledger，未跑 formal preflight，未读凭据或 `.env`，未访问网络/模型，未运行 CAD/STEP，未读取历史 raw 正文；`FORMAL_EVALUATION_ALLOWED=False` 保持。状态 `review`，待独立只读复核和负责人接受 exact committed scope/hash。
 - 下一步：先完成独立复核；若通过，再由负责人接受 exact scope/hash。之后实现 RET-006 专用 profile/runner 并做离线验证；formal preflight 与真实请求批准仍是后续独立 gates。
 - 提交：scope-preparation commit `221a335`；本轮仅本地分支提交，未 push/merge。
+
+### RET-006-HELDOUT-PAIRED-C0C1-20261117-01 / Codex / independent-review revision / 2026-11-17
+
+- 动作：根据独立只读复核的 P1/P2 findings 修订 RET-006 scope 主张和 evaluator labels；没有替换输入文本。
+- 修订：将“held-out”限定为 exact input text/ID 未复用，明确样本是既有行为类别的新措辞变体，不主张语义新颖、独立类别或代表性；标签分别记录模型决策、unsupported 识别、显式参数、Schema/规则结果和 CAD 资格，避免把模型决策与下游确定性拒绝合并评分。同步 ADR-0029、PROJECT_STATUS、PROJECT_PLAN 和 checkpoint。
+- 哈希：inputs 保持 `a4cec11482c13e29cd00a1fcae24b6a939c2dc9eafb9cff86e26f01c1cda7840`；更新后的 evaluator-labels=`1a4df55f70ba5666833258ec09961ffdf1243c3bcc0153fd045b1e8c0a23080f`。其余冻结 artifact hash 未改。
+- 验证：Python 标准库校验两份 JSON 均可解析，8 个 input/label ID 顺序及 scope ID 一致；所有标签都含独立的模型决策、unsupported、显式参数、Schema/规则、CAD 资格字段，旧 `expected_behavior` 已清除。inputs/labels SHA-256 实值与 scope/checkpoint 一致；`git diff --check` 通过。本轮没有实现 profile/runner、创建 batch/ledger、运行 preflight、读取凭据、访问网络/模型或执行 CAD/STEP；`FORMAL_EVALUATION_ALLOWED=False` 保持。
+- 状态/下一步：仍为 `review`，待独立复核修订后的精确提交和哈希；之后再由负责人决定是否接受 exact scope/hash。真实请求仍须后续 preflight 和单独授权。
