@@ -16,14 +16,33 @@ from integration.ret006_paired_runner import (
 from llm.contract import CONTRACT_VERSION, FORMAL_EVALUATION_ALLOWED, PROMPT_VERSION
 from llm.ret006_authorization import (
     RET006_DENIED_INPUT_IDS, RET006_INPUT_IDS, RET006_MAX_HTTP,
-    RET006_MAX_LOGICAL_RUNS, RET006Authorization, authorize_ret006,
-    approve_ret006_live_batch,
+    RET006_MAX_LOGICAL_RUNS, RET006Authorization, RET006Approval, authorize_ret006,
+    RET006_BATCH_ID, RET006_PROFILE_ID, RET006_INPUTS_SHA256, RET006_LABELS_SHA256,
+    RET006_PROMPT_SHA256, RET006_CONTRACT_SHA256, RET006_MANIFEST_SHA256,
+    RET006_CONFIG_SHA256, RET006_MAX_ATTEMPTS_PER_RUN,
 )
 from llm.transport import (
     COND_HTTP_5XX, FakeTransport, PreparedRequest, TransportError, TransportResponse,
 )
 from llm.budget import BudgetAwareTransport, BudgetLedger, BudgetExhausted
 from llm.retry import send_with_retry
+
+
+def _approval(**overrides):
+    values = {
+        "owner_approval_basis": "owner explicitly approved this exact RET-006 batch in the current conversation",
+        "batch_id": RET006_BATCH_ID, "profile_id": RET006_PROFILE_ID,
+        "inputs_sha256": RET006_INPUTS_SHA256, "labels_sha256": RET006_LABELS_SHA256,
+        "prompt_sha256": RET006_PROMPT_SHA256, "contract_sha256": RET006_CONTRACT_SHA256,
+        "manifest_sha256": RET006_MANIFEST_SHA256,
+        "retrieval_config_sha256": RET006_CONFIG_SHA256,
+        "provider": "DeepSeek", "model": "deepseek-flash",
+        "logical_runs": RET006_MAX_LOGICAL_RUNS,
+        "max_attempts_per_run": RET006_MAX_ATTEMPTS_PER_RUN,
+        "max_http": RET006_MAX_HTTP, "credentials_and_network_approved": True,
+    }
+    values.update(overrides)
+    return RET006Approval(**values)
 
 
 def _envelope(*, bore: float, width: float | None = None, second_screw: int | None = None,
@@ -102,7 +121,7 @@ class TestRET006OfflineProfile(unittest.TestCase):
 
     def test_approved_formal_preflight_is_read_only_and_exactly_bound(self):
         result = run_ret006_formal_preflight(
-            auth=authorize_ret006(), approval=approve_ret006_live_batch()
+            auth=authorize_ret006(), approval=_approval()
         )
         self.assertTrue(result["ok"], result["errors"])
         self.assertTrue(result["formal_preflight"])
@@ -114,8 +133,33 @@ class TestRET006OfflineProfile(unittest.TestCase):
     def test_preflight_rejects_scope_mismatched_approval(self):
         from dataclasses import replace
         with self.assertRaisesRegex(ValueError, "APPROVAL_SCOPE_MISMATCH"):
-            approval = replace(approve_ret006_live_batch(), max_http=33)
+            approval = replace(_approval(), max_http=33)
             run_ret006_formal_preflight(auth=authorize_ret006(), approval=approval)
+
+    def test_live_entry_rejects_missing_or_mismatched_approval_before_credentials(self):
+        with patch("integration.ret006_paired_runner.load_deepseek_environment",
+                   side_effect=AssertionError("credentials must not be touched")) as loader:
+            with self.assertRaisesRegex(RET006PreflightError, "OWNER_APPROVAL_REQUIRED"):
+                run_ret006_paired_batch(approval=None)
+            with self.assertRaisesRegex(RET006PreflightError, "OWNER_APPROVAL_REQUIRED"):
+                run_ret006_paired_batch(approval=object())
+            bad = _approval()
+            object.__setattr__(bad, "max_http", 33)
+            with self.assertRaisesRegex(RET006PreflightError, "APPROVAL_OR_SCOPE_INVALID"):
+                run_ret006_paired_batch(approval=bad)
+        loader.assert_not_called()
+
+    def test_public_formal_service_constructor_rejects_before_transport(self):
+        auth = authorize_ret006()
+        from llm.real_transport import DeepSeekTransport
+        transport = DeepSeekTransport(auth)
+        ledger = type("Ledger", (), {"authorization": auth, "_batch_dir": __import__("pathlib").Path("/tmp/ret006")})()
+        with self.assertRaisesRegex(RET006OfflineOnlyError,
+                                    "FORMAL_CONSTRUCTION_REQUIRES_APPROVED_ENTRY"):
+            RET006PairedService(auth=auth, transport=transport, formal=True,
+                                ledger=ledger, batch_dir=ledger._batch_dir,
+                                approval=_approval(),
+                                formal_preflight={"ok": True, "formal_preflight": True})
 
     def test_live_entry_rejects_missing_approval_before_any_side_effect(self):
         transport = _transport_for_matrix()
@@ -129,28 +173,47 @@ class TestRET006OfflineProfile(unittest.TestCase):
                    side_effect=AssertionError("must reject transport first")):
             with self.assertRaisesRegex(RET006PreflightError, "EXACT_FAKE_TRANSPORT"):
                 run_ret006_paired_batch(
-                    approval=approve_ret006_live_batch(), transport=object()
+                    approval=_approval(), transport=object()
                 )
         self.assertEqual(transport.call_count, 0)
 
     def test_raw_metadata_summary_is_redacted_and_batch_contained(self):
         body_secret = "API_KEY_SHOULD_NEVER_APPEAR"
-        allowed = _safe_raw_meta({
-            "retained": True,
-            "path": "work/app001-runs/ret006-heldout-paired-20261117-01/raw/response.json",
-            "body_length": 23, "saved_length": 23,
-            "body_sha256": "a" * 64, "body": body_secret,
-            "authorization": body_secret,
-        })
+        import os
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            batch = root / "work/app001-runs" / RET006_BATCH_ID
+            raw = batch / "raw"
+            raw.mkdir(parents=True)
+            response = raw / "response.json"
+            response.write_text("{}", encoding="utf-8")
+            with patch("integration.ret006_paired_runner.REPO_ROOT", root), patch(
+                    "integration.ret006_paired_runner._RUN_ROOT", root / "work/app001-runs"):
+                allowed = _safe_raw_meta({
+                    "retained": True,
+                    "path": response.relative_to(root).as_posix(),
+                    "body_length": 23, "saved_length": 23,
+                    "body_sha256": "a" * 64, "body": body_secret,
+                    "authorization": body_secret,
+                })
+                root_file = batch / "batch_summary.json"
+                root_file.write_text("{}", encoding="utf-8")
+                rejected_root = _safe_raw_meta({"retained": True,
+                                                 "path": root_file.relative_to(root).as_posix()})
+                outside = root / "outside.json"
+                outside.write_text("{}", encoding="utf-8")
+                link = raw / "escape.json"
+                os.symlink(outside, link)
+                rejected_link = _safe_raw_meta({"retained": True,
+                                                "path": link.relative_to(root).as_posix()})
         self.assertNotIn("body", allowed)
         self.assertNotIn("authorization", allowed)
         self.assertNotIn(body_secret, json.dumps(allowed))
-        invalid = _safe_raw_meta({
-            "retained": True, "path": "/tmp/outside.json", "body_sha256": "b" * 64,
-        })
-        self.assertFalse(invalid["retained"])
-        self.assertNotIn("path", invalid)
-        self.assertEqual(invalid["error"], "RAW_RETENTION_PATH_INVALID")
+        for invalid in (rejected_root, rejected_link):
+            self.assertFalse(invalid["retained"])
+            self.assertNotIn("path", invalid)
+            self.assertEqual(invalid["error"], "RAW_RETENTION_PATH_INVALID")
 
 
 class TestRET006BudgetReservation(unittest.TestCase):

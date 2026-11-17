@@ -3711,3 +3711,11 @@ commit=待提交
 - 下一步：独立只读复核当前实现提交并由负责人接受 exact implementation hash；之后才可使用已批准的唯一 batch 请求授权。抽取结果逐 run 审阅，eligible run 需新鲜逐条件确认后才可进入 CAD，H04/H05/H07 永久禁止 CAD。
 - 提交：实现与失败状态修复 `cf75ca6`、`1738e1e`；交接记录 `9603566`、`4de1506`。Exact review target HEAD=`4de150606cf55f399b68054e274ee82c45712211`，工作区干净。
 - CAD 边界：模型抽取批准不等于每个 run 的 CAD 确认；H04/H05/H07 继续 scope-level deny，其余每个 condition/run 需要 fresh owner confirmation 后方可 CAD。
+
+### RET-006-HELDOUT-PAIRED-C0C1-20261117-01 / Codex / independent-review findings narrow fix / 2026-11-17
+
+- 动作：针对独立只读复核报告的两个 P1 授权边界和一个 P2 raw 路径问题，修订 RET-006 approval 表示、正式 service 构造入口和 raw summary 路径校验。
+- 修复：`RET006Approval` 所有字段改为显式必填，移除无条件 approval 工厂；文档明确它只是调用方对外部授权的断言，Python 不验证创建者身份。formal service 构造要求内部 entry token、scope 匹配 approval 和成功 formal-preflight 结果；唯一正式构造点在 `run_ret006_paired_batch()`。raw metadata 只允许 canonical batch 的 `raw/` 子目录，并拒绝目录外 symlink。
+- 验证：固定 CAD venv 定向套件 **268 passed, 1 existing skip**；只读 formal preflight `ok=true`、无错误，16 runs、2 attempts/run、32 HTTP，CAD runtime 通过，labels 未读，batch 目录不存在。既有 CadQuery/pyparsing/nptyping deprecation warnings。`py_compile` 与 `git diff --check` 在提交前复核。
+- 边界：未读取凭据或 labels 正文，未访问网络/模型，未创建正式 batch/ledger/raw，未运行 CAD/STEP；`FORMAL_EVALUATION_ALLOWED=False` 保持。Approval dataclass 不是签名凭证；任何 live 调用仍须以本对话中负责人真实授权为依据。
+- 状态：`review`。下一步提交 exact candidate 后交另一 Agent 只读复核；通过后由负责人接受 exact implementation hash，方可按已授权范围运行模型 batch。eligible run 仍需逐条件新鲜确认后才能进入 CAD；H04/H05/H07 永久 CAD-deny。

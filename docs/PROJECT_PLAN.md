@@ -101,7 +101,7 @@
 
 ## 验证分层与后续清单
 
-- [ ] RET-006 held-out C0/C1：专用 live runner 与只读 formal preflight 已实现并通过当前固定环境定向回归；中枢修复了外层 finalize 覆盖 `failed` 的状态问题。下一步独立只读复核本轮 exact implementation commit/hash，负责人接受后方可按既有授权发送模型请求。请求结束后，逐 run 审阅抽取结果；H04/H05/H07 永久 CAD-deny，其余每条件须新鲜确认才可进入 CAD。
+- [ ] RET-006 held-out C0/C1：按独立复核 findings 完成窄修候选，固定 CAD venv 定向套件 268 项通过（1 项既有 skip），只读 formal preflight 通过且正式 batch 目录不存在。当前待独立只读复核本轮 exact implementation commit/hash，以及负责人接受该精确实现 hash；通过前不得读取凭据或发送请求。`RET006Approval` 是调用方对外部会话授权的显式范围断言，不是可验证创建者身份的签名凭证；调用 live entry 仍须依据负责人在对话中的真实授权。请求结束后逐 run 审阅抽取结果；H04/H05/H07 永久 CAD-deny，其余每条件须新鲜确认才可进入 CAD。
 
 - 首期单族确定性覆盖：复用 15 行目录、Schema/IR/CAD 回归，A1 只补连接层及隔离/失败语义，避免重复堆测试。
 - 语言覆盖：主闭环后按真实用语与失败假设增加输入；不将条件/模型重复次数当独立需求，不以无限 prompt 对照代替集成。

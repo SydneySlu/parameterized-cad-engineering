@@ -164,25 +164,33 @@ def authorize_ret006() -> RET006Authorization:
 
 @dataclass(frozen=True)
 class RET006Approval:
-    """Exact owner approval for the one frozen RET-006 live batch."""
+    """Caller assertion that the owner approved the exact RET-006 batch.
 
-    batch_id: str = RET006_BATCH_ID
-    profile_id: str = RET006_PROFILE_ID
-    inputs_sha256: str = RET006_INPUTS_SHA256
-    labels_sha256: str = RET006_LABELS_SHA256
-    prompt_sha256: str = RET006_PROMPT_SHA256
-    contract_sha256: str = RET006_CONTRACT_SHA256
-    manifest_sha256: str = RET006_MANIFEST_SHA256
-    retrieval_config_sha256: str = RET006_CONFIG_SHA256
-    provider: str = DEEPSEEK_PROVIDER
-    model: str = DEEPSEEK_MODEL
-    logical_runs: int = RET006_MAX_LOGICAL_RUNS
-    max_attempts_per_run: int = RET006_MAX_ATTEMPTS_PER_RUN
-    max_http: int = RET006_MAX_HTTP
-    credentials_and_network_approved: bool = True
+    This value records the approved scope, not the identity of its creator.
+    The owner approval is an external conversation fact; Python cannot prove
+    who constructed this object. Callers must only construct it after that
+    external approval has actually been given.
+    """
+
+    owner_approval_basis: str
+    batch_id: str
+    profile_id: str
+    inputs_sha256: str
+    labels_sha256: str
+    prompt_sha256: str
+    contract_sha256: str
+    manifest_sha256: str
+    retrieval_config_sha256: str
+    provider: str
+    model: str
+    logical_runs: int
+    max_attempts_per_run: int
+    max_http: int
+    credentials_and_network_approved: bool
 
     def __post_init__(self) -> None:
         mismatches = [name for name, expected in {
+            "owner_approval_basis": "owner explicitly approved this exact RET-006 batch in the current conversation",
             "batch_id": RET006_BATCH_ID, "profile_id": RET006_PROFILE_ID,
             "inputs_sha256": RET006_INPUTS_SHA256, "labels_sha256": RET006_LABELS_SHA256,
             "prompt_sha256": RET006_PROMPT_SHA256, "contract_sha256": RET006_CONTRACT_SHA256,
@@ -195,8 +203,3 @@ class RET006Approval:
         }.items() if type(getattr(self, name)) is not type(expected) or getattr(self, name) != expected]
         if mismatches:
             raise ValueError("RET006_APPROVAL_SCOPE_MISMATCH: " + ", ".join(mismatches))
-
-
-def approve_ret006_live_batch() -> RET006Approval:
-    """Return the profile-bound approval record after the owner's explicit approval."""
-    return RET006Approval()

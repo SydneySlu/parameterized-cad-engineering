@@ -40,6 +40,7 @@ _MANIFEST = REPO_ROOT / "agent-work/data/RET-001-retrieval-manifest/manifest-v0.
 _CONTRACT = REPO_ROOT / "src/llm/contract.py"
 _RUN_ROOT = REPO_ROOT / "work/app001-runs"
 _POOL_IDS = RET006_POOL_IDS
+_FORMAL_ENTRY_TOKEN = object()
 
 
 class RET006OfflineOnlyError(RuntimeError):
@@ -140,6 +141,11 @@ def validate_ret006_approval(auth: RET006Authorization, approval: RET006Approval
                  "retrieval_config_sha256", "provider", "model"):
         if getattr(approval, name) != getattr(auth, name):
             raise RET006PreflightError("RET006_APPROVAL_BINDING_MISMATCH")
+    if (approval.logical_runs != auth.max_logical_runs
+            or approval.max_attempts_per_run != auth.max_attempts_per_run
+            or approval.max_http != auth.max_batch_attempts
+            or approval.credentials_and_network_approved is not True):
+        raise RET006PreflightError("RET006_APPROVAL_BUDGET_OR_PERMISSION_MISMATCH")
 
 
 def run_ret006_formal_preflight(
@@ -212,10 +218,11 @@ def _safe_raw_meta(meta: Any) -> dict[str, Any] | None:
     candidate = safe.get("path")
     if candidate is not None:
         try:
-            resolved = (REPO_ROOT / candidate).resolve()
-            resolved.relative_to((_RUN_ROOT / RET006_BATCH_ID).resolve())
-            if Path(candidate).is_absolute() or ".." in Path(candidate).parts:
+            candidate_path = Path(candidate)
+            if candidate_path.is_absolute() or ".." in candidate_path.parts:
                 raise ValueError
+            resolved = (REPO_ROOT / candidate_path).resolve(strict=True)
+            resolved.relative_to((_RUN_ROOT / RET006_BATCH_ID / "raw").resolve())
         except (OSError, ValueError):
             safe.pop("path", None)
             safe["retained"] = False
@@ -253,7 +260,10 @@ class RET006PairedService:
 
     def __init__(self, *, auth: RET006Authorization, transport: Any,
                  formal: bool = False, ledger: BudgetLedger | None = None,
-                 batch_dir: Path | None = None):
+                 batch_dir: Path | None = None,
+                 approval: RET006Approval | None = None,
+                 formal_preflight: dict[str, Any] | None = None,
+                 _entry_token: object | None = None):
         if type(auth) is not RET006Authorization:
             raise RET006OfflineOnlyError("RET006_AUTHORIZATION_TYPE_INVALID")
         try:
@@ -262,8 +272,17 @@ class RET006PairedService:
             raise RET006OfflineOnlyError("RET006_AUTHORIZATION_INVALID") from exc
         if not formal and (type(transport) is not FakeTransport or "send" in vars(transport)):
             raise RET006OfflineOnlyError("RET006_OFFLINE_REQUIRES_EXACT_FAKE_TRANSPORT")
+        if formal and _entry_token is not _FORMAL_ENTRY_TOKEN:
+            raise RET006OfflineOnlyError("RET006_FORMAL_CONSTRUCTION_REQUIRES_APPROVED_ENTRY")
         if formal and (type(transport) is not DeepSeekTransport or ledger is None or batch_dir is None):
             raise RET006OfflineOnlyError("RET006_FORMAL_TRANSPORT_NOT_LEDGER_BOUND")
+        if formal:
+            validate_ret006_approval(auth, approval)
+            if (not isinstance(formal_preflight, dict)
+                    or formal_preflight.get("ok") is not True
+                    or formal_preflight.get("formal_preflight") is not True
+                    or formal_preflight.get("batch_id") != auth.batch_id):
+                raise RET006OfflineOnlyError("RET006_FORMAL_PREFLIGHT_REQUIRED")
         if formal and transport.authorization is not auth:
             raise RET006OfflineOnlyError("RET006_FORMAL_AUTHORIZATION_MISMATCH")
         if formal:
@@ -549,7 +568,9 @@ def run_ret006_paired_batch(
         ledger.acquire_lock()
         real_transport = DeepSeekTransport(authorization=auth)
         service = RET006PairedService(auth=auth, transport=real_transport, formal=True,
-                                      ledger=ledger, batch_dir=batch_dir)
+                                      ledger=ledger, batch_dir=batch_dir, approval=approval,
+                                      formal_preflight=preflight,
+                                      _entry_token=_FORMAL_ENTRY_TOKEN)
         service.summary.update(summary)
         service.summary["batch_status"] = "running"
         service._flush_summary()
