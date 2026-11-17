@@ -787,11 +787,11 @@ CC 必须用固定 synthetic fixtures 覆盖：合法 answer、缺 `bore_d`、�
 - `FORMAL_EVALUATION_ALLOWED=False` 保持；本提案不冻结新的实验输入、预算或 batch ID。
 - 第二零件族、图片输入和任意外部 CAD 上传继续后置，必须分别完成来源/许可、Schema、IR、确定性 CAD 和检索闭环。
 
-## ADR-0029：RET-006 held-out C0/C1 检索对照候选范围
+## ADR-0029：RET-006 paired C0/C1 检索对照范围
 
 - 日期：2026-11-17
-- 状态：proposed（scope 草案；待独立复核和负责人接受 exact hash；不授权 preflight 或真实请求）
-- 决策人：Codex 中枢提案，待项目负责人确认
+- 状态：accepted（负责人接受 exact scope/hash：`e8c2338868fa464b3681e214e907d88259b8d051`；只授权进入 profile/runner 实现，不授权 preflight 或真实请求）
+- 决策人：项目负责人，2026-11-17
 - 关联：ADR-0028、RET-001、RET-002、RET-004、RET-005；`RET-006-HELDOUT-PAIRED-C0C1-20261117-01`
 
 ### 决策提案

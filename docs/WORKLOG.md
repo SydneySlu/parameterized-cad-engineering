@@ -3666,3 +3666,18 @@ commit=待提交
 - 修订：H04/H07 的 `expected_model_decision` 改为 `ask` 或 `refuse`，遵守冻结 v5 决策检查器对确定性冲突的 P2-5 约束；显式参数抽取仍单独评分，Schema/rule reject 与 scope CAD-deny 不变。scope 的 eligible case 数由“四个”更正为“五个”，名单 H01/H02/H03/H06/H08。
 - 哈希：inputs 不变=`a4cec11482c13e29cd00a1fcae24b6a939c2dc9eafb9cff86e26f01c1cda7840`；labels 更新为 `cc677cf55e3ca9fe9c321744b7b78ae4aed6387c25892df78114696ad12a10f9`，已同步 scope、checkpoint 和状态/计划。
 - 验证：Python 标准库校验 JSON 可解析、8 个 input/label ID 顺序一致，H04/H07 的模型决策为 ask/refuse，Schema/rule 错误码分别为 `SECOND_SCREW_CONSTRAINT`/`CATALOG_MISMATCH`，H04/H05/H07 均保持 scope-level CAD deny。inputs SHA-256=`a4cec11482c13e29cd00a1fcae24b6a939c2dc9eafb9cff86e26f01c1cda7840`；labels SHA-256=`cc677cf55e3ca9fe9c321744b7b78ae4aed6387c25892df78114696ad12a10f9`，与 scope/checkpoint 一致；`git diff --check` 通过。未调用模型、preflight、凭据、网络或 CAD/STEP。状态仍为 `review`，等待窄范围独立复核。
+
+### RET-006-HELDOUT-PAIRED-C0C1-20261117-01 / Codex / owner acceptance and implementation start / 2026-11-17
+
+- 决策：负责人明确接受 exact scope/hash `e8c2338868fa464b3681e214e907d88259b8d051`。ADR-0029 状态更新为 accepted；任务转为 `in_progress`。
+- 下一步：实现 RET-006 专用版本化 authorization/profile 与 offline-only FakeTransport paired runner；不实现 live request/preflight 路径，不创建正式 batch/ledger，不读取凭据或访问网络。
+- 边界：固定 inputs SHA-256=`a4cec11482c13e29cd00a1fcae24b6a939c2dc9eafb9cff86e26f01c1cda7840`、labels SHA-256=`cc677cf55e3ca9fe9c321744b7b78ae4aed6387c25892df78114696ad12a10f9` 及其余 scope artifact bindings；`FORMAL_EVALUATION_ALLOWED=False` 保持。实现通过独立复核后再由负责人接受实现 commit/hash，之后才可进入 formal preflight；真实模型请求仍需单独授权。
+
+### RET-006-HELDOUT-PAIRED-C0C1-20261117-01 / Codex / offline runner implementation / 2026-11-17
+
+- 动作：实现 RET-006 专用授权 profile `ret006-heldout-paired.v1` 与离线 paired runner，绑定负责人接受的 scope artifact hashes、固定 RET-001 样本池、RET-002 top-k=1、16-run matrix、2 attempts/run 和 32 HTTP cap。复用 RET-005 上下文组装与验证逻辑；为确保同一输入的 C0/C1 唯一模型输入差异是 reference context，为共享 helper 增加默认不改变旧行为的可选 `prompt_query_id`、`retrieval_top_k` 和 `max_attempts`。
+- 安全边界：profile/runner 只接受精确 FakeTransport（拒绝子类和 instance-level `send` 覆盖）；labels 只绑定固定 hash，不读取正文；预置所有 16 个 run；H04/H05/H07 scope hard-deny；符合条件的 run 分别确认。离线确认标记为 `confirmed_offline` 且 pipeline `not_run`，无 CAD 调用路径。仅有只读 artifact integrity helper，不含 formal preflight、凭据、网络或持久化 batch/ledger 路径。`FORMAL_EVALUATION_ALLOWED=False` 未变。
+- 验证：固定 CAD venv Python 3.11.18；`py_compile` 通过；RET-006、RET-005 pool/runner/server、RET-004 paired、conditions/retry、retrieval baseline 定向套件 **256 tests OK, 1 existing skip**；`git diff --check` 通过。CadQuery/nptyping 产生既有 deprecation warnings。
+- 判别路径：C0/C1 每对渲染 prompt 除 reference-context 槽外一致，C1 只带 top-1 不可信候选；显式 width=16 保持，模型/参考冲突阻断；H04 的 ask 仍独立记录 `SECOND_SCREW_CONSTRAINT`，H05 unsupported 的 Schema 指标为 not-applicable；H04/H05/H07 始终 deny CAD。malformed output 留在 16-run denominator 并使批次失败；重试仅在一个 logical run 内发生且受 2 次限制。
+- 限制：未运行全仓测试、formal preflight、读取凭据、外部网络/模型、正式 batch/ledger 或 CAD/STEP。没有实现持久化运行/确认恢复。实现状态 `review`，等待独立只读复核；之后负责人还须接受精确实现 commit/hash，再另行考虑 formal preflight。真实请求必须独立授权。
+- 结果：代码与测试已完成，文档状态同步为 `review`；提交 hash 记为 `COMMIT_TBD` 并在提交后追加准确值。

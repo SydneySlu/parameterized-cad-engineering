@@ -1,16 +1,17 @@
 # RET-006 held-out paired C0/C1 — checkpoint
 
 - Task: `RET-006-HELDOUT-PAIRED-C0C1-20261117-01`
-- Status: `review` (scope-preparation draft; not accepted/frozen, no implementation or execution approval)
+- Status: `review` (profile/runner implementation and offline tests complete; awaiting independent review; no preflight or live-request approval)
+- Owner scope acceptance: `e8c2338868fa464b3681e214e907d88259b8d051` (2026-11-17)
 - Initial scope-preparation commits: `221a3359cecea22f619ad4394cd7432043ae4ccc`, `cfdc26d5d6e4cc50f6080818777d4452afc309c2`
-- Revision status: addressing independent review follow-up; exact scope/labels hashes updated, awaiting independent re-review before owner acceptance
+- Revision status: scope accepted after independent review; runner implementation must bind these exact artifacts and remain offline-only for this implementation gate
 - Base: `main`/`origin/main` `d4cd61ac5cc890d5f6bea1d1e46d52e812b67736`
 - Working branch: `codex/RET-006-HELDOUT-C0C1-SCOPE`
 - Worktree: shared repository `/Users/syd/Desktop/参数化 cad 工程辅助设计`
 
 ## Goal and boundary
 
-Prepare a new eight-input held-out C0/C1 paired retrieval scope after RET-005. The inputs use a fixed 3-sample RET-001 `retrieval_source` pool and scope-bound RET-002 top-k=1. This work does not implement a runner/profile, create a batch/ledger, run formal preflight, read credentials, access network/model, or invoke CAD/STEP. `FORMAL_EVALUATION_ALLOWED=False` remains unchanged.
+Prepare and validate a new eight-input held-out C0/C1 paired retrieval experiment after RET-005. The accepted inputs use a fixed 3-sample RET-001 `retrieval_source` pool and scope-bound RET-002 top-k=1. Owner acceptance authorized the dedicated profile and offline runner implementation only. The implementation cannot create a persisted batch/ledger, run a formal preflight, read credentials, call external network/model, or invoke CAD/STEP. `FORMAL_EVALUATION_ALLOWED=False` remains unchanged.
 
 ## Artifacts
 
@@ -52,5 +53,15 @@ Current exact artifact hashes:
 
 ## Unresolved / next
 
-- Independent re-review must verify the revised exact hashes, limited novelty claim, separated label dimensions, all C1 queries and explicit parser support, label/runner separation, evaluation gates, and whether H04/H05/H07 hard-deny is represented in a future dedicated runner without exposing labels.
-- After this scope is accepted, implement RET-006 profile/runner and offline tests. Only after implementation review and owner acceptance of exact committed hashes may a formal preflight be considered; live execution requires a separate exact-batch approval.
+- Independent read-only review must verify the implementation, frozen bindings, C0/C1 prompt fairness, error/denominator handling, label isolation, hard CAD denies and offline-only boundary.
+- If review passes, owner acceptance of the exact implementation commit/hash is required before any formal preflight can be considered. Live execution requires a separate exact-batch approval.
+
+## Profile/runner implementation checkpoint
+
+- Added `src/llm/ret006_authorization.py`, a frozen `ret006-heldout-paired.v1` profile binding the accepted inputs/labels/prompt/contract/RET-001 manifest/RET-002 config hashes, fixed three-sample retrieval pool, top-k=1, 16 logical runs, two attempts per run and 32 HTTP ceiling.
+- Added `src/integration/ret006_paired_runner.py`, an offline-only FakeTransport service with a prefilled 16-run denominator, bounded retry use, label-hash binding without opening labels, distinct C0/C1 assembly, per-run confirmation registry, copied states/fingerprints, and H04/H05/H07 scope-level CAD denial. Confirmation records offline intent only and cannot call the pipeline. Its integrity helper is explicitly `run_ret006_offline_preflight`; no formal preflight or batch files are created.
+- Extended the shared RET-005 extraction helper with optional retrieval top-k, attempt limit and paired visible query ID. Defaults preserve RET-005 behavior. RET-006 uses the same user-visible query ID for C0/C1 so rendered prompts differ only in the reference-context slot.
+- Added 14 RET-006 tests covering the frozen profile, artifact hashes, exact FakeTransport enforcement (including instance send override), all 16 logical runs, C0/C1 prompt equality outside reference context, top-k=1, user-width preservation/conflict blocking, independent Schema results, hard CAD deny, separate confirmation, state mutation, malformed output and the retry ceiling.
+- Fixed CAD venv: Python 3.11.18. `py_compile` passed. Combined RET-006 + RET-005 pool/runner/server + RET-004 paired + conditions/retry + retrieval baseline suite: 256 tests passed, 1 existing skip. `git diff --check` passed. Deprecation warnings from existing CadQuery/nptyping dependencies appeared; no test failures.
+- Not run: full repository suite, formal preflight, credential access, external network/LLM, persisted batch/ledger, CAD/STEP. `FORMAL_EVALUATION_ALLOWED=False` remains unchanged. No scope artifact or historical batch was modified.
+- Current gate: implementation is `review`; independent read-only review is required. After that, the owner must accept the exact implementation commit/hash before any formal preflight may be considered. Live requests still need separate explicit authorization.

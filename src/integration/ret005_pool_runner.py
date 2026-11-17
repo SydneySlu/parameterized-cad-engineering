@@ -220,6 +220,9 @@ def _run_extraction(
     transport: Any,
     prompt: Any,
     repo_root: Path | None = None,
+    retrieval_top_k: int = 3,
+    max_attempts: int = 3,
+    prompt_query_id: str | None = None,
 ) -> PoolRunState:
     """Run extraction for one (request, condition) pair using the provided transport.
 
@@ -249,6 +252,7 @@ def _run_extraction(
     from schema.set_screw_shaft_collar import validate_parameters
 
     now = _utc_now_iso()
+    visible_query_id = prompt_query_id or run_id
 
     # --- Build pool and assemble context ---
     pool: ReferencePool | None = None
@@ -267,8 +271,8 @@ def _run_extraction(
             assembled_error = f"POOL_LOAD_ERROR: {exc.code}: {exc.message}"
             assembled_error_code = exc.code
         if pool is not None:
-            case = ProjectedCase(run_id, request_text, None, ("bore_d",))
-            assembled = assemble_pool_c1(case, pool)
+            case = ProjectedCase(visible_query_id, request_text, None, ("bore_d",))
+            assembled = assemble_pool_c1(case, pool, top_k=retrieval_top_k)
             if assembled.blocked_reason:
                 assembled_error = assembled.blocked_reason
                 assembled_error_code = assembled.error_code or "POOL_C1_BLOCKED"
@@ -288,7 +292,7 @@ def _run_extraction(
                 if _vr.ok and _vr.normalized is not None:
                     try:
                         _pr = pool.query(parameters=_vr.normalized,
-                                          top_k=min(3, pool.candidate_count))
+                                          top_k=min(retrieval_top_k, pool.candidate_count))
                         pool_query_results = _safe_query_results_for_state(
                             _pr.get("results", [])
                         )
@@ -296,7 +300,7 @@ def _run_extraction(
                         pool_query_results = []
     else:
         # C0: no pool context
-        case = ProjectedCase(run_id, request_text, None, ("bore_d",))
+        case = ProjectedCase(visible_query_id, request_text, None, ("bore_d",))
         assembled = assemble_pool_c0(case)
         # C0 is always unblocked
 
@@ -321,7 +325,7 @@ def _run_extraction(
 
     # --- Render prompt ---
     rendered_user = prompt.user_template.format(
-        query_id=run_id,
+        query_id=visible_query_id,
         natural_language_input=request_text,
         reference_context_or_null=reference_context if reference_context else "null",
     )
@@ -342,7 +346,9 @@ def _run_extraction(
 
     # --- Send via transport (with retry) ---
     try:
-        response, attempts, elapsed_ms = send_with_retry(transport, request)
+        response, attempts, elapsed_ms = send_with_retry(
+            transport, request, max_attempts=max_attempts
+        )
     except Exception as exc:
         return PoolRunState(
             run_id=run_id,
