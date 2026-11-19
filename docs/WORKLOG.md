@@ -3641,3 +3641,11 @@ commit=待提交
 - 验证：负责人提供的合入后固定 CAD venv RET-005 专项为 159 项通过、1 个既有 skip；中枢复核已在该 HEAD 上完成 RET-005 专项 159/1 skip、相关回归 178/1 skip、pipeline/CAD 52 项；本轮 `git diff --check origin/main..HEAD` 通过。
 - 收束：RET-005 在本地 `main` 标记为 `done`。合入当时本地 `main` 比 `origin/main=4ec86f2` 超前 11 个提交；文档收束提交 `733ff50` 后领先 12 个。用户的 push 发生在此次 merge 之前，因此本轮不声称远端已包含 RET-005，也未代为 push。
 - 边界：没有新增真实模型/网络/CAD 请求、batch、preflight 或凭据读取；`FORMAL_EVALUATION_ALLOWED=False` 不变。后续检索收益实验需新建 held-out scope 并通过独立复核、preflight 和单独执行授权。
+### ARCH-001-MULTI-FAMILY-CAD-ARCHITECTURE-LANDSCAPE / Codex / research landscape v1 / 2026-11-19
+
+- 动作：启动独立架构研究支线，恢复项目状态、研究 README、论文阅读规范和现有 Seek-CAD/FutureCAD 报告；只读核对当前 Schema、Typed CAD IR、检索、pipeline 和参考池实现的单族边界。
+- 外部材料：核对 AIDL 原文与 `deGravity/aidl` README/源码树，Seek-CAD/FutureCAD 项目内报告与原文入口，Text2CAD、Text-to-CadQuery、CAD-Coder、CAD-MLLM、CAD-Llama、DeepCAD 的公开论文页面；核对 AIDL、Text-to-CadQuery、Text2CAD、DeepCAD 的 GitHub 仓库元数据和可见 license 字段。未下载权重、未运行外部代码、未读取凭据、raw、labels 或历史 batch。
+- 结果：没有发现可以直接替换当前系统、同时提供多零件族插件化、确定性 CAD/STEP 验证和项目审计边界的单一开源架构。AIDL 的层次 DSL/solver、Seek-CAD 的检索/执行反馈、FutureCAD 的动态 B-Rep grounding、Text-to-CadQuery/CAD-Coder 的 CadQuery 执行路线分别可作为局部思想或基线。
+- 结论：建议目标形态为固定通用生命周期 + `FamilyPlugin` 契约（manifest、Schema/rules、IR profile、builder、validator、retrieval projector），而不是所有族共享一个固定 IR 图。当前仅形成研究建议，没有新增 ADR 或修改 `src/`。
+- 产物：[`docs/research/ARCH-001-MULTI-FAMILY-CAD-ARCHITECTURE-LANDSCAPE-20261119.md`](../docs/research/ARCH-001-MULTI-FAMILY-CAD-ARCHITECTURE-LANDSCAPE-20261119.md)。
+- 下一步：请负责人/导师审阅报告；若接受方向，再建立 `ARCH-002-MULTI-FAMILY-CONTRACT-PROBE`，用首族适配器和极小 fake 第二族验证扩族是否只新增插件而不改通用 runner。
