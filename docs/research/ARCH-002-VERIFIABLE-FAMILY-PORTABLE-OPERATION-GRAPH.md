@@ -282,4 +282,3 @@ ArtifactReceipt
 ```
 
 如果 H1–H3 通过，项目将有架构层的可测量区分度；如果不通过，失败本身也会告诉我们扩族成本主要来自 operation vocabulary、族规则还是验证器，而不是继续凭感觉扩展 prompt。
-
