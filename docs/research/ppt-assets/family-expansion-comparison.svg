@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<rect width="1600" height="900" fill="#f7f9fa"/>
+<text x="65" y="91" font-family="PingFang SC,Heiti SC,sans-serif" font-size="36" fill="#1c2932">扩展零件形态：从多处改核心，转向复用操作和补充检查</text>
+<text x="65" y="131" font-family="PingFang SC,Heiti SC,sans-serif" font-size="20" fill="#53636f">不预设每新增一个族都要重写完整 Profile；先判断已有生成能力与验证能力是否足够。</text>
+<rect x="65" y="190" width="680" height="420" rx="12" fill="#fff2d7" stroke="#8ca1ad" stroke-width="2"/>
+<text x="85" y="232" font-family="PingFang SC,Heiti SC,sans-serif" font-size="22" fill="#1c2932">当前原型：首族假设分散在多处</text>
+<text x="85" y="274" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">固定六字段 / 单族目录与规则</text>
+<text x="85" y="306" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">Schema → 固定 IR 节点图</text>
+<text x="85" y="338" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">首族构造器与几何检查</text>
+<text x="85" y="370" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">检索投影和页面中也存在首族语义</text>
+<text x="85" y="402" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932"></text>
+<text x="85" y="434" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">新增形态往往需要联动修改、逐段回归。</text>
+<rect x="855" y="190" width="680" height="420" rx="12" fill="#eaf3ed" stroke="#8ca1ad" stroke-width="2"/>
+<text x="875" y="232" font-family="PingFang SC,Heiti SC,sans-serif" font-size="22" fill="#1c2932">目标：新增工作按实际缺口分层</text>
+<text x="875" y="274" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">已有操作能表达：复用生成路径</text>
+<text x="875" y="306" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">现有检查能覆盖：复用检查器</text>
+<text x="875" y="338" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">新特征才补操作与独立测量</text>
+<text x="875" y="370" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">标准件族才补目录和专属规则</text>
+<text x="875" y="402" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932"></text>
+<text x="875" y="434" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">确认、运行隔离、预算与发布流程共用。</text>
+<polyline points="755,390 845,390" fill="none" stroke="#53636f" stroke-width="3"/>
+<polygon points="845,390 831.0,383.0 831.0,397.0" fill="#53636f"/>
+<rect x="65" y="670" width="1470" height="165" rx="12" fill="#e8f2f6" stroke="#8ca1ad" stroke-width="2"/>
+<text x="85" y="712" font-family="PingFang SC,Heiti SC,sans-serif" font-size="22" fill="#1c2932">用扩族实验验证工作量是否下降</text>
+<text x="85" y="754" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">记录：核心模块改动数、复用操作比例、新增检查器数、族专属代码量和回归失败。</text>
+<text x="85" y="786" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">相同零件任务对比旧原型与复用方案；记录实际适配工作，不预填节省时间或提升百分比。</text>
+</svg>

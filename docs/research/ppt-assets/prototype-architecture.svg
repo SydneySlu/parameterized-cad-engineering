@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<rect width="1600" height="900" fill="#f7f9fa"/>
+<text x="65" y="91" font-family="PingFang SC,Heiti SC,sans-serif" font-size="36" fill="#1c2932">当前原型：理解、校验、确认，再进入 CAD</text>
+<text x="65" y="131" font-family="PingFang SC,Heiti SC,sans-serif" font-size="20" fill="#53636f">已经实现的首族链路；图中顺序表示服务层的执行边界，不表示所有检查只执行一次。</text>
+<rect x="65" y="190" width="300" height="160" rx="12" fill="#e8f2f6" stroke="#8ca1ad" stroke-width="2"/>
+<text x="85" y="232" font-family="PingFang SC,Heiti SC,sans-serif" font-size="22" fill="#1c2932">自然语言 + v5 prompt</text>
+<text x="85" y="274" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">六个参数、单位、原文证据</text>
+<text x="85" y="306" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">answer / ask / refuse</text>
+<rect x="455" y="190" width="300" height="160" rx="12" fill="#e8f2f6" stroke="#8ca1ad" stroke-width="2"/>
+<text x="475" y="232" font-family="PingFang SC,Heiti SC,sans-serif" font-size="22" fill="#1c2932">Schema 与用户参数检查</text>
+<text x="475" y="274" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">类型、目录与工程规则</text>
+<text x="475" y="306" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">歧义或冲突时阻断</text>
+<rect x="845" y="190" width="300" height="160" rx="12" fill="#fff2d7" stroke="#8ca1ad" stroke-width="2"/>
+<text x="865" y="232" font-family="PingFang SC,Heiti SC,sans-serif" font-size="22" fill="#1c2932">当前状态的用户确认</text>
+<text x="865" y="274" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">确认当前参数和当前 run</text>
+<text x="865" y="306" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">范围拒绝不能由确认绕过</text>
+<polyline points="365,270 455,270" fill="none" stroke="#53636f" stroke-width="3"/>
+<polygon points="455,270 441.0,263.0 441.0,277.0" fill="#53636f"/>
+<polyline points="755,270 845,270" fill="none" stroke="#53636f" stroke-width="3"/>
+<polygon points="845,270 831.0,263.0 831.0,277.0" fill="#53636f"/>
+<rect x="845" y="455" width="300" height="185" rx="12" fill="#f0ecf7" stroke="#8ca1ad" stroke-width="2"/>
+<text x="865" y="497" font-family="PingFang SC,Heiti SC,sans-serif" font-size="22" fill="#1c2932">Schema → Typed CAD IR</text>
+<text x="865" y="539" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">再次校验，记录参数来源</text>
+<text x="865" y="571" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">首族固定特征图</text>
+<text x="865" y="603" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">显式依赖与结果节点</text>
+<polyline points="995,350 995,455" fill="none" stroke="#53636f" stroke-width="3"/>
+<polygon points="995,455 1002.0,441.0 988.0,441.0" fill="#53636f"/>
+<rect x="455" y="455" width="300" height="185" rx="12" fill="#e8f2f6" stroke="#8ca1ad" stroke-width="2"/>
+<text x="475" y="497" font-family="PingFang SC,Heiti SC,sans-serif" font-size="22" fill="#1c2932">CadQuery / OCP</text>
+<text x="475" y="539" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">确定性编译与构造</text>
+<text x="475" y="571" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">STEP 导出、回读与几何检查</text>
+<rect x="65" y="455" width="300" height="185" rx="12" fill="#e8f2f6" stroke="#8ca1ad" stroke-width="2"/>
+<text x="85" y="497" font-family="PingFang SC,Heiti SC,sans-serif" font-size="22" fill="#1c2932">产物与运行记录</text>
+<text x="85" y="539" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">只发布本次成功产物</text>
+<text x="85" y="571" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">文件路径、验证结果、hash</text>
+<polyline points="845,550 755,550" fill="none" stroke="#53636f" stroke-width="3"/>
+<polygon points="755,550 769.0,557.0 769.0,543.0" fill="#53636f"/>
+<polyline points="455,550 365,550" fill="none" stroke="#53636f" stroke-width="3"/>
+<polygon points="365,550 379.0,557.0 379.0,543.0" fill="#53636f"/>
+<rect x="65" y="730" width="1470" height="110" rx="12" fill="#fff2d7" stroke="#8ca1ad" stroke-width="2"/>
+<text x="85" y="772" font-family="PingFang SC,Heiti SC,sans-serif" font-size="22" fill="#1c2932">仍然存在的限制</text>
+<text x="85" y="814" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">参数表、特征图和构造器绑定首族；端到端成功不等于已完成多零件族泛化。</text>
+</svg>

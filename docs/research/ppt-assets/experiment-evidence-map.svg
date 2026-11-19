@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<rect width="1600" height="900" fill="#f7f9fa"/>
+<text x="65" y="91" font-family="PingFang SC,Heiti SC,sans-serif" font-size="36" fill="#1c2932">实验地图：当前证据与下一阶段研究分开报告</text>
+<text x="65" y="131" font-family="PingFang SC,Heiti SC,sans-serif" font-size="20" fill="#53636f">通过多少单元测试说明接口和回归情况；模型理解、跨族覆盖和创新有效性需要单独实验。</text>
+<rect x="65" y="190" width="710" height="240" rx="12" fill="#e8f2f6" stroke="#8ca1ad" stroke-width="2"/>
+<text x="85" y="232" font-family="PingFang SC,Heiti SC,sans-serif" font-size="22" fill="#1c2932">已完成：原型与检索支撑</text>
+<text x="85" y="274" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">Schema / IR / CAD / STEP 连接与失败阻断</text>
+<text x="85" y="306" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">RET-001：15 行单族目录与来源记录</text>
+<text x="85" y="338" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">RET-002 / 003：确定性排序和检索诊断</text>
+<text x="85" y="370" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">RET-005：受控池、参数优先与歧义阻断</text>
+<rect x="825" y="190" width="710" height="240" rx="12" fill="#e8f2f6" stroke="#8ca1ad" stroke-width="2"/>
+<text x="845" y="232" font-family="PingFang SC,Heiti SC,sans-serif" font-size="22" fill="#1c2932">真实对照与已有产物</text>
+<text x="845" y="274" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">RET-004：2 输入 × C0/C1，4 个逻辑 run</text>
+<text x="845" y="306" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">RET-006：scope 为 8 输入 × C0/C1</text>
+<text x="845" y="338" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">本地有 5 个 eligible 输入的 10 份 STEP</text>
+<text x="845" y="370" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">RET-006 最终收束状态需以独立记录核实</text>
+<rect x="65" y="485" width="710" height="300" rx="12" fill="#f0ecf7" stroke="#8ca1ad" stroke-width="2"/>
+<text x="85" y="527" font-family="PingFang SC,Heiti SC,sans-serif" font-size="22" fill="#1c2932">待验证：泛用性与需求检查</text>
+<text x="85" y="569" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">H1：固定后端，多种形态复用同一运行流程</text>
+<text x="85" y="601" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">指标：核心改动、复用率、产物成功率</text>
+<text x="85" y="633" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932"></text>
+<text x="85" y="665" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">H2：检查能发现可执行但违背需求的结果</text>
+<text x="85" y="697" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">指标：漏检、误拒、未验证比例与开销</text>
+<rect x="825" y="485" width="710" height="300" rx="12" fill="#f0ecf7" stroke="#8ca1ad" stroke-width="2"/>
+<text x="845" y="527" font-family="PingFang SC,Heiti SC,sans-serif" font-size="22" fill="#1c2932">待验证：修复与模型升级</text>
+<text x="845" y="569" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">H3：局部修复是否比全量重写更划算</text>
+<text x="845" y="601" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">指标：修复率、回归错误、调用 / CAD 成本</text>
+<text x="845" y="633" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932"></text>
+<text x="845" y="665" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">H4：模型变强时系统还有多少附加收益</text>
+<text x="845" y="697" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">指标：需求通过率、残余错误与验证成本</text>
+<text x="65" y="854" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#53636f">检索作为独立变量保留；先证明通用生成和需求验证，再叠加参考样本收益。</text>
+</svg>

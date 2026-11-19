@@ -1,0 +1,40 @@
+{
+  "created": "2026-11-20",
+  "records": [
+    {
+      "image": "ret006_h03_c0_step_preview.png",
+      "source_step": "work/app001-runs/ret006-heldout-paired-20261117-01/cad-confirmations/H03-threshold-at70-single-screw__C0__DeepSeek__deepseek-flash/3ae1651c-a62b-4ee0-a7ee-e8644ecca565/cad_output/4c3b3a5d8e37da74.step",
+      "step_sha256": "9aa6a0e08a90fef7508da824caf5bef8f642e754a96f97b2379270effed233f2",
+      "run_id": "3ae1651c-a62b-4ee0-a7ee-e8644ecca565",
+      "normalized_parameters": {
+        "bore_d": 70,
+        "outer_d": 100,
+        "screw_d": 10,
+        "screw_len": 20,
+        "width": 20,
+        "second_screw": 0
+      },
+      "render_method": "CadQuery 2.3.0 importStep/tessellate + matplotlib; existing artifact only",
+      "vertices": 8050,
+      "triangles": 8666
+    },
+    {
+      "image": "ret006_h08_c0_step_preview.png",
+      "source_step": "work/app001-runs/ret006-heldout-paired-20261117-01/cad-confirmations/H08-user-width-over-reference-default__C0__DeepSeek__deepseek-flash/10a80f29-8d7a-422a-8ae2-abad4788769c/cad_output/5e8a18a2bf8853ef.step",
+      "step_sha256": "ed15ada21ef9d387be5490d35e2f6e7f93e6f8ebd349d88f549b76edc7eb6c7d",
+      "run_id": "10a80f29-8d7a-422a-8ae2-abad4788769c",
+      "normalized_parameters": {
+        "bore_d": 24,
+        "width": 16,
+        "outer_d": 40,
+        "screw_d": 8,
+        "screw_len": 12,
+        "second_screw": 0
+      },
+      "render_method": "CadQuery 2.3.0 importStep/tessellate + matplotlib; existing artifact only",
+      "vertices": 5868,
+      "triangles": 6270
+    }
+  ],
+  "note": "FreeCAD 1.1.4 import exited during screenshot attempt; these are mesh previews, not FreeCAD screenshots."
+}

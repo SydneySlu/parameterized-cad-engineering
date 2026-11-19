@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<rect width="1600" height="900" fill="#f7f9fa"/>
+<text x="65" y="91" font-family="PingFang SC,Heiti SC,sans-serif" font-size="36" fill="#1c2932">模型增强时：扩大生成覆盖，按证据范围交付</text>
+<text x="65" y="131" font-family="PingFang SC,Heiti SC,sans-serif" font-size="20" fill="#53636f">模型可以认识越来越多零件；系统不应要求先给每个新形态编写完整的族模板。</text>
+<rect x="65" y="190" width="430" height="400" rx="12" fill="#e8f2f6" stroke="#8ca1ad" stroke-width="2"/>
+<text x="85" y="232" font-family="PingFang SC,Heiti SC,sans-serif" font-size="22" fill="#1c2932">可替换的候选来源</text>
+<text x="85" y="274" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">现在：抽取参数，使用已有 builder</text>
+<text x="85" y="306" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932"></text>
+<text x="85" y="338" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">后续：生成操作图或程序</text>
+<text x="85" y="370" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932"></text>
+<text x="85" y="402" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">更强模型：直接给出 CAD / STEP</text>
+<text x="85" y="434" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932"></text>
+<text x="85" y="466" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">生成覆盖可以先于族规则覆盖。</text>
+<rect x="585" y="190" width="430" height="400" rx="12" fill="#f0ecf7" stroke="#8ca1ad" stroke-width="2"/>
+<text x="605" y="232" font-family="PingFang SC,Heiti SC,sans-serif" font-size="22" fill="#1c2932">复用的检查接口</text>
+<text x="605" y="274" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">可测量：孔径、孔数、间距、实体</text>
+<text x="605" y="306" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932"></text>
+<text x="605" y="338" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">有执行历史：参数与特征依赖</text>
+<text x="605" y="370" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932"></text>
+<text x="605" y="402" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">可重执行：受控变化与连带影响</text>
+<text x="605" y="434" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932"></text>
+<text x="605" y="466" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">专有规则未知：明确标为未验证</text>
+<rect x="1105" y="190" width="430" height="400" rx="12" fill="#eaf3ed" stroke="#8ca1ad" stroke-width="2"/>
+<text x="1125" y="232" font-family="PingFang SC,Heiti SC,sans-serif" font-size="22" fill="#1c2932">可能获得的红利</text>
+<text x="1125" y="274" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">候选更准确，减少修复调用</text>
+<text x="1125" y="306" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932"></text>
+<text x="1125" y="338" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">新形态不一定新增核心代码</text>
+<text x="1125" y="370" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932"></text>
+<text x="1125" y="402" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">同一检查器服务更多生成来源</text>
+<text x="1125" y="434" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932"></text>
+<text x="1125" y="466" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">保留工程保证的适用范围</text>
+<polyline points="495,390 585,390" fill="none" stroke="#53636f" stroke-width="3"/>
+<polygon points="585,390 571.0,383.0 571.0,397.0" fill="#53636f"/>
+<polyline points="1015,390 1105,390" fill="none" stroke="#53636f" stroke-width="3"/>
+<polygon points="1105,390 1091.0,383.0 1091.0,397.0" fill="#53636f"/>
+<rect x="65" y="660" width="1470" height="170" rx="12" fill="#fff2d7" stroke="#8ca1ad" stroke-width="2"/>
+<text x="85" y="702" font-family="PingFang SC,Heiti SC,sans-serif" font-size="22" fill="#1c2932">项目价值需要持续复测</text>
+<text x="85" y="744" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">用更强模型直接生成作为基线：我们的检查是否仍能检出残余需求错误？开销是否值得？</text>
+<text x="85" y="776" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">若模型已可靠覆盖某项功能，就减少重复限制；若无法增加可测收益，就不应宣称不会被替代。</text>
+</svg>

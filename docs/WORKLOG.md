@@ -3665,3 +3665,12 @@ commit=待提交
 - 研究假设：H1 扩族时通用核心无族名分支；H2 证据图降低可编译但语义错误的 silent failure；H3 局部 patch 在不降低正确率时减少模型调用、修改节点和回归；H4 检索只是增益变量，不是架构前提。
 - 验证计划：先做首族 adapter + fake 第二族的静态 contract probe，再做 FakeTransport 植入缺陷实验，最后在新的 scope/preflight/授权下做小规模 B0/B1/B2 云端比较。研究期间不改 `src/`、不读取凭据/raw/labels、不创建 batch、不改变 `FORMAL_EVALUATION_ALLOWED=False`。
 - 状态：`proposed`，等待负责人/导师决定是否接受 CCOG-CAD 作为架构创新假设，以及 fake 第二族和 probe 范围。报告：[`docs/research/ARCH-002-VERIFIABLE-FAMILY-PORTABLE-OPERATION-GRAPH.md`](../docs/research/ARCH-002-VERIFIABLE-FAMILY-PORTABLE-OPERATION-GRAPH.md)。
+
+### ARCH-PPT-MATERIALS / Codex / speaker-material supplement / 2026-11-20
+
+- 动作：按负责人意见补充架构汇报讲稿材料和缺少的可视素材，保留最初的 `参数化CAD生成系统技术方案_最终版.md` 不变；本轮不制作 PPT。
+- 提交：`b2fdc2d`（本轮工作单元）。
+- 产物：新增 [`PPT-MATERIAL-SUPPLEMENT-20261120.md`](../docs/research/PPT-MATERIAL-SUPPLEMENT-20261120.md)、6 组讨论图 SVG/PNG、FutureCAD Figure 7 原论文页和两张 RET-006 既有 STEP 网格预览；README 登记每项来源及使用边界。
+- 验证：固定 CAD venv Python 3.11.18 + CadQuery 2.3.0 从 H03 C0 / H08 C0 已有 STEP 导入并三角化；核对对应 summary、Schema 归一化参数、run ID 与文件 SHA-256，未重新构造几何、调用模型或读取凭据。图像已目视检查。
+- 限制：FreeCAD 1.1.4 打开 H03 STEP 时退出，故没有 FreeCAD UI 截图；交付标注为 STEP 网格预览。ARCH-002 仍是 proposed；ARCH-PPT-MATERIALS 为 review。RET-006 最终收束状态与强模型官方案例待定稿前复核/补证。
+- 下一步：负责人/导师先审阅补充稿，判断研究重点、目标架构表述和实验门槛；确认后再制作 PPT。

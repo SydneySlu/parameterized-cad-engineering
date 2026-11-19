@@ -14,7 +14,20 @@
 | `app004_d01_needs_confirmation.png` | D01 的结构化抽取结果：原始需求、`bore_d=24`、`needs_confirmation` 和确认按钮 | 本项目 APP-004 本地页面；FakeTransport 离线演示 |
 | `app004_d01_step_result.png` | D01 确认后的 CAD/STEP 结果：成功状态、STEP SHA-256 和下载链接 | 本项目 APP-004 本地页面；FakeTransport 离线演示 |
 | `app004_d02_scope_denied.png` | D02 边界案例：阳极氧化请求被安全门阻断，显示 `SCOPE_CAD_DENIED` 且没有确认按钮 | 本项目 APP-004 本地页面；FakeTransport 离线演示 |
+| `prototype-architecture.png` / `.svg` | 按源码重绘的当前单族执行链，用户确认位于 CAD 构造之前 | 本项目当前源码和冻结 v5 契约；非多族架构证据 |
+| `research-lessons-map.png` / `.svg` | GOPR-CAD、Scriber、AIDL、Seek-CAD 的结构与借鉴边界重绘 | ARCH-001 阅读报告；不是论文原图或移植代码 |
+| `family-expansion-comparison.png` / `.svg` | 当前扩族改动面和按缺口补齐的目标对照 | 架构讨论稿；效率改善尚未实验 |
+| `target-architecture.png` / `.svg` | 多候选入口、共享执行/验证和可选知识包 | 研究讨论稿，不是已接受的架构决策 |
+| `experiment-evidence-map.png` / `.svg` | 已完成工程证据与待验证假设 | ARCH-001/002 和本地状态；RET-006 最终收束状态须查正式记录 |
+| `model-adaptation-path.png` / `.svg` | 模型候选增强与适用性声明的讨论图 | 待测架构韧性假设，不是能力保证 |
+| `futurecad_failure_cases_page13.png` | FutureCAD 原论文第 13 页，含 Figure 7 作者失败案例 | FutureCAD arXiv:2603.11831v2，Figure 7；需在 PPT 中标注作者论文案例 |
+| `ret006_h03_c0_step_preview.png` | H03 C0 已有 STEP 文件的两个角度网格预览 | `step-preview-provenance.json` 记录 run、参数和 STEP hash；不是 FreeCAD 截图或新 CAD 执行 |
+| `ret006_h08_c0_step_preview.png` | H08 C0 已有 STEP 文件的两个角度网格预览 | `step-preview-provenance.json` 记录 run、参数和 STEP hash；不是 FreeCAD 截图或新 CAD 执行 |
 
 论文图片用于解释研究路线，不代表本项目实验结果。图片来自公开论文 PDF 的页面裁剪，建议在 PPT 中同时标注论文名和 Figure 编号。
 
 APP-004 图片用于展示本项目已经实现的页面链路：输入选择、参数抽取、用户确认、STEP 结果和阻断分支。截图是在本机 `127.0.0.1:8765/app004-live` 页面中生成的，服务端使用预置响应和 `FakeTransport`，没有新的真实模型请求、网络访问或凭据读取。因此 PPT 中应称为“本地离线原型演示截图”，不能把它们当作新的真实模型效果或 CAD 制造认证证据。
+
+新增架构图均为本项目重绘的讨论素材。它们说明已有研究如何启发后续结构调整，不代表相关开源代码已移植，也不代表 ARCH-002 提案已获批。目标架构、扩族效率和需求变化检查都须由后续实验验证。
+
+两张 RET-006 STEP 预览只从已有 STEP 文件导入并三角化，没有重新生成 CAD。尝试用 FreeCAD 1.1.4 打开 H03 STEP 时应用退出，因此没有可用的 FreeCAD 界面截图；当前交付的是带来源标记的网格预览。它不能替代尺寸、公差或制造可行性检查。

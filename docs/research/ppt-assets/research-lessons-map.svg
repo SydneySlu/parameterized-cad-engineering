@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<rect width="1600" height="900" fill="#f7f9fa"/>
+<text x="65" y="91" font-family="PingFang SC,Heiti SC,sans-serif" font-size="36" fill="#1c2932">调研带来的改变：学习能解除首族绑定的设计</text>
+<text x="65" y="131" font-family="PingFang SC,Heiti SC,sans-serif" font-size="20" fill="#53636f">以下是依据已有调研重绘的结构示意，不是原论文截图，也不表示代码已移植。</text>
+<rect x="65" y="190" width="710" height="260" rx="12" fill="#e8f2f6" stroke="#8ca1ad" stroke-width="2"/>
+<text x="85" y="232" font-family="PingFang SC,Heiti SC,sans-serif" font-size="22" fill="#1c2932">GOPR-CAD：用可组合操作替代固定族图</text>
+<text x="85" y="274" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">需求 → 操作 / 关系目录 → 操作图 → 编译执行</text>
+<text x="85" y="306" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">每项操作声明参数、输入输出与执行实现</text>
+<text x="85" y="338" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932"></text>
+<text x="85" y="370" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">借鉴：保留通用操作接口，按需求组合零件形态。</text>
+<text x="85" y="402" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">待核验：操作覆盖、环境兼容和跨族稳定性。</text>
+<rect x="825" y="190" width="710" height="260" rx="12" fill="#e8f2f6" stroke="#8ca1ad" stroke-width="2"/>
+<text x="845" y="232" font-family="PingFang SC,Heiti SC,sans-serif" font-size="22" fill="#1c2932">Scriber：把需求检查从生成中独立出来</text>
+<text x="845" y="274" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">请求 → typed design IR → 执行 → 检查 → 修复</text>
+<text x="845" y="306" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">需求中的可测量条件作为独立检查输入</text>
+<text x="845" y="338" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932"></text>
+<text x="845" y="370" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">借鉴：复用执行 / 检查流程，减少族级整链改写。</text>
+<text x="845" y="402" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">待核验：检查器实际覆盖和是否共享生成假设。</text>
+<rect x="65" y="510" width="710" height="270" rx="12" fill="#eaf3ed" stroke="#8ca1ad" stroke-width="2"/>
+<text x="85" y="552" font-family="PingFang SC,Heiti SC,sans-serif" font-size="22" fill="#1c2932">AIDL：用层次结构表达可编辑对象</text>
+<text x="85" y="594" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">语义部件 → 层次化程序 → 约束求解</text>
+<text x="85" y="626" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932"></text>
+<text x="85" y="658" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">借鉴：让修改指向一个部件及其相关约束。</text>
+<text x="85" y="690" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">边界：不是现成的多族 CadQuery 机械库；</text>
+<text x="85" y="722" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">许可证与后端兼容未确认前只学习设计。</text>
+<rect x="825" y="510" width="710" height="270" rx="12" fill="#eaf3ed" stroke="#8ca1ad" stroke-width="2"/>
+<text x="845" y="552" font-family="PingFang SC,Heiti SC,sans-serif" font-size="22" fill="#1c2932">Seek-CAD：让执行反馈进入生成循环</text>
+<text x="845" y="594" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">参考检索 → 候选程序 → 执行 / 观察 → 修正</text>
+<text x="845" y="626" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932"></text>
+<text x="845" y="658" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">借鉴：外部执行结果驱动修改，而非只改 prompt。</text>
+<text x="845" y="690" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">研究缺口：执行成功仍需逐条验证需求；</text>
+<text x="845" y="722" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">多轮反馈的效果和成本必须同时测量。</text>
+<text x="65" y="849" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#53636f">区别来自后续可判别实验；上述通用表示、反馈和检查本身均不能作为我们的原创。</text>
+</svg>

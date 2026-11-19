@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<rect width="1600" height="900" fill="#f7f9fa"/>
+<text x="65" y="91" font-family="PingFang SC,Heiti SC,sans-serif" font-size="36" fill="#1c2932">目标架构讨论稿：复用多形态生成能力，把验证独立出来</text>
+<text x="65" y="131" font-family="PingFang SC,Heiti SC,sans-serif" font-size="20" fill="#53636f">先做复用可行性探针；操作图、程序、STEP 三种候选不能假装拥有相同的可验证信息。</text>
+<rect x="65" y="190" width="350" height="190" rx="12" fill="#e8f2f6" stroke="#8ca1ad" stroke-width="2"/>
+<text x="85" y="232" font-family="PingFang SC,Heiti SC,sans-serif" font-size="22" fill="#1c2932">模型提出 CAD 候选</text>
+<text x="85" y="274" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">参数 / 操作计划</text>
+<text x="85" y="306" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">CadQuery 程序</text>
+<text x="85" y="338" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">直接提供 STEP</text>
+<rect x="535" y="190" width="450" height="190" rx="12" fill="#e8f2f6" stroke="#8ca1ad" stroke-width="2"/>
+<text x="555" y="232" font-family="PingFang SC,Heiti SC,sans-serif" font-size="22" fill="#1c2932">按候选类型接入</text>
+<text x="555" y="274" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">参数 / 图：通用操作与确定性执行</text>
+<text x="555" y="306" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">程序：受限执行与独立观测</text>
+<text x="555" y="338" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">STEP：直接导入与几何测量</text>
+<rect x="1105" y="190" width="430" height="190" rx="12" fill="#e8f2f6" stroke="#8ca1ad" stroke-width="2"/>
+<text x="1125" y="232" font-family="PingFang SC,Heiti SC,sans-serif" font-size="22" fill="#1c2932">共同的验证与交付</text>
+<text x="1125" y="274" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">需求比对、实体与尺寸检查</text>
+<text x="1125" y="306" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">标明已验证和未验证的要求</text>
+<text x="1125" y="338" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">确认、版本与产物记录</text>
+<polyline points="415,280 535,280" fill="none" stroke="#53636f" stroke-width="3"/>
+<polygon points="535,280 521.0,273.0 521.0,287.0" fill="#53636f"/>
+<polyline points="985,280 1105,280" fill="none" stroke="#53636f" stroke-width="3"/>
+<polygon points="1105,280 1091.0,273.0 1091.0,287.0" fill="#53636f"/>
+<rect x="65" y="490" width="440" height="200" rx="12" fill="#eaf3ed" stroke="#8ca1ad" stroke-width="2"/>
+<text x="85" y="532" font-family="PingFang SC,Heiti SC,sans-serif" font-size="22" fill="#1c2932">优先复用的生成基础</text>
+<text x="85" y="574" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">现有 CadQuery / OCP 环境</text>
+<text x="85" y="606" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">评估 GOPR 操作与关系目录</text>
+<text x="85" y="638" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">新形态优先组合已有操作</text>
+<rect x="575" y="490" width="440" height="200" rx="12" fill="#fff2d7" stroke="#8ca1ad" stroke-width="2"/>
+<text x="595" y="532" font-family="PingFang SC,Heiti SC,sans-serif" font-size="22" fill="#1c2932">可选的领域知识包</text>
+<text x="595" y="574" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">标准件目录、工程规则、术语</text>
+<text x="595" y="606" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">只有需要特定族保证时才补充</text>
+<text x="595" y="638" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">不把族专属分支放回通用流程</text>
+<rect x="1085" y="490" width="450" height="200" rx="12" fill="#f0ecf7" stroke="#8ca1ad" stroke-width="2"/>
+<text x="1105" y="532" font-family="PingFang SC,Heiti SC,sans-serif" font-size="22" fill="#1c2932">研究模块：需求变化检查</text>
+<text x="1105" y="574" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">有可重执行过程时做受控修改</text>
+<text x="1105" y="606" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">观察目标几何变化和连带影响</text>
+<text x="1105" y="638" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#1c2932">静态 STEP 不宣称具有参数因果证据</text>
+<polyline points="285,490 285,430 760,430 760,380" fill="none" stroke="#53636f" stroke-width="3"/>
+<polygon points="760,380 753.0,394.0 767.0,394.0" fill="#53636f"/>
+<polyline points="795,490 795,430 1300,430 1300,380" fill="none" stroke="#53636f" stroke-width="3"/>
+<polygon points="1300,380 1293.0,394.0 1307.0,394.0" fill="#53636f"/>
+<text x="65" y="791" font-family="PingFang SC,Heiti SC,sans-serif" font-size="24" fill="#1c2932">扩展覆盖来自模型与共享操作；更强工程保证来自可复用检查与必要的领域规则。</text>
+<text x="65" y="836" font-family="PingFang SC,Heiti SC,sans-serif" font-size="19" fill="#53636f">这是待评审的调整建议，尚未替换 ARCH-002 正式提案，也未实现为新的生产架构。</text>
+</svg>
