@@ -3657,3 +3657,11 @@ commit=待提交
 - 结论：近期国内外路线都支持复用通用生命周期、操作/IR/编译/验证骨架，但未找到“新增零件族只改配置、无需 schema/rule/builder/validator 定制”的成熟开源架构。当前建议更具体地采用 `FamilyPlugin`/domain-pack：族特有资产局部化，通用 runner、确认、审计、预算、artifact boundary 和验证协议保持稳定。
 - 边界：论文指标和仓库 README 不能证明当前 BenchCAD/CadQuery 环境的跨族收益；未下载权重、未读取凭据/raw/labels、未运行外部模型/CAD、未新增 ADR、未修改 `src/`、未改 formal gate 或历史 batch。用户未跟踪的技术方案文件保持不变。
 - 下一步：请负责人/导师审阅修订后的 ARCH-001；若接受研究结论，再独立建立 `ARCH-002-MULTI-FAMILY-CONTRACT-PROBE`，以首族 adapter + 极小 fake 第二族量化通用核心改动面和插件契约，而不是立即做大规模重构。
+
+### ARCH-002-MULTI-FAMILY-VERIFIABLE-OPERATION-GRAPH / Codex / architecture proposal / 2026-11-19
+
+- 动作：根据导师对科研区分度、架构泛用性和快速复刻的要求，提出 CCOG-CAD（Contract-Carrying Operation Graph CAD）架构。对照 ARCH-001 中核对的 GOPR-CAD、Scriber、CRAFT 和 domain-pack 路线，区分已有共识与待验证创新。
+- 提案：通用核心采用 allowlisted typed operation graph、两层 Core/Family IR、确定性 compiler/worker、RequirementFact→OperationNode→Observation→ArtifactReceipt 证据图和 verifier-directed local graph repair；零件族通过版本化 FamilyProfile 提供 schema、rules、capabilities、builder、validators 和 retrieval projector。
+- 研究假设：H1 扩族时通用核心无族名分支；H2 证据图降低可编译但语义错误的 silent failure；H3 局部 patch 在不降低正确率时减少模型调用、修改节点和回归；H4 检索只是增益变量，不是架构前提。
+- 验证计划：先做首族 adapter + fake 第二族的静态 contract probe，再做 FakeTransport 植入缺陷实验，最后在新的 scope/preflight/授权下做小规模 B0/B1/B2 云端比较。研究期间不改 `src/`、不读取凭据/raw/labels、不创建 batch、不改变 `FORMAL_EVALUATION_ALLOWED=False`。
+- 状态：`proposed`，等待负责人/导师决定是否接受 CCOG-CAD 作为架构创新假设，以及 fake 第二族和 probe 范围。报告：[`docs/research/ARCH-002-VERIFIABLE-FAMILY-PORTABLE-OPERATION-GRAPH.md`](../docs/research/ARCH-002-VERIFIABLE-FAMILY-PORTABLE-OPERATION-GRAPH.md)。
