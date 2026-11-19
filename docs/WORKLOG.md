@@ -3649,3 +3649,11 @@ commit=待提交
 - 结论：建议目标形态为固定通用生命周期 + `FamilyPlugin` 契约（manifest、Schema/rules、IR profile、builder、validator、retrieval projector），而不是所有族共享一个固定 IR 图。当前仅形成研究建议，没有新增 ADR 或修改 `src/`。
 - 产物：[`docs/research/ARCH-001-MULTI-FAMILY-CAD-ARCHITECTURE-LANDSCAPE-20261119.md`](../docs/research/ARCH-001-MULTI-FAMILY-CAD-ARCHITECTURE-LANDSCAPE-20261119.md)。
 - 下一步：请负责人/导师审阅报告；若接受方向，再建立 `ARCH-002-MULTI-FAMILY-CONTRACT-PROBE`，用首族适配器和极小 fake 第二族验证扩族是否只新增插件而不改通用 runner。
+
+### ARCH-001-MULTI-FAMILY-CAD-ARCHITECTURE-LANDSCAPE / Codex / recent literature and GitHub follow-up / 2026-11-19
+
+- 动作：按负责人要求将检索时间截点推进到 2026-11-19，补查 arXiv、OpenAlex、Crossref 和 GitHub；对 GOPR-CAD、CRAFT、Scriber、Mechanical Engineering Skills、werk、OpenSkyfall 及近期 CAD agent 项目核对公开 README、源码目录、许可证字段和论文入口。对 GOPR-CAD 与 CRAFT 运行论文阅读技能的确定性流水线；未运行外部项目代码。
+- 结果：GOPR-CAD 的 `oplib/ops`/`relations`、typed graph、隔离 build worker 和结构检查最接近可复用 CAD 主链；Scriber 展示 typed design IR、requirements-as-checks、确定性 build123d compiler 和版本化交付；CRAFT 展示 JSON plan、知识库、编译、视觉反馈和分层恢复；Mechanical Engineering Skills/werk/OpenSkyfall 证明 skill/domain-pack 是近期工程组织方式。LLM4CAD-DSL 与 Intent2CAD 的 GitHub license 为缺失/NOASSERTION，只作为表示研究参考。
+- 结论：近期国内外路线都支持复用通用生命周期、操作/IR/编译/验证骨架，但未找到“新增零件族只改配置、无需 schema/rule/builder/validator 定制”的成熟开源架构。当前建议更具体地采用 `FamilyPlugin`/domain-pack：族特有资产局部化，通用 runner、确认、审计、预算、artifact boundary 和验证协议保持稳定。
+- 边界：论文指标和仓库 README 不能证明当前 BenchCAD/CadQuery 环境的跨族收益；未下载权重、未读取凭据/raw/labels、未运行外部模型/CAD、未新增 ADR、未修改 `src/`、未改 formal gate 或历史 batch。用户未跟踪的技术方案文件保持不变。
+- 下一步：请负责人/导师审阅修订后的 ARCH-001；若接受研究结论，再独立建立 `ARCH-002-MULTI-FAMILY-CONTRACT-PROBE`，以首族 adapter + 极小 fake 第二族量化通用核心改动面和插件契约，而不是立即做大规模重构。

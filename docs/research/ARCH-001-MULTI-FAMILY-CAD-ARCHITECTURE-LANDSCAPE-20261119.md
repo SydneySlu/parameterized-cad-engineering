@@ -265,6 +265,16 @@ AIDL 的经验说明层次和约束可以跨任务复用，但当前首族七节
 - Xu et al., *CAD-MLLM: Unifying Multimodality-Conditioned CAD Generation With MLLM*, arXiv:2411.04954。<https://arxiv.org/abs/2411.04954>
 - Li et al., *CAD-Llama: Leveraging Large Language Models for Computer-Aided Design Parametric 3D Model Generation*, arXiv:2505.04481。<https://arxiv.org/abs/2505.04481>
 - Wu et al., *DeepCAD: A Deep Generative Network for Computer-Aided Design Models*, ICCV 2021 / arXiv:2105.09492。<https://arxiv.org/abs/2105.09492>
+- Pang et al., *GOPR-CAD: Graph-of-Operations Progressive Reasoning for CAD Generation*, arXiv:2611.11470。<https://arxiv.org/abs/2611.11470>
+- Rafi et al., *CRAFT: Corrective and Robust Multi-Agent Framework for Text-to-Parametric CAD*, arXiv:2611.00076。<https://arxiv.org/abs/2611.00076>
+- Cui et al., *PhyCAD: Physics-Aware Text-to-CAD Generation via Hierarchical Reinforcement Learning*, arXiv:2611.09401。<https://arxiv.org/abs/2611.09401>
+- *Intent2CAD: How Semantic-Parametric Supervision Shapes Text-to-CAD Generation*, arXiv:2611.03449。<https://arxiv.org/abs/2611.03449>
+- *CAD-WAM: Anticipating Geometry for Text-to-CAD Generation*, arXiv:2610.39306。<https://arxiv.org/abs/2610.39306>
+- *Done Is Not Correct: Measuring Silent Failures and Self-Verification Calibration When LLM Agents Take CAD Actions*, arXiv:2611.10063。<https://arxiv.org/abs/2611.10063>
+- *Parametric CAD Bench v3: Evaluating Agentic Parametric CAD Authoring from Text and Engineering Drawings*, arXiv:2611.02659。<https://arxiv.org/abs/2611.02659>
+- *Composable CAD: Sketch-to-CAD Program Synthesis in Parts*, arXiv:2611.01165。<https://arxiv.org/abs/2611.01165>
+- *Artificial Intelligence for Engineering-Grade Parametric CAD: A Critical Review of Representations, Large Language Models, and Agentic Design Systems*, Machines 2026。<https://doi.org/10.3390/machines14101206>
+- *KDH-CAD: Knowledge–data hybrid CAD learning under data scarcity—A case study on part classification*, Computer-Aided Design 2026。<https://doi.org/10.1016/j.cad.2026.104158>
 
 ### 代码和数据入口
 
@@ -273,7 +283,81 @@ AIDL 的经验说明层次和约束可以跨任务复用，但当前首族七节
 - Text2CAD：<https://github.com/SadilKhan/Text2CAD>。GitHub API license 为 `Other/NOASSERTION`。
 - DeepCAD：<https://github.com/rundiwu/DeepCAD>。GitHub API license 为 MIT；代码是操作序列生成研究实现，不是多族服务框架。
 - FutureCAD：<https://github.com/JohanStackk/FutureCAD>。项目内阅读报告已记录其代码、数据和模型入口，但复用前仍需分别审计代码、数据、依赖和生成资产条款。
+- GOPR-CAD：<https://github.com/pangyt233/GOPR-CAD>。MIT；源码核对到 `oplib/ops`、`oplib/relations`、`agent/build_worker.py` 和 benchmark checks。研究原型，不应未经探针直接替换当前主干。
+- CRAFT：<https://github.com/idealab-isu/CRAFT>。MIT；`pipeline/core`、`pipeline/kb`、OpenSCAD compiler 和多层恢复均在 README/公开布局中说明。
+- Scriber：<https://github.com/usman7384/scriber>。Apache-2.0；README 描述 typed design IR、build123d compiler、隔离 worker、requirements checks 和版本化交付。尚未证明其 family registry/跨族插件契约。
+- Mechanical Engineering Skills：<https://github.com/BaratiLab/mechanical-engineering-skills>。MIT；skill 目录包含 `cadsmith-text-to-cad`、`parametric-part-cad` 和 verification procedures，适合作为 domain-pack 组织参考。
+- werk：<https://github.com/aaddrick/werk>。Apache-2.0；以 domain packs、独立 venv、UNMEASURED 检查和 `COVER.md` 验证缺口为核心，明确标注 proof-of-concept 和 NOT FOR CONSTRUCTION。
+- OpenSkyfall：<https://github.com/intgral-ai/open-skyfall>。MIT；技能驱动的装配/STEP 原型，README 明确区分 bounded native example 与尚未交付的 arbitrary reconstruction。
+- Text-to-CAD（dantinha）：<https://github.com/dantinha/text-to-cad>。MIT；Zod CSG IR、Manifold worker 和确定性 STL/SCAD 导出，适合前端/浏览器 IR 参考，不是当前 STEP/CadQuery 替代。
 
-## 11. 当前建议
+## 11. 2026-11-19 追加检索：近期论文与 GitHub 架构核对
+
+本节是对首版报告的增补，检索截止到 2026-11-19。论文入口使用 arXiv、OpenAlex/Crossref 可解析的 DOI/预印本元数据；实现判断使用 GitHub 官方仓库的 README、公开源码路径、仓库元数据和许可证字段。没有下载权重、运行外部仓库或把其 benchmark 数字当作本项目结果。GitHub 的“最近更新”不等于成熟度，尤其要区分研究代码、工程原型和可作为依赖的库。
+
+### 11.1 最相关的近期论文
+
+| 工作 | 时间 | 架构证据 | 对跨零件族的实际含义 |
+|---|---:|---|---|
+| GOPR-CAD | 2026-11-08 | LLM 只选择封装操作，逐步构建 operation graph；确定性 compiler 执行；MHCAD 使用 STEP/B-rep 结构检查 | 通用性来自 operation/relation library。新增族若能映射已有 operation，成本较低；超出词汇仍需新增 operation、spec、kernel 和检查器 |
+| CRAFT | 2026-10-16 | JSON CAD plan、symbolic expressions、NopSCADlib retrieval、OpenSCAD compiler、渲染/组件验证/分层恢复 | plan/lifecycle 可复用，但知识库、primitive/operation 集合和验证规则仍绑定后端与数据源 |
+| Mechanical Engineering Skills | 2026-11-03 | agent skill = instructions + executable tools + verification procedures；包含 CAD 生成、FreeCAD 查询和参数化零件技能 | 证明“通用 agent + 可安装领域技能 + 验证器”是近期可行组织方式，但 skill 本身不是严格的跨族 schema/IR 契约 |
+| Intent2CAD | 2026-11-02 | primitive、semantic、semantic-parametric 三种表示；semantic/parametric lifting；执行与几何检查 | 表示层可分层，但公开材料更接近数据/训练方法，没有运行时 plugin registry 或审计生命周期 |
+| CAD-WAM | 2026-10-29 | geometry-conditioned action 与 next-state prediction，CAD kernel 执行后反馈下一步 | 强调“动作选择”和“执行状态”分离；没有证据表明新增族可只注册配置 |
+| PhyCAD | 2026-11-06 | CadQuery 程序、几何检查和 CAE verifier 的分层奖励 | 说明 verifier 可按层扩展；物理约束属于后续 validator profile，不应提前塞入通用 IR |
+| Done Is Not Correct | 2026-11-06 | B-rep machine-checkable facts；measure-then-claim 将 silent failure 从论文协议中的 14.1% 降到 3.2% | 强化当前项目“独立事实检查 + 完成声明契约”的设计；可迁移的是验证协议，不是其任务数据 |
+| CADFather / CADForge | 2026-10-06 | 多工具候选程序、执行反馈、参数优化或视觉 review agent | 多候选和工具路由可复用；仍未提供族级契约，且重建任务与文本参数化设计不同 |
+| MillBill | 2026-11-17 | 将加工决策与几何执行/仿真反馈分离，设置可达性与材料去除检查 | 是“决策层—确定性执行—独立验证”在制造任务中的最新旁证，不是 Text-to-CAD 零件族框架 |
+
+其中，GOPR-CAD 的论文摘要给出 300 条 Machinery's Handbook 机械需求和 82.7% Structural Yield；这些是论文自己的 MHCAD 协议结果，不能等同于本项目的抽取正确率、CAD 成功率或多族扩展效率。`Mechanical Engineering Skills` 的三十余个 skill 和 `werk` 等工程原型说明技能/领域包方向正在形成，但它们也公开记录了需要人工审查、未测量检查和许可证/环境边界。
+
+### 11.2 GitHub 源码结构给出的直接证据
+
+**GOPR-CAD（MIT，仓库 2026-11-15 更新）**是目前论文与代码都最接近本项目主链的候选。其 `src/gopr/oplib/ops/<operation>/spec.yaml + kernel.py` 和 `relations/<relation>/spec.yaml + rule.py` 形成机器可读操作/关系目录；`src/gopr/oplib/spec.py` 负责 schema、参数、端口、派生值和关系声明的加载与校验；`src/gopr/agent/build_worker.py` 在隔离子进程中执行 native CAD，并要求结构化 report、roundtrip receipt 和 STEP hash。这个边界比“LLM 直接写 CadQuery”更适合工程化。
+
+但源码也直接回答了扩族成本问题：新增能力不是新增一个 `family_id` 配置，而是通常要新增或修改 operation/relationship specification、kernel、ports/graph 约束和 benchmark checks。它更像**通用操作库 + 可组合图**，不是**零件族插件免开发**。对本项目的可取部分是把当前 `schema_to_ir` 的固定七节点逐步拆成通用 Core IR 节点与族 profile，而不是照搬其 kernel 或 benchmark。
+
+**Scriber（Apache-2.0，2026-11-15 更新）**的公开 README 描述了另一条很接近当前原型的工程实现：请求中的数字变成可测量 requirements，模型输出 typed design IR，确定性 compiler 生成 build123d，独立 worker 构造并检查实体，失败 findings 回送修复，最后保存 STEP/STL/GLB、参数和版本。它展示了“requirements → typed IR → compiler → sandboxed kernel → checks → repair”的通用生命周期，也支持齿轮、支架、安装板等多个形态。
+
+Scriber 的公开材料没有证明存在零件族 registry、独立族 schema 版本和跨族检索契约；其 feature 集合、检查器和 build123d compiler 仍是项目代码的一部分。因此它是当前最值得拿来做架构对照的开源工程原型，但不能直接声称已经解决本项目的多族扩展问题。
+
+**CRAFT（MIT）**的仓库布局把 `pipeline/core`、`pipeline/kb`、`experiments` 和 OpenSCAD 编译/验证分开。README 明确写出五种 NopSCADlib 检索策略、JSON schema、symbolic expression、六视图反馈和五层恢复；其跨数据集评估包含 ABC 与 Slice-100K。它证明“知识库、计划 IR、编译、反馈、验证”可以被组织成可复用流水线，但 `NopSCADlib` 与 OpenSCAD 是强后端绑定，不能直接代替当前 CadQuery/STEP 主干。
+
+**Mechanical Engineering Skills（MIT）**以及近期的 **Scriber/OpenSkyfall/werk** 等仓库进一步显示，工程系统开始把 CAD 能力包装成 skill/domain pack：技能负责入口、工具和检查，通用 agent 负责路由、状态和审计。`werk` 的 architecture 文档明确把 domain pack 放在独立 venv，检查无法测量时报告 `UNMEASURED`，并用 manifest、hash 和 verification gaps 输出交付边界；OpenSkyfall 则明确承认某些族只有 bounded path，任意重建尚未交付。它们对本项目的直接启发是把 `FamilyPlugin` 放在领域包边界，而不是把族名散落到通用 runner。
+
+**许可证和成熟度结论：**GOPR-CAD、CRAFT、Scriber、Mechanical Engineering Skills、OpenSkyfall 的仓库元数据分别显示 MIT/Apache-2.0 等公开许可，但这不等于其数据、模型、第三方依赖或全部资产均可合入。LLM4CAD-DSL 和 Intent2CAD 当前 GitHub 元数据显示无明确 SPDX license/`NOASSERTION`，只能作为论文/表示参考，不能直接作为生产依赖。多数仓库在 2026-11 才创建或更新，star、issue 和长期维护证据不足，必须把“可读源码”与“可承担生产依赖”分开。
+
+### 11.3 国内与国际检索的结果
+
+截至 2026-11-19，OpenAlex、Crossref 和 arXiv 的近两个月检索能找到较多国际/跨国团队成果：GOPR-CAD、CRAFT、PhyCAD、Intent2CAD、CAD-WAM、CADFather、CADForge、Parametric CAD Bench v3、IndustrialCAD-1400、CIT-CAD、Composable CAD、UniFuse-CAD、Done Is Not Correct 等。国内团队或国内合作作者的工作也出现在这批预印本和 CAD 会议/期刊入口中，例如 PhyCAD、GOPR-CAD、Intent2CAD 等；但公开页面对作者机构、仓库许可证和可复用服务接口的披露并不一致。
+
+检索到的国内期刊/会议入口还包括 `Artificial Intelligence for Engineering-Grade Parametric CAD`（Machines，2026-10-16）、`KDH-CAD: Knowledge–data hybrid CAD learning under data scarcity`（Computer-Aided Design，2026-09-15）、`Natural-language control of parametric road design`（2026-09-28）和 `Design and implementation of an industrial software cloud platform integrating knowledge graphs and large language models`（2026-11-01）。这些工作说明知识、参数化和工程验证的结合正在扩展到工业设计场景，但当前公开摘要不足以证明它们提供了可直接安装的多零件族 CAD agent 架构；其中道路设计和工业云平台也不应与机械零件 Text-to-CAD 直接混为同一任务。
+
+因此，国内外文献的共同趋势不是“一个万能零件族模型”，而是将通用 agent/表示/编译/验证骨架与领域知识、操作库、规则和工具包组合。族级工作仍然存在，但更应该收缩为可注册资产，而不是重复实现生命周期。
+
+### 11.4 更新后的判断：扩族成本应如何控制
+
+对导师问题的直接回答是：**成熟路线通常仍需要零件族或领域特有的定制，但不应再定制整套架构。**
+
+可以把扩族工作分为三档：
+
+1. **已有 operation vocabulary 可表达的族：**新增 manifest、参数别名/单位、catalog/规则、IR profile、builder binding 和 validators；通用 LLM 调度、确认、审计、编译 worker、artifact boundary 可以复用。这是 GOPR-CAD/Scriber 式路线能够降低成本的部分。
+2. **需要新 feature 但仍属于同一 CAD kernel 的族：**除上述资产外，新增 typed operation/relation、kernel adapter 和结构检查；这是不可避免的工程定制，但应通过 registry 和 contract tests 局部化。
+3. **需要新内核、拓扑推理或物理约束的族：**新增后端/grounding/CAE validator profile，不能靠 prompt 或 retrieval 解决。必须独立评估，不应和普通族扩展混成“配置项”。
+
+所以“每族都改架构”是当前原型的缺陷，而“零件族完全不需要定制”不是近期论文和开源项目支持的事实。更高效的目标是把每族改动压缩到一组版本化 `FamilyPlugin`/domain-pack 文件，并用量化探针验证：新增第二族时通用核心改动文件为 0 或仅限 registry/adapter，族特有改动集中在插件目录，现有首族 STEP 字节和审计行为不变。
+
+### 11.5 对当前项目的修订建议
+
+首版建议保留，但优先级调整如下：
+
+- **第一参考：Scriber + GOPR-CAD 的组合。**用 Scriber 对照 typed design IR、requirements-as-checks、确定性 compiler 和隔离 worker；用 GOPR 对照 operation/relation spec、graph ports、topological provenance 和结构检查。两者都只借鉴边界，不直接引入代码。
+- **第二参考：CRAFT 与 Mechanical Engineering Skills。**前者用于 retrieval/knowledge base 与分层恢复的边界，后者用于 skill/domain-pack 的安装和验证接口。
+- **当前不引入：**自由 Python/CadQuery 生成、OpenSCAD 后端替换、CAE/物理奖励、图片精确尺寸识别和动态 B-rep grounding。它们会扩大变量，不能回答“第二族是否低成本”。
+- **下一步探针：**建立 `ARCH-002-MULTI-FAMILY-CONTRACT-PROBE`；首族只做 adapter 包装，第二族只做 fake plugin，量化通用核心修改面、插件文件数、重新冻结的 hash/接口数量和生命周期 contract tests。
+
+本次追加检索没有改变当前正式范围、没有新增 ADR，也没有修改 `src/`、formal gate、历史 batch 或未跟踪技术方案文件。
+
+## 12. 当前建议
 
 在用户和导师确认方向前，不新增 ADR，不改 `src/`。下一步应先审阅本报告和 ARCH-002 探针范围；若接受“插件契约优先、保留现有确定性主干”的方向，再建立新的架构决策记录和独立工作单元。
