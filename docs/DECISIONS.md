@@ -786,3 +786,17 @@ CC 必须用固定 synthetic fixtures 覆盖：合法 answer、缺 `bore_d`、�
 - 不修改当前 v5 prompt 主体、Schema、IR、provider、全局 formal gate、RET-001 manifest、RET-002 距离策略或 RET-004 历史 batch。
 - `FORMAL_EVALUATION_ALLOWED=False` 保持；本提案不冻结新的实验输入、预算或 batch ID。
 - 第二零件族、图片输入和任意外部 CAD 上传继续后置，必须分别完成来源/许可、Schema、IR、确定性 CAD 和检索闭环。
+
+## PRESENTATION-DECISION-20261120：架构研究汇报范围与材料存放
+
+- 日期：2026-11-20
+- 状态：accepted（负责人在本轮对话明确的材料整理范围；不接受或激活新的系统架构）
+- 任务：ARCH-PPT-MATERIALS
+
+### 决定
+
+1. 本轮先整理既有讲稿、截图索引和制作交接材料，形成导师审议用的工作包；暂不生成 PPT，也不自动创建或指派新的制作对话框。
+2. 强模型官方 AIGC/CAD 案例补证和 RET-006 最终结果核对按负责人意见暂缓，不再作为本轮材料或 PPT 制作的前置条件；导师审议后再安排。当前成果页不引用未经核实的 RET-006 最终结论。
+3. 讲稿、分页提纲和交接说明统一维护在 `docs/research/architecture-review-ppt/`；截图和既有图像的唯一素材目录保持为 `docs/research/ppt-assets/`，用相对路径关联，不复制多份。
+4. 架构、流程、对比和实验示意图在正式 PPT 中使用可编辑形状、文本和连接线制作；已有 PNG/SVG 只作为内容参考。论文原图和软件界面截图保留图片并注明来源。
+5. 本次不改变 ARCH-002 提案状态、生产代码、实验授权或正式 gate；原始技术方案文件保持不变。制作分工只提出建议，待负责人选择后执行。

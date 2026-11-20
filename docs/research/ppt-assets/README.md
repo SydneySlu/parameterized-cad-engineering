@@ -2,6 +2,8 @@
 
 这些图片用于项目架构汇报，图片本身来自公开论文页面渲染或项目本地验证记录。PPT 使用时请保留图片下方的来源说明。
 
+固定存放约定（2026-11-20）：本目录是截图和既有图像的唯一素材目录，不复制到聊天缓存或另一套工作目录。当前使用范围见 [汇报工作包](../architecture-review-ppt/README.md) 和 [素材索引](../architecture-review-ppt/assets-index.md)。架构/流程示意图在 PPT 中原生绘制；强模型官方案例补证与 RET-006 最终核对暂缓，不再阻塞本轮制作。
+
 | 文件 | 用途 | 来源 |
 |---|---|---|
 | `seek_cad_framework.png` | 检索、初始 CAD 生成、逐步视觉反馈和代码修正 | Seek-CAD, arXiv:2505.17702, Figure 1, page 4 |
@@ -18,11 +20,11 @@
 | `research-lessons-map.png` / `.svg` | GOPR-CAD、Scriber、AIDL、Seek-CAD 的结构与借鉴边界重绘 | ARCH-001 阅读报告；不是论文原图或移植代码 |
 | `family-expansion-comparison.png` / `.svg` | 当前扩族改动面和按缺口补齐的目标对照 | 架构讨论稿；效率改善尚未实验 |
 | `target-architecture.png` / `.svg` | 多候选入口、共享执行/验证和可选知识包 | 研究讨论稿，不是已接受的架构决策 |
-| `experiment-evidence-map.png` / `.svg` | 已完成工程证据与待验证假设 | ARCH-001/002 和本地状态；RET-006 最终收束状态须查正式记录 |
+| `experiment-evidence-map.png` / `.svg` | 已完成工程证据与待验证假设 | 旧图含 RET-006 行；本轮不整图使用，按当前讲稿在 PPT 原生重绘 |
 | `model-adaptation-path.png` / `.svg` | 模型候选增强与适用性声明的讨论图 | 待测架构韧性假设，不是能力保证 |
 | `futurecad_failure_cases_page13.png` | FutureCAD 原论文第 13 页，含 Figure 7 作者失败案例 | FutureCAD arXiv:2603.11831v2，Figure 7；需在 PPT 中标注作者论文案例 |
-| `ret006_h03_c0_step_preview.png` | H03 C0 已有 STEP 文件的两个角度网格预览 | `step-preview-provenance.json` 记录 run、参数和 STEP hash；不是 FreeCAD 截图或新 CAD 执行 |
-| `ret006_h08_c0_step_preview.png` | H08 C0 已有 STEP 文件的两个角度网格预览 | `step-preview-provenance.json` 记录 run、参数和 STEP hash；不是 FreeCAD 截图或新 CAD 执行 |
+| `ret006_h03_c0_step_preview.png` | 后续备选：H03 C0 已有 STEP 网格预览 | 本轮不列入成果；来源见 `step-preview-provenance.json`，不代表新 CAD 执行 |
+| `ret006_h08_c0_step_preview.png` | 后续备选：H08 C0 已有 STEP 网格预览 | 本轮不列入成果；来源见 `step-preview-provenance.json`，不代表新 CAD 执行 |
 
 论文图片用于解释研究路线，不代表本项目实验结果。图片来自公开论文 PDF 的页面裁剪，建议在 PPT 中同时标注论文名和 Figure 编号。
 
