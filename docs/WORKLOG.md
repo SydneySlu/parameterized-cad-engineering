@@ -3674,3 +3674,12 @@ commit=待提交
 - 验证：固定 CAD venv Python 3.11.18 + CadQuery 2.3.0 从 H03 C0 / H08 C0 已有 STEP 导入并三角化；核对对应 summary、Schema 归一化参数、run ID 与文件 SHA-256，未重新构造几何、调用模型或读取凭据。图像已目视检查。
 - 限制：FreeCAD 1.1.4 打开 H03 STEP 时退出，故没有 FreeCAD UI 截图；交付标注为 STEP 网格预览。ARCH-002 仍是 proposed；ARCH-PPT-MATERIALS 为 review。RET-006 最终收束状态与强模型官方案例待定稿前复核/补证。
 - 下一步：负责人/导师先审阅补充稿，判断研究重点、目标架构表述和实验门槛；确认后再制作 PPT。
+
+### ARCH-PPT-MATERIALS / Codex / presentation work package and handoff / 2026-11-20
+
+- 动作：按负责人要求，将之前的讨论和讲稿整理进 `docs/research/architecture-review-ppt/`，形成 20 个页面单元的讲稿、逐页提纲、素材索引、制作交接说明和只读检查脚本。当前入口唯一；早期补充稿保留为来源材料。
+- 提交：`1385c4f`（讲稿、索引、交接和范围整理）；本条日志随后单独提交，以记录已经产生的准确提交哈希。
+- 素材：沿用 `docs/research/ppt-assets/` 为固定截图目录，不复制或改写既有 19 张 PNG、6 张 SVG。明确论文原图、FakeTransport 离线界面、示意图和后续 STEP 备选图的使用边界；架构和流程图在正式 PPT 中使用原生可编辑对象绘制。
+- 范围：按负责人指示，强模型官方案例补证、RET-006 最终结果核对暂缓到导师审议后，不作为本轮材料或后续 PPT 制作的前置条件。当前成果页不引用未经本轮核实的 RET-006 最终数据；研究架构与创新有效性仍是待审议、待实验的提案。
+- 验证：`python3 docs/research/architecture-review-ppt/check-materials.py` 通过（5 份文档、55 个本地链接、20 个对齐页面单元、19 个 PNG 头、6 个 SVG XML 及预览来源 JSON）；缺失素材负例正确报错；`git diff --check`、`git diff --cached --check` 通过。25 份图片/SVG 与基线逐字节哈希一致；最初未跟踪技术方案文件哈希不变。生产代码、测试及正式集成记录未修改。
+- 状态与下一步：材料保持 `review`，供用户审阅。建议用户另开专门的 PPT 制作对话框，从工作包和交接说明直接开始；本轮没有创建对话框、委派 Agent、生成 PPT、调用网络/模型/CAD 或 push。最初未跟踪的技术方案文件继续保持原样。
