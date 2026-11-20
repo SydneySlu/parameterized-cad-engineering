@@ -10,8 +10,8 @@
 | [seek_cad_generation_feedback.png](../ppt-assets/seek_cad_generation_feedback.png) | Seek-CAD，Figure 13，p.20 | 作者完整生成与反馈案例，备选，不是本项目实验 |
 | [seek_cad_showcases.png](../ppt-assets/seek_cad_showcases.png) | Seek-CAD，Figure 10，p.19 | 作者多种生成结果，备选，不证明本系统跨族效果 |
 | [futurecad_framework.png](../ppt-assets/futurecad_framework.png) | FutureCAD，Figure 2，p.3 | 必要时辅助解释生成与 B-Rep 定位，不展开训练复现 |
-| [futurecad_failure_cases_page13.png](../ppt-assets/futurecad_failure_cases_page13.png) | FutureCAD，Figure 7，p.13 | P15 重点图；裁切图及必要图注，原页保留 |
-| [aidl_hierarchical_cad.png](../ppt-assets/aidl_hierarchical_cad.png) | AIDL，Figure 1，p.2 | P10 层次约束参考 |
+| [futurecad_failure_cases_page13.png](../ppt-assets/futurecad_failure_cases_page13.png) | FutureCAD，Figure 7，p.13 | C16 痛点案例图；裁切图及必要图注，原页保留 |
+| [aidl_hierarchical_cad.png](../ppt-assets/aidl_hierarchical_cad.png) | AIDL，Figure 1，p.2 | C09 层次约束参考 |
 | [aidl_editability.png](../ppt-assets/aidl_editability.png) | AIDL，Figure 7，p.17 | 参数/部件修改案例，备选 |
 
 原论文截图只用于说明作者架构、结果和限制，不能作为本项目效果证据。裁切不能改变图中关系、抹去限制或省去结果所需上下文。来源和当前项目解读见 [ARCH-001](../ARCH-001-MULTI-FAMILY-CAD-ARCHITECTURE-LANDSCAPE-20261119.md)、[FutureCAD 报告](../futurecad-reading-report.md)、[Seek-CAD 报告](../seek-cad-reading-report.md)。
@@ -30,10 +30,10 @@
 | 参考图 | 在 PPT 中的处理 |
 |---|---|
 | [prototype-architecture.png](../ppt-assets/prototype-architecture.png) | 重绘形状和连接线；确认在 CAD 之前 |
-| [research-lessons-map.png](../ppt-assets/research-lessons-map.png) | 按 P10/P11 分成同页两个相关架构，不照搬整张四卡图 |
+| [research-lessons-map.png](../ppt-assets/research-lessons-map.png) | 按 C09/C10 分成同页两个相关架构，不照搬整张四卡图 |
 | [target-architecture.png](../ppt-assets/target-architecture.png) | 候选入口分支清楚；领域知识包侧接；标记拟议方案 |
 | [family-expansion-comparison.png](../ppt-assets/family-expansion-comparison.png) | 原生并列图展示改动面和剩余工作，不写工期估算 |
-| [experiment-evidence-map.png](../ppt-assets/experiment-evidence-map.png) | 含旧 RET-006 行，按当前讲稿删去相应成果主张后原生重绘，不整图使用 |
+| [experiment-evidence-map.png](../ppt-assets/experiment-evidence-map.png) | 含旧 RET-006 行，按当前页面正文删去相应成果主张后原生重绘，不整图使用 |
 | [model-adaptation-path.png](../ppt-assets/model-adaptation-path.png) | 原生适配图；区分代码与静态 STEP 可验证的能力 |
 
 每张图的同名 SVG 继续保留作内容参考。无需再生成一轮 PNG，也不需要先制作外部图片才能画 PPT 架构图。
@@ -48,4 +48,4 @@
 
 ## 本轮不再索取的材料
 
-强模型官方 AIGC/CAD 案例、截图与相关后续补证按负责人意见暂缓。P19 用适配与实验设计说明模型升级方向，不补写未经核验的具体型号、能力排名或产品演示。
+强模型官方 AIGC/CAD 案例、截图与相关后续补证按负责人意见暂缓。C20—C22 用适配与实验设计说明模型升级方向，不补写未经核验的具体型号、能力排名或产品演示。

@@ -1,6 +1,6 @@
 # 汇报材料补充稿：从单族原型到可检验的通用 CAD 链路
 
-2026-11-20 整理说明：本文保留为前序讨论来源。当前讲稿、分页和制作范围统一以 [架构研究汇报工作包](architecture-review-ppt/README.md) 为准；不再并行维护本文为当前讲稿。负责人已将强模型官方案例补证、RET-006 最终结果核对暂缓到导师审议后，它们不是本轮材料或 PPT 制作的前置条件。
+2026-11-20 整理说明：本文保留为前序讨论来源。当前页面正文与制作范围统一以 [主要讲演稿](architecture-review-ppt/presentation-content.md) 及 [架构研究汇报工作包](architecture-review-ppt/README.md) 为准；本次不需要口头讲稿或演讲备注，本文不作为并行主稿。负责人已将强模型官方案例补证、RET-006 最终结果核对暂缓到导师审议后，它们不是本轮材料或 PPT 制作的前置条件。
 
 状态：供负责人和导师审阅，尚未制作 PPT。本文是演讲稿素材和页面安排建议，不改变已接受的正式架构决策。ARCH-002 仍是提案；本稿中的目标架构是重新调研后的讨论版本。
 
@@ -179,4 +179,4 @@ RET-004 的正式汇报可使用已跟踪的 APP-004 页面截图，需在图注
 - 负责人已把 RET-006 最终结果核对与强模型官方 AIGC/CAD 案例补证留到导师审议后，本轮不继续推进，不以缺少它们阻断制作。本文此前提到这些事项的段落作为历史讨论保留。
 - 当前成果页以新工作包为准，不引用未经核实的 RET-006 最终结论；相关预览图片留作后续备选。
 - 外部源码提交、许可证和依赖核验属于实际复用前的后续探针，不是本轮排版任务。
-- 当前入口：[speaker-notes.md](architecture-review-ppt/speaker-notes.md)、[slide-outline.md](architecture-review-ppt/slide-outline.md)、[素材索引](architecture-review-ppt/assets-index.md)。尚未生成 `.pptx`。
+- 当前入口：[页面正文主稿](architecture-review-ppt/presentation-content.md)、[内容与配图安排](architecture-review-ppt/slide-outline.md)、[素材索引](architecture-review-ppt/assets-index.md)。尚未生成 `.pptx`。

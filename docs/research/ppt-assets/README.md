@@ -20,7 +20,7 @@
 | `research-lessons-map.png` / `.svg` | GOPR-CAD、Scriber、AIDL、Seek-CAD 的结构与借鉴边界重绘 | ARCH-001 阅读报告；不是论文原图或移植代码 |
 | `family-expansion-comparison.png` / `.svg` | 当前扩族改动面和按缺口补齐的目标对照 | 架构讨论稿；效率改善尚未实验 |
 | `target-architecture.png` / `.svg` | 多候选入口、共享执行/验证和可选知识包 | 研究讨论稿，不是已接受的架构决策 |
-| `experiment-evidence-map.png` / `.svg` | 已完成工程证据与待验证假设 | 旧图含 RET-006 行；本轮不整图使用，按当前讲稿在 PPT 原生重绘 |
+| `experiment-evidence-map.png` / `.svg` | 已完成工程证据与待验证假设 | 旧图含 RET-006 行；本轮不整图使用，按当前页面正文在 PPT 原生重绘 |
 | `model-adaptation-path.png` / `.svg` | 模型候选增强与适用性声明的讨论图 | 待测架构韧性假设，不是能力保证 |
 | `futurecad_failure_cases_page13.png` | FutureCAD 原论文第 13 页，含 Figure 7 作者失败案例 | FutureCAD arXiv:2603.11831v2，Figure 7；需在 PPT 中标注作者论文案例 |
 | `ret006_h03_c0_step_preview.png` | 后续备选：H03 C0 已有 STEP 网格预览 | 本轮不列入成果；来源见 `step-preview-provenance.json`，不代表新 CAD 执行 |

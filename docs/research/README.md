@@ -6,4 +6,4 @@
 
 ## 架构研究汇报
 
-当前讲稿、分页提纲、图片索引与制作交接统一维护在 [architecture-review-ppt/](architecture-review-ppt/README.md)。截图和既有图像固定在 [ppt-assets/](ppt-assets/README.md)，不复制素材。此前的 [PPT-MATERIAL-SUPPLEMENT-20261120.md](PPT-MATERIAL-SUPPLEMENT-20261120.md) 保留为讨论来源。
+当前 [PPT 页面正文主稿](architecture-review-ppt/presentation-content.md) 按五部分组织；内容与配图安排、图片索引及制作交接统一维护在 [architecture-review-ppt/](architecture-review-ppt/README.md)。本次不需要口头讲稿或演讲备注，不限定固定页数。截图和既有图像固定在 [ppt-assets/](ppt-assets/README.md)，不复制素材。此前的 [PPT-MATERIAL-SUPPLEMENT-20261120.md](PPT-MATERIAL-SUPPLEMENT-20261120.md) 保留为讨论来源。

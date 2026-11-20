@@ -15,6 +15,7 @@ HERE = Path(__file__).resolve().parent
 ASSETS = HERE.parent / "ppt-assets"
 REQUIRED_DOCS = (
     "README.md",
+    "presentation-content.md",
     "speaker-notes.md",
     "slide-outline.md",
     "assets-index.md",
@@ -54,6 +55,19 @@ def check_png(path: Path) -> tuple[int, int]:
     return width, height
 
 
+def check_content_structure(content: str, outline: str) -> int:
+    parts = re.findall(r"^## (第[一二三四五]部分)：", content, re.MULTILINE)
+    expected_parts = [f"第{number}部分" for number in "一二三四五"]
+    units = re.findall(r"^### (C\d{2})：", content, re.MULTILINE)
+    outline_units = re.findall(r"^\| (C\d{2}) \|", outline, re.MULTILINE)
+    expected_units = [f"C{i:02d}" for i in range(1, 24)]
+    if parts != expected_parts:
+        raise ValueError("Page content must contain the five agreed parts in order")
+    if units != expected_units or outline_units != expected_units:
+        raise ValueError("Page content / visual outline must align on C01-C23 in order")
+    return len(units)
+
+
 def main() -> int:
     link_count = 0
     for name in REQUIRED_DOCS:
@@ -61,13 +75,9 @@ def main() -> int:
         require_file(doc)
         link_count += check_links(doc)
 
-    script = (HERE / "speaker-notes.md").read_text(encoding="utf-8")
+    content = (HERE / "presentation-content.md").read_text(encoding="utf-8")
     outline = (HERE / "slide-outline.md").read_text(encoding="utf-8")
-    pages = re.findall(r"^## (P\d{2})：", script, re.MULTILINE)
-    outline_pages = re.findall(r"^\| (P\d{2}) \|", outline, re.MULTILINE)
-    expected = [f"P{i:02d}" for i in range(1, 21)]
-    if pages != expected or outline_pages != expected:
-        raise ValueError("Speaker notes / outline must contain P01-P20 once and in order")
+    unit_count = check_content_structure(content, outline)
 
     pngs = sorted(ASSETS.glob("*.png"))
     svgs = sorted(ASSETS.glob("*.svg"))
@@ -86,7 +96,7 @@ def main() -> int:
         if not re.fullmatch(r"[a-f0-9]{64}", record["step_sha256"]):
             raise ValueError("Invalid SHA-256 in archived preview provenance")
 
-    print(f"PASS: {len(REQUIRED_DOCS)} documents; {link_count} local links; 20 aligned page units")
+    print(f"PASS: {len(REQUIRED_DOCS)} documents; {link_count} local links; 5 parts / {unit_count} aligned content units (not slide count)")
     print(f"PASS: {len(pngs)} PNG headers; {len(svgs)} SVG XML files; preview provenance JSON")
     print("Read-only material checks; no model, CAD, network, or experiment execution")
     return 0
