@@ -3718,3 +3718,12 @@ commit=待提交
 
 - 最终交付记录提交：`9a8dbcb`，已位于本地`main`；包含项目计划、任务checkpoint、交付manifest和最终验证日志。
 - 大型PPT/PDF/源包/预览保持ignored，友好文件与162301导出哈希一致；最初未跟踪技术方案保持原样、未暂存。未push。下一步为用户/导师审阅。
+
+
+### ARCH-PPT-WORDING-0810 / Codex / targeted wording revision / 2026-11-20
+
+- 动作：按用户要求，使用humanizer直接修改桌面`参数化CAD_导师汇报_20261120.pptx`第8至10页。第8页说明交付动作与失败处理；第9页以验证目的、方法和结论替代数量主导的验收快照；第10页连贯解释有无参考的对照条件、实际结果和小样本局限。
+- 提交：`15c8a20`记录任务checkpoint与PROJECT_PLAN；本日志随后单独提交回执。大型PPT、导入/编辑源、原文件备份及预览保留在ignored的`artifacts/generated/architecture-review-ppt/wording-revision_20261120/`。
+- 验证：材料检查及内存正常/错号负例通过；roundtrip最终32页、29页passthrough、3页rebuilt，checker/postflight/delivery check通过；最终文字读回通过。ZIP逐部件仅slide8.xml、slide9.xml、slide10.xml变化，其余所有部件字节相同。LibreOffice/Poppler实际渲染并目检3页，修复第10页小字自动换行后复查。没有声称PowerPoint原生应用验收。
+- 交付：已写回用户提供的桌面原路径；覆盖前确认桌面文件未变化，覆盖后SHA与最终导出一致：`cfcc33999493217d04b0c21a9201e282357a7eb6d9a3f8387534ba2b94420fe2`。原PPT备份为工作区`sources/source.pptx`。原生表格、截图来源、分母、skip、单族与离线边界保留，无新增实验结果。
+- 状态与下一步：本地main的指定页面文案修改done，供用户继续审阅；其余29页保持原样。未改生产代码、正式gate、历史batch、原技术方案或正文主稿；未运行模型/外网/CAD，未push。后续修改必须基于用户当前PPT重新导入，不以旧全套SVG覆盖。
