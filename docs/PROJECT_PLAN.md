@@ -73,6 +73,8 @@
 - [ ] ARCH-002：CCOG-CAD 架构提案处于 `proposed`。目标是在不训练模型的前提下，把 typed operation graph、requirements-as-checks、族 profile、证据图和 verifier-directed local repair 组合成可证伪的架构创新。下一步先做静态 contract probe，再做离线植入缺陷实验；负责人接受提案和 probe scope 前不修改生产代码、不创建 batch、不改变 formal gate。
 - [ ] ARCH-PPT-MATERIALS：汇报工作包处于 `review`，页面正文主稿为 `docs/research/architecture-review-ppt/presentation-content.md`，按五部分保留原型、调研改进、新架构、创新实验和模型适配计划；本次不需要口头讲稿或演讲备注，不再固定 20 页。配图安排、素材索引和制作交接同步；截图唯一目录仍为 `docs/research/ppt-assets/`。强模型官方案例补证、RET-006 最终核对暂缓，不作为前置条件；当前成果不引用 RET-006 最终数据。尚未新建制作对话框或制作 PPT，架构图使用原生对象。
 
+- [ ] ARCH-PPT-PRODUCTION：`in_progress`。用户在当前对话选择继续制作并委托分页/视觉方案；32页规划已落地，输出位于 `artifacts/generated/architecture-review-ppt/mentor-review_20261120/`。下一步原生SVG逐页制作、导出可编辑PPT并逐页渲染检查；无备注、不使用RET-006最终数据、不运行模型/网络/CAD、不push。
+
 ## 阶段 4：轻量版交付
 
 - [x] 实现并审查云端/本地 LLM adapter/logger（APP-001-ADAPTER；已通过 R3-FIX 中枢验收）

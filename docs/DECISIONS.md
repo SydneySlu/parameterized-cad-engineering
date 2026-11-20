@@ -807,3 +807,17 @@ CC 必须用固定 synthetic fixtures 覆盖：合法 answer、缺 `bore_d`、�
 - 以 `docs/research/architecture-review-ppt/presentation-content.md` 为唯一页面正文主稿，按“原计划与原型、调研带来的改进、新架构与扩族、创新与实验、模型适配及推进计划”五部分整理。保留已讨论的设计解释、案例、对比和实验指标；不再把这些细节移入备注。
 - 内容单元不是固定页数。制作时允许按密度拆页、改为图表，但不能用极简提纲替代主要论证；不要求生成演讲备注。原 `speaker-notes.md` 只保留重定向说明。
 - 素材位置、原生可编辑图要求和两项暂缓工作保持不变；本轮仍只修订材料，不开始 PPT 制作。
+
+
+## PRESENTATION-PRODUCTION-20261120：在当前对话制作导师汇报PPT
+
+- 日期：2026-11-20
+- 状态：accepted（用户在当前对话确认目标，并明确“后续分页与视觉方案由你决定”）
+- 任务：ARCH-PPT-PRODUCTION；上游 ARCH-PPT-MATERIALS
+
+### 决定
+
+1. 在当前对话完成视觉制作，不创建或指派其他制作对话框。唯一页面正文保持 `docs/research/architecture-review-ppt/presentation-content.md`，五部分顺序和主要论证完整可见；不制作演讲备注。
+2. 用户接受中文导师汇报、16:9 自由设计，并委托执行者决定后续分页和视觉方案；不将此前“仅材料整理”的历史范围误作当前制作禁令。
+3. PPT、SVG源、预览与QA保存于被忽略的 `artifacts/generated/architecture-review-ppt/`。架构、流程、对比和实验关系使用原生可编辑对象；截图仍以既有固定素材为源，不修改原像素。
+4. 新架构与创新保持提案；强模型案例补证与RET-006最终核对继续暂缓。制作不运行模型/外部网络/CAD、不操作历史batch、不改生产代码或正式gate、不修改最初技术方案、不push。
