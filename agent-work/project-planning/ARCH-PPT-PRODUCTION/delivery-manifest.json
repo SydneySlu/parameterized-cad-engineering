@@ -1,0 +1,22 @@
+{
+  "task_id": "ARCH-PPT-PRODUCTION",
+  "date": "2026-11-20",
+  "output_root": "artifacts/generated/architecture-review-ppt/mentor-review_20261120",
+  "pptx": {
+    "file": "参数化CAD_导师汇报_20261120.pptx",
+    "sha256": "a162228cdf9feab900c0ad972388b4ad52526cf1db8e133fd0094e22b63ad664"
+  },
+  "pdf": {
+    "file": "参数化CAD_导师汇报_20261120.pdf",
+    "sha256": "c75d407163ffd135bf151ab2a8a9c798a67b36cfcff9f8f9dde35596e6391ec7"
+  },
+  "slides": 32,
+  "native_shapes": 594,
+  "native_connectors": 2,
+  "tables": 4,
+  "pictures": 5,
+  "notes": 0,
+  "source_coverage": "C01—C23 / 五部分",
+  "validation": "0 errors, 0 blocking; 2 image-size advisories handled by display sizing",
+  "boundary": "presentation production only; no model/network/CAD; no production code/gate/legacy batch changes; no push"
+}

@@ -3705,3 +3705,11 @@ commit=待提交
 - 动作：主制作逐页手写32页SVG，保持五部分主要正文；4个可编辑原生表格、架构/扩族/实验关系采用原生对象；APP-004与论文图仅作为证据图片。
 - 结果：早期5页gate、全32页final gate均通过，最终0 blocking/0 errors；2条图片体积advisory将在导出按显示尺寸处理。Chrome+Node Playwright真实渲染32页；独立只读复核P01–22、主制作复核P23–32，修复连线穿字、多子路径丢箭头及小字对比度；carrier review通过。
 - 提交追踪：规划提交 `41d2134`；源文件/预览/验证位于ignored输出根，不纳入Git大型生成物。阶段状态in_progress，完成2/3；下一步导出原生PPT并逐页检查实际渲染、包结构及源哈希。不执行模型/外网/CAD，不push。
+
+
+### ARCH-PPT-PRODUCTION / Codex / final delivery / 2026-11-20
+
+- 动作：完成32页16:9中文原生PPT，严格串行finalize/native export；实际PPT转PDF和逐页PNG，修复中文字库、旋转折线连接器导出异常及自动换行。交付PPT、PDF、完整SVG源、源包、逐页预览和QA，保存于ignored的`artifacts/generated/architecture-review-ppt/mentor-review_20261120/`。
+- 验证：最终canonical checker 0错误/0 blocking，2张图片体积advisory已按display sizing导出，postflight passed-with-warnings / quality gate passed。包结构32页、594原生形状/文本、2连接器、4表格、5图片、0备注；全部SVG可见文字片段进入PPT；C01—C23及五部分语义复核、32项源哈希核对、材料检查、源包CRC通过。实际PPT经LibreOffice/Poppler逐页目检，最后修订5页重看，其余27页XML与上一已目检版本一致。标准预览依赖缺失以Chrome+Node Playwright替代；未声称PowerPoint原生应用或标准visual_review.py验收。
+- 交付：最终导出`mentor-review_20261120_162301_native_charts_tables.pptx`；友好名`参数化CAD_导师汇报_20261120.pptx`，SHA-256=`a162228cdf9feab900c0ad972388b4ad52526cf1db8e133fd0094e22b63ad664`；具体文件和边界见任务delivery-manifest。前一制作checkpoint提交为`b07f2dc`；本收束commit实际生成后另追加短哈希。
+- 状态：视觉制作`done`，本地main；用户/导师审议与ARCH-001/002提案状态不变。未运行模型、网络或CAD，未改生产代码、正式gate、历史batch和原始技术方案，未push。大型生成物仅本地留存；下一步是用户/导师审阅，不自动触发架构实施或暂缓研究。
