@@ -75,6 +75,8 @@
 
 - [x] ARCH-PPT-PRODUCTION：`done`（视觉制作交付，非架构/实验验收）。已在当前对话完成32页16:9可编辑PPT、PDF、SVG源、源包及逐页预览，输出位于 `artifacts/generated/architecture-review-ppt/mentor-review_20261120/`。实际PPT逐页检查与修复、正文C01—C23覆盖、原生包结构及源哈希复核通过：594原生形状/文本、2连接器、4表格、5图片、0备注；最终导出162301。交付SHA与限制见任务checkpoint及delivery-manifest。用户/导师内容审议及ARCH-001/002研究状态不变；不使用RET-006最终数据，本轮未运行模型/网络/CAD、未改生产代码/gate/历史batch/原方案，未push。
 
+- [x] ARCH-PPT-WORDING-0810：`done`（2026-11-20，指定页面文案修改）。按用户提供的桌面PPT修改第8至10页：交付流程改为具体动作，实验汇总说明目的与结论，有无参考对照改为连贯说明。测试数量作为次要证据保留；仅3页XML变化，其余29页和所有其他部件逐字节相同。实际渲染检查通过，已写回桌面原文件并保留备份；源与预览在ignored的`artifacts/generated/architecture-review-ppt/wording-revision_20261120/`，详见任务checkpoint。研究结论和实验授权不变，未push。
+
 ## 阶段 4：轻量版交付
 
 - [x] 实现并审查云端/本地 LLM adapter/logger（APP-001-ADAPTER；已通过 R3-FIX 中枢验收）
