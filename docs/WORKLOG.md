@@ -3713,3 +3713,8 @@ commit=待提交
 - 验证：最终canonical checker 0错误/0 blocking，2张图片体积advisory已按display sizing导出，postflight passed-with-warnings / quality gate passed。包结构32页、594原生形状/文本、2连接器、4表格、5图片、0备注；全部SVG可见文字片段进入PPT；C01—C23及五部分语义复核、32项源哈希核对、材料检查、源包CRC通过。实际PPT经LibreOffice/Poppler逐页目检，最后修订5页重看，其余27页XML与上一已目检版本一致。标准预览依赖缺失以Chrome+Node Playwright替代；未声称PowerPoint原生应用或标准visual_review.py验收。
 - 交付：最终导出`mentor-review_20261120_162301_native_charts_tables.pptx`；友好名`参数化CAD_导师汇报_20261120.pptx`，SHA-256=`a162228cdf9feab900c0ad972388b4ad52526cf1db8e133fd0094e22b63ad664`；具体文件和边界见任务delivery-manifest。前一制作checkpoint提交为`b07f2dc`；本收束commit实际生成后另追加短哈希。
 - 状态：视觉制作`done`，本地main；用户/导师审议与ARCH-001/002提案状态不变。未运行模型、网络或CAD，未改生产代码、正式gate、历史batch和原始技术方案，未push。大型生成物仅本地留存；下一步是用户/导师审阅，不自动触发架构实施或暂缓研究。
+
+### ARCH-PPT-PRODUCTION / Codex / commit receipt / 2026-11-20
+
+- 最终交付记录提交：`9a8dbcb`，已位于本地`main`；包含项目计划、任务checkpoint、交付manifest和最终验证日志。
+- 大型PPT/PDF/源包/预览保持ignored，友好文件与162301导出哈希一致；最初未跟踪技术方案保持原样、未暂存。未push。下一步为用户/导师审阅。
