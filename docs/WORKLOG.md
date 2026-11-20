@@ -3699,3 +3699,9 @@ commit=待提交
 - 结果：交接定向复核pass；32页方案与内容映射写入ignored输出根，全部主要论证留在可见页面，备注禁用。生产范围决定已追加；现有图片仅以符号链接复用，原像素不变。
 - 验证：attribution_guard退出0；材料检查6文档/58链接/五部分23单元/19 PNG/6 SVG通过；错误部分/单元顺序被拒绝。bundled Python图片分析通过；Confirm UI因缺Flask失败，按技能转聊天，无伪造UI收据。
 - 状态：in_progress，里程碑1/3；待原生制作、导出与逐页渲染QA。不运行模型、外网、CAD或历史batch，不改正式gate/生产代码/原方案，不push。
+
+### ARCH-PPT-PRODUCTION / Codex / checkpoint 2 / 2026-11-20
+
+- 动作：主制作逐页手写32页SVG，保持五部分主要正文；4个可编辑原生表格、架构/扩族/实验关系采用原生对象；APP-004与论文图仅作为证据图片。
+- 结果：早期5页gate、全32页final gate均通过，最终0 blocking/0 errors；2条图片体积advisory将在导出按显示尺寸处理。Chrome+Node Playwright真实渲染32页；独立只读复核P01–22、主制作复核P23–32，修复连线穿字、多子路径丢箭头及小字对比度；carrier review通过。
+- 提交追踪：规划提交 `41d2134`；源文件/预览/验证位于ignored输出根，不纳入Git大型生成物。阶段状态in_progress，完成2/3；下一步导出原生PPT并逐页检查实际渲染、包结构及源哈希。不执行模型/外网/CAD，不push。
