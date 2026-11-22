@@ -3733,3 +3733,9 @@ commit=待提交
 - 按用户要求制作第 05 部分的独立 16:9 开场页，沿用现有汇报版式。左侧采用 OpenAI 官方 GPT-6 Astra 五速变速箱 FreeCAD 示例，右侧用支架开孔举例，说明拟开展的同模型同任务检查与修复对照。案例来源为 [GPT-6 Astra 官方发布页](https://openai.com/zh-Hans-CN/index/gpt-6-astra/#the-worlds-best-computer-use)。
 - 单页 PPTX、SVG 源文件、原图及 PNG 预览保存在 ignored 的 `artifacts/generated/architecture-review-ppt/section-05-opener_20261123/`。SVG 检查及 PPTX postflight 通过，LibreOffice/Poppler 渲染目检通过。PPTX 包核对为单页、原生文字、独立图片和零备注。桌面原稿 SHA-256 保持 `cfcc33999493217d04b0c21a9201e282357a7eb6d9a3f8387534ba2b94420fe2`。
 - 全套旧素材检查报告已有缺图 `seek_cad_framework.png`，与本次开场页无依赖。单页可插入现有汇报的「模型覆盖与公共检查解耦」之前。未运行模型或 CAD，未新增实验结果，未 push。
+
+### ARCH-PPT-29-31-TABLES / Codex / 三页表格交付 / 2026-11-23
+
+- 将第 29 至 31 页的三组对照实验与六步推进计划分别制作为单页 16:9 PPTX。成品、源文件和渲染预览保存在 ignored 的 `artifacts/generated/architecture-review-ppt/section-05-tables_20261123/`。
+- 三份文件的 SVG 检查与 PPTX 导出检查均通过。LibreOffice/Poppler 逐页渲染并目检，修正页码与行内换行。PPTX 包复核每份含一张幻灯片、一个 4 行 3 列的原生表格，全部 12 个单元格文本与制作源一致，无备注。桌面原稿哈希与上次记录一致。
+- 三页可分别用于对应的汇报位置。实验与推进事项按待验证计划呈现，未运行模型或 CAD，未 push。
