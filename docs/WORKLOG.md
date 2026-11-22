@@ -3727,3 +3727,9 @@ commit=待提交
 - 验证：材料检查及内存正常/错号负例通过；roundtrip最终32页、29页passthrough、3页rebuilt，checker/postflight/delivery check通过；最终文字读回通过。ZIP逐部件仅slide8.xml、slide9.xml、slide10.xml变化，其余所有部件字节相同。LibreOffice/Poppler实际渲染并目检3页，修复第10页小字自动换行后复查。没有声称PowerPoint原生应用验收。
 - 交付：已写回用户提供的桌面原路径；覆盖前确认桌面文件未变化，覆盖后SHA与最终导出一致：`cfcc33999493217d04b0c21a9201e282357a7eb6d9a3f8387534ba2b94420fe2`。原PPT备份为工作区`sources/source.pptx`。原生表格、截图来源、分母、skip、单族与离线边界保留，无新增实验结果。
 - 状态与下一步：本地main的指定页面文案修改done，供用户继续审阅；其余29页保持原样。未改生产代码、正式gate、历史batch、原技术方案或正文主稿；未运行模型/外网/CAD，未push。后续修改必须基于用户当前PPT重新导入，不以旧全套SVG覆盖。
+
+### ARCH-PPT-05-OPENER / Codex / 开场页交付 / 2026-11-23
+
+- 按用户要求制作第 05 部分的独立 16:9 开场页，沿用现有汇报版式。左侧采用 OpenAI 官方 GPT-6 Astra 五速变速箱 FreeCAD 示例，右侧用支架开孔举例，说明拟开展的同模型同任务检查与修复对照。案例来源为 [GPT-6 Astra 官方发布页](https://openai.com/zh-Hans-CN/index/gpt-6-astra/#the-worlds-best-computer-use)。
+- 单页 PPTX、SVG 源文件、原图及 PNG 预览保存在 ignored 的 `artifacts/generated/architecture-review-ppt/section-05-opener_20261123/`。SVG 检查及 PPTX postflight 通过，LibreOffice/Poppler 渲染目检通过。PPTX 包核对为单页、原生文字、独立图片和零备注。桌面原稿 SHA-256 保持 `cfcc33999493217d04b0c21a9201e282357a7eb6d9a3f8387534ba2b94420fe2`。
+- 全套旧素材检查报告已有缺图 `seek_cad_framework.png`，与本次开场页无依赖。单页可插入现有汇报的「模型覆盖与公共检查解耦」之前。未运行模型或 CAD，未新增实验结果，未 push。
