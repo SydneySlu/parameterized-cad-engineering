@@ -3745,3 +3745,9 @@ commit=待提交
 - 按页面正文 C01–C23 的五部分范围，制作五张 16:9 章节导览页，分别覆盖原型计划与设计、调研改进、拟议架构与扩族、创新推导与实验、模型适配与计划。保留原汇报白底深蓝版式；标题与要点使用可编辑 PowerPoint 文字。
 - 输出 PPTX、Round-trip SVG 源、逐页 PNG 预览及检查记录位于 ignored 的 `artifacts/generated/architecture-review-ppt/section-intros_20261123/`。PPTX 为五页独立导览套件，可按目录插入主汇报章节开头。
 - 验证：Round-trip capacity gate 五页全部通过；PPTX postflight 和交付检查通过；结构读回为 5 页、无备注；LibreOffice/Poppler 渲染并目检五页。原始桌面汇报 SHA-256 仍为 `cfcc33999493217d04b0c21a9201e282357a7eb6d9a3f8387534ba2b94420fe2`，没有覆盖或重排原稿。未运行模型/CAD，未改变正式实验材料或生产代码，未 push。
+
+### ARCH-PPT-PDF-EXPORT / Codex / 桌面汇报导出 PDF / 2026-11-23
+
+- 动作：将桌面现存的 `参数化CAD_导师汇报_20261120.pptx` 导出为同名 PDF，输出到 `/Users/syd/Desktop/参数化CAD_导师汇报_20261120.pdf`。未修改或删除原 PPTX。
+- 验证：PDF 文件存在且大小为 3,093,140 bytes，共 37 页，页面尺寸为 `960.009 × 540 pt`（16:9）。源 PPTX SHA-256 为 `e4df6fdebb2a71037c22e4081da6953b2927da6d991108baad9ecaacd83f06da`，导出前后保持一致。LibreOffice 转换成功，未使用 RET-006 或新增实验结果。
+- 状态与下一步：PDF 已交付用户桌面；仓库中的既有未提交改动保持原样，未 push。
