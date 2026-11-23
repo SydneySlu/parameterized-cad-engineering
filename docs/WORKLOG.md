@@ -3739,3 +3739,9 @@ commit=待提交
 - 将第 29 至 31 页的三组对照实验与六步推进计划分别制作为单页 16:9 PPTX。成品、源文件和渲染预览保存在 ignored 的 `artifacts/generated/architecture-review-ppt/section-05-tables_20261123/`。
 - 三份文件的 SVG 检查与 PPTX 导出检查均通过。LibreOffice/Poppler 逐页渲染并目检，修正页码与行内换行。PPTX 包复核每份含一张幻灯片、一个 4 行 3 列的原生表格，全部 12 个单元格文本与制作源一致，无备注。桌面原稿哈希与上次记录一致。
 - 三页可分别用于对应的汇报位置。实验与推进事项按待验证计划呈现，未运行模型或 CAD，未 push。
+
+### ARCH-PPT-SECTION-INTROS / Codex / 五部分导览页 / 2026-11-23
+
+- 按页面正文 C01–C23 的五部分范围，制作五张 16:9 章节导览页，分别覆盖原型计划与设计、调研改进、拟议架构与扩族、创新推导与实验、模型适配与计划。保留原汇报白底深蓝版式；标题与要点使用可编辑 PowerPoint 文字。
+- 输出 PPTX、Round-trip SVG 源、逐页 PNG 预览及检查记录位于 ignored 的 `artifacts/generated/architecture-review-ppt/section-intros_20261123/`。PPTX 为五页独立导览套件，可按目录插入主汇报章节开头。
+- 验证：Round-trip capacity gate 五页全部通过；PPTX postflight 和交付检查通过；结构读回为 5 页、无备注；LibreOffice/Poppler 渲染并目检五页。原始桌面汇报 SHA-256 仍为 `cfcc33999493217d04b0c21a9201e282357a7eb6d9a3f8387534ba2b94420fe2`，没有覆盖或重排原稿。未运行模型/CAD，未改变正式实验材料或生产代码，未 push。
