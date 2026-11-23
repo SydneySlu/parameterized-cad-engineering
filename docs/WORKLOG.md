@@ -3751,3 +3751,9 @@ commit=待提交
 - 动作：将桌面现存的 `参数化CAD_导师汇报_20261120.pptx` 导出为同名 PDF，输出到 `/Users/syd/Desktop/参数化CAD_导师汇报_20261120.pdf`。未修改或删除原 PPTX。
 - 验证：PDF 文件存在且大小为 3,093,140 bytes，共 37 页，页面尺寸为 `960.009 × 540 pt`（16:9）。源 PPTX SHA-256 为 `e4df6fdebb2a71037c22e4081da6953b2927da6d991108baad9ecaacd83f06da`，导出前后保持一致。LibreOffice 转换成功，未使用 RET-006 或新增实验结果。
 - 状态与下一步：PDF 已交付用户桌面；仓库中的既有未提交改动保持原样，未 push。
+
+### ARCH-PPT-ORIGINAL-PDF-EXPORT / Codex / 原始 PPTX 原生导出 PDF / 2026-11-23
+
+- 动作：按用户提供的原始 `/Users/syd/Desktop/参数化CAD 原型系统汇报及架构改进方案.pptx`，通过 WPS 原生“输出为PDF”导出 `/Users/syd/Desktop/参数化CAD 原型系统汇报及架构改进方案.pdf`。原始 PPTX 以只读模式打开，未修改或删除。
+- 验证：PDF 共 37 页，页面尺寸为 `960 × 540 pt`（16:9），文件大小为 2,392,398 bytes。源 PPTX SHA-256 为 `e4df6fdebb2a71037c22e4081da6953b2927da6d991108baad9ecaacd83f06da`，导出后保持一致。用 Poppler 渲染整份 PDF 并抽查密集文字页，未见字体重叠或截断。
+- 状态与下一步：新 PDF 与此前的 `参数化CAD.pdf` 分开保留，供用户比较；仓库既有未提交改动保持原样，未 push。
