@@ -3757,3 +3757,22 @@ commit=待提交
 - 动作：按用户提供的原始 `/Users/syd/Desktop/参数化CAD 原型系统汇报及架构改进方案.pptx`，通过 WPS 原生“输出为PDF”导出 `/Users/syd/Desktop/参数化CAD 原型系统汇报及架构改进方案.pdf`。原始 PPTX 以只读模式打开，未修改或删除。
 - 验证：PDF 共 37 页，页面尺寸为 `960 × 540 pt`（16:9），文件大小为 2,392,398 bytes。源 PPTX SHA-256 为 `e4df6fdebb2a71037c22e4081da6953b2927da6d991108baad9ecaacd83f06da`，导出后保持一致。用 Poppler 渲染整份 PDF 并抽查密集文字页，未见字体重叠或截断。
 - 状态与下一步：新 PDF 与此前的 `参数化CAD.pdf` 分开保留，供用户比较；仓库既有未提交改动保持原样，未 push。
+
+### RESEARCH-PHASE-0 / Codex 中枢 / 前期首族原型阶段收束 / 2026-11-29
+
+- 批复事项：从 `main` 恢复两张汇报图，清理失效 worktree 登记。方向书归档至 `docs/NEW_PHASE_DIRECTION.md`，历史技术方案归档至 `docs/reference/archive/original-cad-technical-proposal.md`。历史方案正文与原件逐字节对照一致，仅追加历史标识。
+- 决策：在 ADR-0030 与计划同步轴环双轨方案 A 和阶段 1 冻结粒度。旧版首族原型作为历史对照与兼容回归基线。阶段 1 待单独确认。
+- 合入核查：RET-006 候选 `c3f8a20` 相对共同祖先 `d4cd61a` 有 18 个提交，涉及三份运行代码及一份测试。只读三方预演显示四份基线文档需整合，源码与测试无文本冲突。合入及合入后回归待负责人二次批准。
+- 合入前对照在本地 `main=e4e7a20` 的固定 CAD venv 执行。275 项，共 274 通过、1 skip，包含实际 STEP 导出与回读。命令如下。
+
+  ```sh
+  PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src:. work/benchcad-output/venv/bin/python -m unittest \
+    tests.schema.test_set_screw_shaft_collar \
+    tests.typed_cad_ir.test_axis_mapping tests.typed_cad_ir.test_schema_contract \
+    tests.cad_compilation.test_handoff tests.cad_compilation.test_compiler \
+    tests.integration.test_pipeline tests.integration.test_schema_to_ir \
+    tests.retrieval.test_ret005_pool tests.integration.test_ret005_pool_runner \
+    tests.demo.test_ret005_pool_server -q
+  ```
+
+- 状态：阶段 0 为 `review`，提交保留在本地 `main`。下一步为负责人对 RET-006 精确候选作合入决定。

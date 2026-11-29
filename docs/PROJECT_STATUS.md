@@ -1,18 +1,13 @@
 # 项目状态
 
-更新时间：2026-11-16
+更新时间：2026-11-29
 
 ## 当前结论
 
-- 项目路线已收敛为轻量版。
-- 当前首要目标是自然语言→v5 抽取/决策→Schema→Typed CAD IR→CadQuery→几何验证→STEP 的最小闭环，再做必要产品包装（ADR-0020）。小样本检索研究独立保留，不作为闭环前置门。
-- v5 保持当前 prompt/契约/hash 作为首个集成基线；一般优化不启动 v6。首个真实闭环优先沿用已审查 DeepSeek `deepseek-flash` 配置，Qwen 后续兼容。
-- 监督微调和强化学习不作为首期交付依赖；如后续需要，只做独立实验。
-- 根据导师建议，当前数据方向优先利用 BenchCAD 2.0 社区参数化零件族；首期范围已由 ADR-0007 冻结为 `set_screw_shaft_collar`，使用固定 source commit 和项目侧适配/验证，不扩展第二族作为首期交付依赖。
-- GitHub 远程仓库已配置：`https://github.com/SydneySlu/parameterized-cad-engineering.git`；本机 `main` 跟踪 `origin/main`。RET-004 工作分支从本地 `main=b5f5d45` 建立；当时 `main` 比 `origin/main=d0355c0` 超前 14 个提交；本地变更只提交，不自动 push。
-- 数据集选型、许可核查、处理计划与后续讨论统一维护在 [`database/README.md`](../database/README.md) 及其索引文件中。
-- `profile-pack` 暂定为可选的 Agent 上下文与决策辅助层，Git 文档和提交历史仍是进度事实源。
-- 当前主机的共享项目基座已迁移到 `/Users/syd/Desktop/参数化 cad 工程辅助设计`；Agent 工作区为 `agent-work/`，旧路径不再作为项目副本使用。
+- 前期首族原型阶段收束。已合入主线的 `set_screw_shaft_collar` 原型覆盖 v5 抽取、Schema、Typed CAD IR、确定性建模与 STEP 回读，并保留 RET-001 至 RET-005 的单族检索和受控参考池证据。
+- 旧版轴环代码、前端演示与首族规则冻结，作为历史对照与兼容回归基线。新阶段转向独立逐项几何检查、参数变形验证和有界局部修复研究。见 [新阶段方向书](NEW_PHASE_DIRECTION.md) 与 ADR-0030。
+- 科研阶段 0 处于 `review`。工作区处置和文档归档已执行。RET-006 候选 `c3f8a20` 含运行代码与测试，主线对齐及合入后回归待负责人二次批准。
+- 科研阶段 1 处于 `planned`。阶段 0 对齐并经负责人验收后，再单独确认启动。主机项目基座为 `/Users/syd/Desktop/参数化 cad 工程辅助设计`，`main` 跟踪 `origin/main`。
 
 ## 已完成
 
@@ -103,6 +98,10 @@
 - 错误几何、关键参数丢失、错误放行、假成功属于交付阻断；措辞、额外语言覆盖与新实验进入 backlog，不自动阻断主闭环。
 
 ## 下一步
+
+- 负责人二次批复 RET-006 候选后，由中枢合入本地 `main`、整合四份基线文档并复跑固定 CAD 环境回归。阶段 0 验收后再确认阶段 1 启动单。
+
+### 前期交付记录
 
 - APP-004 技术验收与交付记录已完成：固定 CAD venv 下相关套件共 1,717 项，1,709 通过、8 项既有 skip；验收报告已整理。A/B/C 主链与单族轻量演示在限定范围内完成。
 - RET-004 已完成 R01 C0/C1 确认后的 CAD/STEP 收束和独立复核；描述性结果记录见 [`agent-work/reviews/RET-004-PAIRED-LIVE-20261116-01-descriptive-results.md`](../agent-work/reviews/RET-004-PAIRED-LIVE-20261116-01-descriptive-results.md)。当前不启动新的真实请求；若扩大样本或实现持久化确认恢复，须另建版本化 scope、preflight、batch 和负责人授权。
