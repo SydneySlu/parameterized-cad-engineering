@@ -68,6 +68,11 @@ def _check_parameters(node):
     if node.operation == "solid.revolve.v1":
         values = operation_parameters(node)
         _require(tuple(values["axis_start"]) != tuple(values["axis_end"]), "INVALID_PARAMETER", "Revolve needs a nonzero axis.", node.id)
+    if node.operation == "profile.arc_polygon.v1":
+        index = node.parameters["arc_index"].value
+        points = node.parameters["points"].value
+        _require(type(index) is int and 0 <= index < len(points) - 1,
+                 "INVALID_PARAMETER", "Arc index must identify a polygon segment.", node.id)
 def _output_type(reference, nodes, owner=None):
     _require(isinstance(reference, Ref) and _identifier(reference.node_id) and reference.node_id in nodes,
              "UNKNOWN_REFERENCE", "Output reference must name a graph node.", owner)

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from .._simple import circle_profile, cut, extrude, graph, transform, union
+from .._simple import arc_polygon_profile, circle_profile, cut, extrude, graph, revolve, transform, union
 
 FAMILY_ID = "speaker_pole_mount_socket"
 PACK_VERSION = "speaker-pole-mount-socket.v1"
@@ -36,17 +36,32 @@ def build_graph(payload, *, requirements=()):
     depth = float(p.get("depth", 76.0))
     flange_t = float(p.get("flange_t", 3.0))
     outer = float(p.get("flange_od", 118.0))
-    nodes = [circle_profile("cup-profile", float(p["cup_outer_d"]) / 2),
-             extrude("cup-body", "cup-profile", depth)]
-    cup_placed = transform("cup-placed", "cup-body", translation=(0, 0, -depth))
+    outer_r = float(p["cup_outer_d"]) / 2
+    bottom_r = float(p["bottom_radius"])
+    diagonal = 2**-0.5
+    cup_profile = arc_polygon_profile("cup-profile", (
+        (0, -depth), (outer_r - bottom_r, -depth),
+        (outer_r, -depth + bottom_r), (outer_r, 0), (0, 0),
+    ), arc_index=1, arc_midpoint=(outer_r - bottom_r * (1 - diagonal),
+                                 -depth + bottom_r * (1 - diagonal)), plane="XZ")
+    cup = revolve("cup-body", cup_profile.id)
+    cup_placed = cup
     flange_profile = circle_profile("flange-profile", outer / 2)
     flange_body = extrude("flange-body", flange_profile.id, flange_t)
     joined = union("cup-flange", cup_placed.id, flange_body.id)
     cavity_profile = circle_profile("cavity-profile", float(p["bore_d"]) / 2 + 1)
     cavity_tool = extrude("cavity-tool", cavity_profile.id, depth + 1)
     cavity_placed = transform("cavity-placed", cavity_tool.id, translation=(0, 0, -depth + flange_t))
-    nodes.extend((cup_placed, flange_profile, flange_body, joined, cavity_profile,
-                  cavity_tool, cavity_placed, cut("cavity-cut", joined.id, cavity_placed.id)))
+    root_radius = 2 * flange_t
+    root_mid = root_radius * (1 - diagonal)
+    root_profile = arc_polygon_profile("root-profile", (
+        (outer_r, 0), (outer_r + root_radius, 0), (outer_r, -root_radius),
+    ), arc_index=1, arc_midpoint=(outer_r + root_mid, -root_mid), plane="XZ")
+    root = revolve("root-fillet", root_profile.id)
+    joined_root = union("cup-flange-root", joined.id, root.id)
+    nodes = [cup_profile, cup, flange_profile, flange_body, joined, root_profile, root, joined_root,
+             cavity_profile, cavity_tool, cavity_placed,
+             cut("cavity-cut", joined_root.id, cavity_placed.id)]
     current = "cavity-cut"
     hole_r = float(p.get("hole_bcd", 82.6)) / 2
     for index, (x, y) in enumerate(((hole_r, 0), (0, hole_r), (-hole_r, 0), (0, -hole_r))):

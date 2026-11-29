@@ -6,6 +6,7 @@ from cadv2 import Requirement, execute, graph_json, parse_graph, validate_graph
 from cadv2.packs.clevis_fork_head import RuleRejection as ClevisRejection, build_graph as build_clevis
 from cadv2.packs.slotted_din_rail import RuleRejection as RailRejection, build_graph as build_rail
 from cadv2.packs.speaker_pole_mount_socket import RuleRejection as SocketRejection, build_graph as build_socket
+from cadv2.packs._simple import arc_polygon_profile, graph, union, revolve
 
 
 RAIL = {"rail_length": 100, "rail_width": 35, "rail_height": 7.5, "rail_thickness": 1,
@@ -47,6 +48,18 @@ class Phase3FamilyTests(unittest.TestCase):
         self._execute(build_rail, {**RAIL, "model_index": 0, "rail_length": 50, "slot_count": 2})
         self._execute(build_clevis, {**CLEVIS, "is_long": 1, "l1": 24, "l2": 36, "l3": 43})
         self._execute(build_socket, {**SOCKET, "depth": 95})
+
+    def test_arc_profile_is_shared_by_two_revolutions(self):
+        profile = arc_polygon_profile("shared-arc-profile", ((0, 0), (0, 5), (0, 0)),
+                                      arc_index=0, arc_midpoint=(2.5, 2.5), plane="XZ")
+        first = revolve("first-revolution", profile.id)
+        second = revolve("second-revolution", profile.id)
+        result = union("combined-revolutions", first.id, second.id)
+        built = graph("arc-profile-reuse-fixture", (profile, first, second, result), result.id)
+        with TemporaryDirectory(prefix="cadv2-arc-profile-reuse-") as output:
+            execution = execute(built, output_dir=output)
+        self.assertEqual(execution.native["solids"], 1)
+        self.assertTrue(execution.roundtrip["pass"])
 
 
 if __name__ == "__main__":

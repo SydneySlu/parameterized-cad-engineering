@@ -44,15 +44,20 @@ def build_graph(payload, *, requirements=()):
     half = width / 2
     inner_half = inner / 2
     profile = polygon_profile("rail-profile", (
-        (-half, 0), (half, 0), (half, height), (inner_half, height),
-        (inner_half, thickness), (-inner_half, thickness), (-inner_half, height), (-half, height),
+        (-inner_half, 0), (inner_half, 0), (inner_half, height - thickness),
+        (half, height - thickness), (half, height), (inner_half - thickness, height),
+        (inner_half - thickness, thickness), (thickness - inner_half, thickness),
+        (thickness - inner_half, height), (-half, height),
+        (-half, height - thickness), (-inner_half, height - thickness),
     ), "YZ")
-    nodes = [profile, extrude("rail-body", "rail-profile", length)]
-    current = "rail-body"
+    body = extrude("rail-body", profile.id, length)
+    centered = transform("rail-centered", body.id, translation=(-length / 2, 0, 0))
+    nodes = [profile, body, centered]
+    current = centered.id
     count = int(p["slot_count"])
     first_center = -float(p["slot_pitch"]) * (count - 1) / 2
     for index in range(count):
-        center = first_center + index * float(p["slot_pitch"]) + length / 2
+        center = first_center + index * float(p["slot_pitch"])
         radius = float(p["slot_width"]) / 2
         straight = float(p["slot_length"]) - float(p["slot_width"])
         slot_profile = circle_profile(f"slot-{index}-profile", radius)

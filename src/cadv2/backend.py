@@ -19,6 +19,11 @@ def _circle(cq, inputs, *, radius, plane):
     return ProfileGeometry("circle", radius, plane)
 
 
+def _arc_polygon(cq, inputs, *, points, arc_index, arc_midpoint, plane):
+    return ProfileGeometry("arc_polygon", (tuple(tuple(point) for point in points),
+                                           int(arc_index), tuple(arc_midpoint)), plane)
+
+
 def _profile_workplane(cq, profile):
     if not isinstance(profile, ProfileGeometry):
         raise TypeError("profile input is not a registered profile geometry")
@@ -27,6 +32,15 @@ def _profile_workplane(cq, profile):
         return workplane.polyline(profile.value).close()
     if profile.kind == "circle":
         return workplane.circle(profile.value)
+    if profile.kind == "arc_polygon":
+        points, arc_index, midpoint = profile.value
+        result = workplane.moveTo(*points[0])
+        for index, point in enumerate(points[1:], start=1):
+            if index - 1 == arc_index:
+                result = result.threePointArc(midpoint, point)
+            else:
+                result = result.lineTo(*point)
+        return result.close()
     raise TypeError(f"unknown profile geometry {profile.kind!r}")
 
 
@@ -56,6 +70,10 @@ def _union(cq, inputs):
     return cq.Workplane(obj=inputs["left"]).union(inputs["right"]).val()
 
 
+def _intersect(cq, inputs):
+    return cq.Workplane(obj=inputs["left"]).intersect(inputs["right"]).val()
+
+
 KERNELS = MappingProxyType({
     "profile.polygon.v1": _polygon,
     "profile.circle.v1": _circle,
@@ -67,7 +85,9 @@ KERNELS = MappingProxyType({
 
 
 PHASE3_KERNELS = MappingProxyType({
+    "profile.arc_polygon.v1": _arc_polygon,
     "boolean.union.v1": _union,
+    "boolean.intersect.v1": _intersect,
 })
 
 

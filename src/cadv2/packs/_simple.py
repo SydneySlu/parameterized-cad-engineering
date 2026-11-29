@@ -19,6 +19,15 @@ def circle_profile(node_id, radius, plane="XY"):
     })
 
 
+def arc_polygon_profile(node_id, points, *, arc_index, arc_midpoint, plane="XY"):
+    return Node(node_id, "profile.arc_polygon.v1", parameters={
+        "points": Quantity(tuple(tuple(point) for point in points), "mm"),
+        "arc_index": Quantity(arc_index, "1"),
+        "arc_midpoint": Quantity(tuple(arc_midpoint), "mm"),
+        "plane": Quantity(plane, "1"),
+    })
+
+
 def extrude(node_id, profile_id, distance):
     return Node(node_id, "solid.extrude.v1", {"profile": Ref(profile_id)}, {
         "distance": Quantity(float(distance), "mm"),
@@ -43,6 +52,16 @@ def union(node_id, left_id, right_id):
     return Node(node_id, "boolean.union.v1", {
         "left": Ref(left_id), "right": Ref(right_id),
     })
+
+
+def intersect(node_id, left_id, right_id):
+    return Node(node_id, "boolean.intersect.v1", {
+        "left": Ref(left_id), "right": Ref(right_id),
+    })
+
+
+def revolve(node_id, profile_id):
+    return Node(node_id, "solid.revolve.v1", {"profile": Ref(profile_id)})
 
 
 def requirement_bindings(requirements, result_id):

@@ -51,7 +51,14 @@ OPERATIONS = MappingProxyType({
 # Phase 3 operations are kept in a separate registry so the frozen phase 2
 # v1 schema and compatibility assertions remain unchanged.
 PHASE3_OPERATIONS = MappingProxyType({
+    "profile.arc_polygon.v1": _spec({}, {
+        "points": Parameter("mm", "polygon"),
+        "arc_index": Parameter("1", "number"),
+        "arc_midpoint": Parameter("mm", "vec2"),
+        "plane": _profile_plane,
+    }, "profile"),
     "boolean.union.v1": _spec({"left": "solid", "right": "solid"}, {}, "solid"),
+    "boolean.intersect.v1": _spec({"left": "solid", "right": "solid"}, {}, "solid"),
 })
 
 
