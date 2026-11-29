@@ -120,15 +120,28 @@ class TestRET006OfflineProfile(unittest.TestCase):
         self.assertFalse(FORMAL_EVALUATION_ALLOWED)
 
     def test_approved_formal_preflight_is_read_only_and_exactly_bound(self):
-        result = run_ret006_formal_preflight(
-            auth=authorize_ret006(), approval=_approval()
-        )
-        self.assertTrue(result["ok"], result["errors"])
-        self.assertTrue(result["formal_preflight"])
-        self.assertFalse(result["evaluator_labels_read"])
-        self.assertFalse(result["batch_directory_exists"])
-        self.assertEqual(result["planned_runs"], 16)
-        self.assertEqual(result["max_http"], 32)
+        auth = authorize_ret006()
+        approval = _approval()
+
+        with tempfile.TemporaryDirectory() as temporary_dir:
+            run_root = Path(temporary_dir) / "app001-runs"
+            batch_dir = run_root / RET006_BATCH_ID
+            with patch("integration.ret006_paired_runner._RUN_ROOT", run_root):
+                result = run_ret006_formal_preflight(auth=auth, approval=approval)
+                self.assertTrue(result["ok"], result["errors"])
+                self.assertTrue(result["formal_preflight"])
+                self.assertFalse(result["evaluator_labels_read"])
+                self.assertFalse(result["batch_directory_exists"])
+                self.assertEqual(result["planned_runs"], 16)
+                self.assertEqual(result["max_http"], 32)
+                self.assertFalse(run_root.exists())
+
+                batch_dir.mkdir(parents=True)
+                result = run_ret006_formal_preflight(auth=auth, approval=approval)
+                self.assertFalse(result["ok"])
+                self.assertTrue(result["batch_directory_exists"])
+                self.assertEqual(result["errors"], ["batch_directory_already_exists"])
+                self.assertEqual(list(batch_dir.iterdir()), [])
 
     def test_preflight_rejects_scope_mismatched_approval(self):
         from dataclasses import replace
