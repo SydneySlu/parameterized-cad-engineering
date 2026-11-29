@@ -6,7 +6,7 @@
 
 - 前期首族原型阶段收束。已合入主线的 `set_screw_shaft_collar` 原型覆盖 v5 抽取、Schema、Typed CAD IR、确定性建模与 STEP 回读，并保留 RET-001 至 RET-006 的单族检索和受控参考池证据。
 - 旧版轴环代码、前端演示与首族规则冻结，作为历史对照与兼容回归基线。新阶段转向独立逐项几何检查、参数变形验证和有界局部修复研究。见 [新阶段方向书](NEW_PHASE_DIRECTION.md) 与 ADR-0030。
-- 科研阶段 0 处于 `review`。工作区处置和文档归档已执行。RET-006 候选 `c3f8a20` 已按二次批复合入本地 `main`，合入后回归与阶段 0 终验待完成。
+- 科研阶段 0 处于 `review`。工作区处置和文档归档已执行。RET-006 候选 `c3f8a20` 已按二次批复合入本地 `main`，合入后固定 CAD 环境 301 项回归（300 通过、1 项既有跳过）。本地收口完成，待负责人终验。
 - 科研阶段 1 处于 `planned`。阶段 0 经负责人终验后，再单独确认启动。由 Codex 中枢只读盘点并起草冻结单，负责人直接审定。
 
 ## 已完成
@@ -45,7 +45,7 @@
 | RET-003 | 单族检索诊断与下游收益评测 | Codex + CC | deferred | C1 检索级诊断已验收；12-run 下游收益研究离线关口已通过，真实执行暂缓（ADR-0020），不阻塞 CAD 集成；收益仍 not_measured，不预设正收益 |
 | RET-004-PAIRED-LIVE-20261116-01 | 两输入 C0/C1 真实端到端检索对照 | Codex + CC | done | exact batch 已完成 4/4 次真实 DeepSeek 请求。R01 C0/C1 均抽取 `bore_d=24`，负责人分别确认后各自完成 CAD/STEP 导出与回读；两份 STEP 哈希与 batch summary/index 一致。R02 C0/C1 均拒绝阳极氧化并保持 CAD-deny，无 pipeline/STEP。summary=`complete`，budget ledger 为 4/8 次 HTTP，4 个 raw 路径/hash 保留；未读取 raw 正文。独立只读复核结论 `pass`，已合入本地 `main`；检索效果仅作两输入描述性报告，不外推为统计结论。 |
 | RET-005-SINGLE-FAMILY-REFERENCE-POOL | 单族受控参考池 Web 闭环 | Codex + CC | done | 修复候选已 fast-forward 合入本地 `main=c24a42b`，文档收束提交为 `733ff50`。固定 CAD venv RET-005 pool/runner/server 专项 159 项通过（1 个既有 skip）；中枢独立复验 `pass`。受控参考池、离线/FakeTransport Web 路径、六字段显式参数优先、歧义 fail-closed、top-k 安全展示和 run 隔离在限定范围内完成。用户已 push；2026-11-17 本轮开始时 `main=origin/main=d4cd61a`。未创建 batch、未调用真实模型，`FORMAL_EVALUATION_ALLOWED=False`。下一步为 RET-006 held-out C0/C1 scope 候选。 |
-| RET-006-HELDOUT-PAIRED-C0C1-20261117-01 | 单族 paired C0/C1 检索对照 | Codex 中枢 | review | 唯一获批 batch 已完成 16/16 logical runs、16 次 HTTP（上限 32）；10 个 eligible runs 均获逐 run 确认并成功到 `step_readback`。负责人完成 FreeCAD 目视检查并报告无问题；Codex 独立只读收束复核 `pass`，10 份 STEP 与 summary/confirmation/pipeline index 哈希及大小一致。H04/H05/H07 六个 run 永久 scope-level CAD deny，未生成 CAD/STEP。batch summary=`complete`，labels/raw 正文未读，`FORMAL_EVALUATION_ALLOWED=False`。已合入本地 `main`，等待合入后固定环境回归；结果只作逐例描述，不宣称普遍检索收益。 |
+| RET-006-HELDOUT-PAIRED-C0C1-20261117-01 | 单族 paired C0/C1 检索对照 | Codex 中枢 | done | 唯一获批 batch 已完成 16/16 logical runs、16 次 HTTP（上限 32）；10 个 eligible runs 均获逐 run 确认并成功到 `step_readback`。负责人完成 FreeCAD 目视检查并报告无问题；Codex 独立只读收束复核 `pass`，10 份 STEP 与 summary/confirmation/pipeline index 哈希及大小一致。H04/H05/H07 六个 run 永久 scope-level CAD deny，未生成 CAD/STEP。batch summary=`complete`，labels/raw 正文未读，`FORMAL_EVALUATION_ALLOWED=False`。已由合并提交 `1a9580d` 纳入本地 `main`，合入后固定 CAD 环境的指定回归通过；结果只作逐例描述，不宣称普遍检索收益。 |
 | ARCH-001-MULTI-FAMILY-CAD-ARCHITECTURE-LANDSCAPE | 多零件族 CAD/LLM 架构研究支线 | Codex | review | 已补查 2026-09 至 2026-11-19 的论文与 GitHub 实现，重点核对 GOPR-CAD、CRAFT、Scriber、Mechanical Engineering Skills、werk/OpenSkyfall 等的实际模块边界。结论进一步收敛为：通用生命周期/typed IR/编译/验证可以复用，但零件族仍需以版本化 plugin/domain-pack 提供 schema、规则、builder、检查器和检索投影；没有证据支持零配置扩族。报告已追加近期证据；尚未新增 ADR、修改生产代码或运行外部项目。 |
 | ARCH-002-MULTI-FAMILY-VERIFIABLE-OPERATION-GRAPH | CCOG-CAD 架构创新与可判别验证 | Codex | proposed | 提出“证据携带的族可移植操作图”：LLM 只生成 allowlisted typed operations；每个节点绑定需求引用、来源和验证义务；独立验证器生成可定位反例，修复器只修改受影响子图；FamilyProfile 隔离族特有 schema/rule/builder/validator/retrieval projector。报告见 [`docs/research/ARCH-002-VERIFIABLE-FAMILY-PORTABLE-OPERATION-GRAPH.md`](../docs/research/ARCH-002-VERIFIABLE-FAMILY-PORTABLE-OPERATION-GRAPH.md)。尚未新增 ADR、修改生产代码或运行模型。 |
 | APP-001-PREP | 模型基线、输入输出契约与小型验收集冻结 | LLM Agent + Codex + 用户 | done | 最终中枢验收通过，详见 `agent-work/reviews/APP-001-PREP-FINAL-ACCEPTANCE.md` |
@@ -100,7 +100,7 @@
 
 ## 下一步
 
-- 完成固定 CAD 环境合入后回归后，提交阶段 0 本地收口证据。负责人终验并明确指令后启动阶段 1。
+- 阶段 0 本地收口证据见工作日志。负责人终验并明确指令后启动阶段 1。
 
 ### 前期交付记录
 

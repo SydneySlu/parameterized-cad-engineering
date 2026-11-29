@@ -3892,3 +3892,22 @@ commit=待提交
 
 - 收口文档与归档提交 `e5946ca` 已进入本地 `main`。历史方案保留原稿的 21 行行尾空白，移除新增归档标记后 SHA-256 与原稿一致。其他五份文件通过 diff whitespace 检查。
 - 阶段 0 仍为 `review`。RET-006 候选合入与合入后回归等待负责人二次批复。
+
+### RESEARCH-PHASE-0 / Codex 中枢 / 本地收口与合入后回归 / 2026-11-29
+
+- 按二次批复以 `merge --no-ff` 将 RET-006 精确候选 `c3f8a20db0d5fba12ff61b642231e14e2090b0a1` 的 18 个提交合入本地 `main`。合并提交为 `1a9580d02d511a03c0ed85e010d048f22dfd1aff`，保留 ADR-0030 并纳入 ADR-0029。3 个 `BRIEFING-001` 提交保留在原分支。
+- 合入后提交 `ed7b881` 将 RET-006 的 formal preflight 测试放到临时目录，覆盖测试目录缺失和已存在两种情况。该提交仅修改测试，历史批次原地保留。
+- 在固定 CAD venv（Python 3.11.18、CadQuery 2.3.0、OCP 7.9.3.0）实跑合入前的 10 个模块及新增 RET-006 模块。301 项中 300 项通过、1 项跳过。首族回归包含实际 STEP 导出与回读，RET-005 runner 的既有默认路径回归通过。
+
+  ```sh
+  PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src:. work/benchcad-output/venv/bin/python -m unittest \
+    tests.schema.test_set_screw_shaft_collar \
+    tests.typed_cad_ir.test_axis_mapping tests.typed_cad_ir.test_schema_contract \
+    tests.cad_compilation.test_handoff tests.cad_compilation.test_compiler \
+    tests.integration.test_pipeline tests.integration.test_schema_to_ir \
+    tests.retrieval.test_ret005_pool tests.integration.test_ret005_pool_runner \
+    tests.demo.test_ret005_pool_server tests.integration.test_ret006_paired_runner -v
+  ```
+
+- 唯一跳过为 `tests.integration.test_ret005_pool_runner.TestPoolRunnerAllowlistAndCount.test_pool_too_large_blocks_extraction`，原因为 `Need at least 6 manifest sample_ids`。测试只启用 3 个冻结的 `retrieval_source` ID，未满足 6 个样本的测试前置条件。合入前 275 项回归中的跳过来自同一用例。
+- 本地收口完成。RET-006 标记为 `done`，阶段 0 为 `review` 待负责人终验，阶段 1 为 `planned` 待负责人明确指令。未推送远端。
