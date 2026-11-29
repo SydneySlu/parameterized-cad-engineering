@@ -866,3 +866,16 @@ CC 必须用固定 synthetic fixtures 覆盖：合法 answer、缺 `bore_d`、�
 - 负责人批准 [`docs/STAGE1_SCOPE_AND_BASELINE_FREEZE.md`](STAGE1_SCOPE_AND_BASELINE_FREEZE.md)，阶段 1 标记为 `done`，阶段 2 由统筹 Agent A 负责并保持 `planned`，须经阶段启动单、负责人确认和中枢四条红线快检后开工。
 - 阶段 2–5 的受控 CadQuery 脚本限固定来源、已审核脚本。阶段 6 允许统筹 Agent D 在启动单中按需前置补齐最小权限隔离沙箱，以供强模型直出脚本的受控执行；直出脚本用于 A/B 几何实测，C 层参数变形和节点级有界局部修复依托结构化表示。
 - 固定 BenchCAD 快照 commit `035f467142888edfd0bd7cd73906f9b155c8f43c` 包含 13 个族目录；轴环以外 12 个目录中，8 个进入待核查候选池、4 个未列入候选。候选是否可用于实验仍须阶段 2 核查资产、几何和许可；不足时依冻结单的替补条款处理。
+
+## ADR-0031：冻结共享操作契约 v1 与五族实验基准池
+
+- 日期：2026-11-29
+- 状态：accepted
+- 代码与契约复核锚点：`6560d6e0d87184e6754b0785185e2f24ef5dbfe8`
+- 终验候选：`56ba5861a186245bab9fa9044c6c301111226c1e`
+- 合入提交：`52afd44e164cb8b62803641702ecff88e8a4028a`
+
+1. 冻结 `cadv2.operation-graph.v1`。所有需求绑定角色均须指向 `Graph.result` 节点或其传递依赖，不可达绑定在构造前拒绝。跨需求引用同一节点字段时，任一 `locked` 绑定优先于 `editable`。DAG 中的不可变 `ProfileGeometry` 可被多个节点复用，每次消费构建独立工作平面。旧轴环、前端、Schema 和 IR 继续作为冻结的兼容基线。 [共享操作契约](../agent-work/typed-cad-ir/PHASE-2/operation-contract-v1.md) · [知识包规范](../agent-work/typed-cad-ir/PHASE-2/domain-pack-v1.md)
+2. 闸门 1 采用本地自研共享操作契约，结论为 `local_contract`。GOPR-CAD 上游要求 CadQuery ≥2.7.0、NumPy ≥2.0，与固定环境的 2.3.0 和 1.26.4 冲突。外部规格用于固定快照的离线映射探针，冻结虚拟环境保持原样。 [GOPR 兼容性报告](../agent-work/typed-cad-ir/PHASE-2/gopr-compatibility.md)
+3. 冻结五族基准池，实验统一使用 `cadv2`。名单为新架构轴环 `set_screw_shaft_collar`，以及四个单实体整件 `slotted_din_rail`、`clevis_fork_head`、`speaker_pole_mount_socket`、`stop_bar_tailpiece`。`t_handle_ball_lock_pin/shaft` 与 `single_row_deep_groove_ball_bearing/outer_ring` 为书面储备。`metric_plastic_cable_gland` 因实测总长短 0.906345 mm 暂缓，`minifix_cam_housing` 因第三方 SLDPRT 来源与授权未核实暂缓。固定快照的 MIT 源码已获准用于本地科研实验。自产 STEP 和第三方参考继续标记 `license_scope_uncertain`，对外发布前另行确权。 [八族核查与拍板](../agent-work/data/PHASE-2/family-decision-table.md) · [许可矩阵](../agent-work/data/PHASE-2/source-license-matrix.md)
+4. 受跟踪文档使用仓库相对路径，禁止写入个人目录或本机仓库根目录的绝对路径。本次独立只读复核原件获准保留系统临时目录 `/tmp` 下以 `phase2-independent-review` 为前缀的原始审计路径。 [第三轮独立复核](../agent-work/reviews/PHASE-2/independent-review-third-pass.md)

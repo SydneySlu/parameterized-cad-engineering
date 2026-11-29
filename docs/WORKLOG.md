@@ -3938,3 +3938,29 @@ commit=待提交
 - 另实跑 `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src:. work/benchcad-output/venv/bin/python -m tests.cad_compilation.test_handoff`，合法目录行构造单实体，非法第二螺钉由规则阻断。固定 BenchCAD 快照的 `bench2.anchor.measure_family()` 派生受审轴环脚本并导出、回读 STEP。对 RET-001 既有 `catalog-bore-020` STEP 核对 SHA-256 并独立运行 `bench2.anchor.measure()`，两次均得到单实体、`32 × 32 × 14 mm` 包围盒和 `6712.645 mm³` 体积。缺失文件按预期拒绝。
 - 路径检查：本轮新增或同步的冻结单、状态、计划、方向书、决策和工作日志中未发现本机绝对路径。
 - 下一步：将本地 `main` 的阶段 1 收口提交交负责人验收；随后由统筹 Agent A 起草阶段 2 启动单。本轮未修改 `src/`、`tests/`，未接入新族、未调用真实模型，未 push。
+
+### RESEARCH-PHASE-2 / Codex 中枢 / 终验、合入与正式收口 / 2026-11-29
+
+- 阶段 2 终验通过。基线为 `eaf077aa2347a74034b063f625780a457de19efe`，三轮独立复核依次为 BLOCK、BLOCK、PASS，第三轮代码与契约锚点为 `6560d6e0d87184e6754b0785185e2f24ef5dbfe8`。终验候选 `56ba5861a186245bab9fa9044c6c301111226c1e` 在该锚点上仅变更 3 份评审归档。相对基线 37 个文件均为授权目录内新增，冻结路径零差异，`git diff --check eaf077a 56ba586` 通过。第三轮回执原件中的标准系统临时路径按负责人确认予以豁免。
+- 在固定 macOS arm64、Python 3.11.18、CadQuery 2.3.0、OCP 7.9.3.0、NumPy 1.26.4、jsonschema 4.26.0 环境实跑。
+
+  ```sh
+  export PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src:.
+  CAD_PY=work/benchcad-output/venv/bin/python
+  "$CAD_PY" -m unittest \
+    tests.schema.test_set_screw_shaft_collar \
+    tests.typed_cad_ir.test_axis_mapping tests.typed_cad_ir.test_schema_contract \
+    tests.cad_compilation.test_handoff tests.cad_compilation.test_compiler \
+    tests.integration.test_pipeline tests.integration.test_schema_to_ir \
+    tests.retrieval.test_ret005_pool tests.integration.test_ret005_pool_runner \
+    tests.demo.test_ret005_pool_server tests.integration.test_ret006_paired_runner -q
+  "$CAD_PY" -m tests.cad_compilation.test_handoff
+  "$CAD_PY" -m unittest discover -s tests/cadv2 -v
+  "$CAD_PY" -m cadv2.probes.gopr --spec-root work/stage2/gopr-source/efa8f167f00e95aa555ccd1f549d1a2acf757126 --out work/stage2/gopr-terminal-review
+  "$CAD_PY" -m tests.cadv2.run_equivalence --out work/stage2/equivalence-terminal-review
+  "$CAD_PY" agent-work/reviews/PHASE-2/verify_ret001.py --tracked-only
+  ```
+
+- 六条命令均退出 0。旧轨 301 项，300 通过、1 项既有跳过，原因是 RET-005 超大参考池用例需要 6 个样本而适用样本只有 3 个。handoff 正常构造及规则拒绝通过，CAD v2 13/13，GOPR 离线规格映射与本地契约各 6/6，闸门结论 `local_contract`。轴环目录 15/15、规则拒绝 8/8、B 层 620/620、C 层 2/2、20° 偏移定位 1/1、跨拓扑 1/1。RET-001 tracked-only 15 行、660 项通过、0 失败。
+- 按负责人授权用 `git merge --no-ff 56ba5861a186245bab9fa9044c6c301111226c1e` 合入 `main`，合并提交为 `52afd44e164cb8b62803641702ecff88e8a4028a`。合并树与候选一致。合入后复跑上述旧轨 11 模块和 CAD v2 专项，分别为 300 通过、1 项既有跳过及 13/13 通过。终验和合入后日志位于忽略目录 `work/stage2/terminal-logs.uNCHl9/` 与 `work/stage2/post-merge-logs.MF7EDU/`。
+- 阶段 2 标记为 `done`。ADR-0031 冻结共享操作契约 v1、闸门 1 与五族实验基准池。阶段 3 保持 `planned`，待 Agent A 起草启动单并经负责人确认、中枢四条红线快检。终验未改动源码、测试或冻结环境，未发起真实模型调用。
