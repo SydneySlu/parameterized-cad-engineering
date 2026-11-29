@@ -105,7 +105,7 @@ DATA-002 应先做族级资产清单、许可/状态审查和两个族的 smoke 
 
 ### 决策
 
-将当前 Git 仓库整体迁移到 `/Users/syd/Desktop/参数化 cad 工程辅助设计`，作为当前主机的共享项目基座。保留 Git 历史、现有目录和协作文档；新增 `agent-work/` 及其职责子目录，用于存放各 Agent 的中间工作和交接材料。所有后续 Agent prompt 都必须要求 Agent 先确认该 Git 根目录，再按职责写入对应位置。
+将当前 Git 仓库整体迁移到当前主机的共享项目基座，以 `git rev-parse --show-toplevel` 确认 Git 根目录。保留 Git 历史、现有目录和协作文档；新增 `agent-work/` 及其职责子目录，用于存放各 Agent 的中间工作和交接材料。所有后续 Agent prompt 都必须要求 Agent 先确认该 Git 根目录，再按职责写入对应位置。
 
 ### 原因与边界
 
@@ -787,6 +787,27 @@ CC 必须用固定 synthetic fixtures 覆盖：合法 answer、缺 `bore_d`、�
 - `FORMAL_EVALUATION_ALLOWED=False` 保持；本提案不冻结新的实验输入、预算或 batch ID。
 - 第二零件族、图片输入和任意外部 CAD 上传继续后置，必须分别完成来源/许可、Schema、IR、确定性 CAD 和检索闭环。
 
+## ADR-0029：RET-006 paired C0/C1 检索对照范围
+
+- 日期：2026-11-17
+- 状态：accepted（负责人接受 exact scope/hash：`e8c2338868fa464b3681e214e907d88259b8d051`；只授权进入 profile/runner 实现，不授权 preflight 或真实请求）
+- 决策人：项目负责人，2026-11-17
+- 关联：ADR-0028、RET-001、RET-002、RET-004、RET-005；`RET-006-HELDOUT-PAIRED-C0C1-20261117-01`
+
+### 决策提案
+
+1. 在 RET-005 产品闭环之后，开展一个单族 paired C0/C1 对照候选：8 条文本和 ID 未复用的自然语言输入 × C0/C1，共 16 个 logical run；样本是既有行为类别的新措辞变体，不主张语义新颖、独立行为类别或代表性。固定 DeepSeek `deepseek-flash`、`app001-extraction.v5` / `app001-io.v1`、现有后处理和 CAD 链路。C0/C1 的唯一变量为 `reference_context`。
+2. C1 使用 RET-005 的共享 `assemble_pool_c0` / `assemble_pool_c1` 接口、固定 RET-002 distance policy/config 和距离权重、3 个已登记 `retrieval_source` 样本 `catalog-bore-006/020/050`，并在 RET-006 scope 中固定 top-k=1。RET-001 当前只有 3 个允许检索来源；top-k=3 会每次注入全部候选，只留下排序变化，因此本实验用 top-k=1 检验查询驱动的候选选择。该 override 不修改 RET-002 config。实验参考池固定，不把用户选择池作为额外变量；模型输入只允许安全参数参考和强制 untrusted 声明。
+3. 输入涵盖目录合法值、cm→mm、70 mm 严格阈值、80 mm/单螺钉冲突、H7 unsupported、最终值纠正、非法 width 和显式 width 与检索候选差异。它们与 APP-003/APP-004/RET-004 存在行为类别重叠，故本对照回答的是这些新措辞变体上 C0/C1 的逐例差异，不称为语义 held-out 泛化。每条输入必须能从自身文本抽取唯一 bore query；缺失/歧义 bore 不进入该配对矩阵，避免将请求前阻断误当模型对照结果。
+4. 模型输入与 evaluator labels 物理分离；runner 只绑定标签 hash，不得打开标签或让标签影响 query、参考池、prompt、CAD deny 或输出。需要硬性安全阻断的样本限制写入经审查的 scope/profile，而非模型可见标签。
+5. 建议预算上限为每 logical run 2 次 HTTP、全批 32 次；失败保留在 16-run 分母。规则冲突 H04、不支持 H7 的 H05、Schema 不合格 H07 在 scope 中永久 CAD-deny。其余样本只有在抽取、Schema/规则通过并经负责人对具体 condition/run 新鲜确认后，方可 CAD。
+6. evaluator labels 分开标注模型决策、unsupported 识别、用户显式参数抽取/保真、确定性 Schema/规则结果及 CAD 资格；不得用一个行为标签混合模型错误与下游安全拒绝。H04/H07 的预期模型决策为 `ask/refuse`，与冻结 v5 冲突 checker 一致；显式抽取、确定性拒绝和 CAD deny 分轴记录。结果只作逐例描述，重点报告显式参数保真、unsupported/冲突处理、Schema/规则、CAD 前阻断、每个获准确认 run 的 STEP/readback 和预算。n=8 不做显著性检验，不声称语义 held-out 泛化、广泛泛化或 RET-002 普遍提升 CAD 成功率。
+7. 固定 inputs、labels、v5 prompt、contract、RET-001 manifest 和 RET-002 config 的 hash 记录于 scope。scope 独立复核和负责人接受 exact committed hashes 后，才可实现专用版本化 profile/runner；实现复核后可运行 formal preflight；真实请求仍需负责人单独批准具体 batch、模型和 32 次 HTTP cap。
+
+### 边界
+
+本提案不改变 prompt、Schema、IR、provider、检索权重、RET-001 manifest、RET-002 config 或 `FORMAL_EVALUATION_ALLOWED=False`；不复用 APP-003、APP-004、RET-004 的输入、profile、授权或 batch；不包含第二零件族、图片或任意 CAD 上传。本次只准备 scope 候选，不创建 batch/ledger、不运行 preflight、不读取凭据、不访问模型/网络、不运行 CAD/STEP。
+
 ## PRESENTATION-DECISION-20261120：架构研究汇报范围与材料存放
 
 - 日期：2026-11-20
@@ -834,3 +855,8 @@ CC 必须用固定 synthetic fixtures 覆盖：合法 answer、缺 `bore_d`、�
 3. 阶段 1 冻结选族标准、2–3 个首轮验证族、6–8 个备选候选池，以及各实验统计分母的计算口径与防剔除规则。阶段 2 核查 BenchCAD 2.0 资产与许可后，由负责人从候选池中拍板最终 5–6 族名单。具体样本量 N 在对应实验冻结时确定。
 4. 中枢直接负责阶段 0 和阶段 1，由负责人确认。阶段 2–7 由专题统筹 Agent A–E 负责设计与派单。中枢只做计划范围、接口兼容、冻结模块边界、统计分母与回归基线的开工快检，负责终验和 `main`、正式 `docs/` 的最终写入。
 5. RET-006 候选 `c3f8a20` 涉及运行代码与测试，按负责人条件批复暂停合入。正式基线以 `main` 已有 Git 证据为准。阶段 1 须在阶段 0 对齐并经负责人验收后单独确认启动。真实请求和正式实验沿用各自的授权规则。
+
+### 2026-11-29 阶段 0 收口补记
+
+- 负责人二次批准将 RET-006 精确候选 `c3f8a20` 合入本地 `main`。上文第 5 项是首次条件核查时的记录。批次结果与复核依据见 ADR-0029 对应的任务记录。
+- 阶段 1 采用只读快通道，由 Codex 中枢盘点并起草冻结单，项目负责人直接审定，无独立复核 Agent 抽查。阶段 2–7 继续由专题统筹组织独立只读复核。

@@ -172,7 +172,7 @@
   - `src/llm/heldout_runner.py`：将 `offline_preflight()` 步骤 4 从可选检查改为硬性要求。`self._retrieval_index is None` 时立即设 `retrieval_config_check="FAIL: ..."` / `offline_preflight_status="fail"`，并 raise `FormalEvaluationBlockedError`。
   - `scripts/run_app001_heldout_v5.py`：`--offline-preflight` 路径从 `_try_load_retrieval_index()`（吞异常，返回 None）改为 `_load_retrieval_index_or_fail()`（失败即 `PREFLIGHT FAILED: cannot load RET-002 retrieval index: <error>` stderr + exit 1）。
   - `tests/llm/test_heldout_runner.py`：新增 `TestRetrievalPreflightFailClosed`（13 项测试）；修复 6 项旧测试（改传 `_build_valid_mock_retrieval_index()`）；新增模块级 `_build_valid_mock_retrieval_index()` fixture。
-- 执行环境：sandbox Python 3.10.12（非项目固定 3.11.18，须 Codex 中枢在 Mac `/opt/homebrew/bin/python3.11` 重验）。
+- 执行环境：sandbox Python 3.10.12（非项目固定 3.11.18，须 Codex 中枢在 Mac `python3.11` 重验）。
 - 验证：`py_compile` → OK；heldout 83/83 OK；regression 120/120 OK（7 skips）；LLM 全量 938 OK（8 skips）；Schema 17 OK；`git diff --check` clean；CLI `--dry-run` 12 组合、exit 0；CLI `--offline-preflight` → `retrieval_index_provided=true, feasible=true, global=44`，无批次目录创建。
 - 安全：`FORMAL_EVALUATION_ALLOWED=False` 未改变；evaluator labels 不出现；raw 留存路径不变；缺失索引在 BudgetLedger/mkdir 前拒绝。未修改 ADR-0019 预算值、旧批次、prompt 或生产配置。
 - 限制：sandbox Python 3.10.12，非 3.11.18；Codex 独立复审待完成；final offline preflight 待完成；无 batch_id 或模型请求授权。
@@ -192,7 +192,7 @@
   - **P1A — run_formal() 门禁**：在 `src/llm/heldout_runner.py` 中新增 `HeldoutBatchApproval` 冻结数据类和 `HeldoutBatchApprovalError`。`run_formal()` 现在在任何目录创建、账本写入、密钥读取或网络 I/O 之前，依次检查：(1) `FORMAL_EVALUATION_ALLOWED`（全局 gate，永不被此修复打开）；(2) `isinstance(authorization, HeldoutRunAuthorization)`；(3) `isinstance(batch_approval, HeldoutBatchApproval)`（独立于 profile 构造，不可绕过）；(4) `batch_approval.batch_id == authorization.batch_id`（防止错配）。更新 `scripts/run_app001_heldout_v5.py` 在 `--run` 模式下构造并传入 `HeldoutBatchApproval` 令牌。
   - **P1B — offline-preflight 预算可行性**：替换 `offline_preflight()` 中硬编码的 `36 + 20 = 56 ≤ 44` / `feasible=True` 为调用 `_compute_budget_feasibility()`。该函数按 ADR-0019 §"实施预算口径补充" 的实际 transport/retry 顺序推导 worst-case HTTP：每个 Ollama run 最多 `max(3 tags failures, 1 tags success + 3 chat) = 4` HTTP；Ollama total = 2 preflight + 6 × 4 = 26 ≤ 26 ✓；global = 18 + 26 = 44 ≤ 44 ✓。`feasible` 和 `offline_preflight_status` 均由校验结果计算，不能硬编码；任何约束超限时 fail-closed 并附具体约束名。
   - 新增回归测试 `TestRunFormalGateAndApproval`（8 项）和 `TestBudgetFeasibility`（8 项），总测试数从 53 增至 70。P1A 测试用 mock/spies 断言门禁关闭时 mkdir / BudgetLedger / _build_transport 调用次数为 0。P2 测试用 infeasible 配置断言 fail-closed，用正常配置断言 global_total=44，用硬编码检测测试确保 feasible 不能为常量 True。
-- 执行环境：sandbox Python 3.10.12（非项目固定 3.11.18，须 Codex 中枢在 Mac `/opt/homebrew/bin/python3.11` 重验）。
+- 执行环境：sandbox Python 3.10.12（非项目固定 3.11.18，须 Codex 中枢在 Mac `python3.11` 重验）。
 - 验证结果（全部离线/mock）：
   - `py_compile` 三个修改文件 → OK
   - `test_heldout_runner` 70/70 → OK
@@ -216,7 +216,7 @@
   3. 新建 `tests/llm/test_heldout_runner.py`：53 项离线/mock 测试，覆盖全部 7 类需求（12 组合固定性、标签隔离、C0/C1 正常装配、拒绝案例、mock HTTP 预算强制、运行记录路径、scope 摘要/账本审计及遗留回归）。
   4. 更新 `agent-work/llm/APP-001-NEXT-REAL-MODEL-EVALUATION/checkpoint.md`，追加 runner 里程碑及 handoff_self_check。
   5. 更新 `docs/PROJECT_STATUS.md`、`docs/PROJECT_PLAN.md`。
-- 执行环境：sandbox Python 3.10.12（非项目固定 3.11.18，须 Codex 中枢在 Mac `/opt/homebrew/bin/python3.11` 重验）。
+- 执行环境：sandbox Python 3.10.12（非项目固定 3.11.18，须 Codex 中枢在 Mac `python3.11` 重验）。
 - 验证结果（全部离线/mock，无网络请求、无凭据读取、无批次目录创建）：
   - `py_compile` 三个新文件 → OK
   - `test_heldout_runner` 53/53 → OK
@@ -272,7 +272,7 @@
   - acceptance-set SHA-256（未改）：`ed59e2b6ba7a20fa1870fab90aad1f2bb74d9547cedefcf6b2dd52f83923cbdf`
   - `FORMAL_EVALUATION_ALLOWED=False` 未改变。
 - 限制：
-  - CC 运行环境为 Python 3.10.12，非项目固定的 3.11.18；Codex 中枢须在 Mac `/opt/homebrew/bin/python3.11` 重验。
+  - CC 运行环境为 Python 3.10.12，非项目固定的 3.11.18；Codex 中枢须在 Mac `python3.11` 重验。
   - 模型效果未验证；不授权任何真实模型请求或新正式批次。
   - 未调用 DeepSeek/Ollama，未读取密钥，未修改旧批次、旧 prompt 文件或冻结验收集。
 - 提交：本次工作提交为 `feat: activate APP-001 extraction v4 contract [APP-001-V4-ACTIVATION]`（提交 `3b1e353`）。
@@ -305,7 +305,7 @@
   - `git diff --check` → OK（无空白错误）
   - grep active production 文档无错误 v3 字样 → OK（所有 v3 引用均在历史/legacy/rollback 语境）
   - v4 prompt SHA-256 `73cb6b8f…` 未变 ✓；v3 rollback SHA-256 `3dd8bd55…` 未变 ✓；acceptance-set SHA-256 `ed59e2b6…` 未变 ✓
-- 限制：CC 环境 Python 3.10.12；Codex 中枢须在 `/opt/homebrew/bin/python3.11`（3.11.18）重验后方可合并。未调用模型，未读取密钥，未创建批次，未改运行逻辑，未修改测试文件。
+- 限制：CC 环境 Python 3.10.12；Codex 中枢须在 `python3.11`（3.11.18）重验后方可合并。未调用模型，未读取密钥，未创建批次，未改运行逻辑，未修改测试文件。
 - 提交：`docs: close APP-001 v4 activation handoff [APP-001-V4-ACTIVATION-CLOSEOUT-FIX]`（提交 `d01eb81`，父 `85f9e71`）。
 - 下一步：Codex 中枢在 Mac 3.11.18 独立重验；通过后 push 并合并到 main。
 
@@ -323,7 +323,7 @@
   - `discover tests/llm` 连续两次 → 各 685 OK，8 个既有 FUSE skip
   - `discover tests/schema` → 17/17 OK
   - `git diff --check` → OK
-- 限制：CC 环境为 3.10.12，非项目固定的 3.11.18；Codex 中枢须在 `/opt/homebrew/bin/python3.11` 重验。未调用模型，未读取密钥。
+- 限制：CC 环境为 3.10.12，非项目固定的 3.11.18；Codex 中枢须在 `python3.11` 重验。未调用模型，未读取密钥。
 - 提交：`test: isolate APP-001 preflight batch IDs [APP-001-PREFLIGHT-TEST-ISOLATION-FIX]`（`51188b2`）。
 - 下一步：Codex 中枢在 Mac Python 3.11.18 重验，通过后合并到 main。
 
@@ -395,7 +395,7 @@
 - 验证：
   ```bash
   cd work/benchcad-source/benchcad-2-035f467-raw && \
-    PYTHONPATH=.:./framework python3 /mnt/outputs/test_handoff.py
+    PYTHONPATH=.:./framework python3 "$HANDOFF_EVIDENCE_DIR/test_handoff.py"
   # 输出：✓ 4 个测试 PASS
   ```
 
@@ -474,7 +474,7 @@
 
 ### INFRA-008 / Codex / done / 2026-10-29
 
-- 动作：将整个 Git 仓库（含 `.git` 历史）从旧工作路径迁移到 `/Users/syd/Desktop/参数化 cad 工程辅助设计`；建立 `agent-work/` 及数据、LLM、Schema/规则、Typed CAD IR、CAD 验证、集成、审查和待分拣子目录；更新 Agent 启动规则和路径说明。
+- 动作：将整个 Git 仓库（含 `.git` 历史）从旧工作路径迁移到本机共享项目基座；建立 `agent-work/` 及数据、LLM、Schema/规则、Typed CAD IR、CAD 验证、集成、审查和待分拣子目录；更新 Agent 启动规则和路径说明。
 - 结果：当前主机有单一共享项目基座；后续 Agent 不应在自己的默认目录创建项目副本。源代码、测试和正式文档仍分别进入 `src/`、`tests/` 和 `docs/`。
 - 验证：迁移后 `git status --short --branch` 显示 `main` 且工作区无迁移丢失；目标目录存在 `.git`；待提交前运行仓库体检和 `git diff --check`。
 - 下一步：后续生成各 Agent prompt 时写入目标根目录和职责子目录；跨设备使用时以当地 clone 的 Git 根目录为准。
@@ -533,7 +533,7 @@
 
 - 动作：根据 Codex 中枢审查收紧 Typed CAD IR v0 的状态互斥、首族快照状态、孔节点几何输入、自由字符串边界和反序列化语义检查；未修改生产代码或 CAD-003/DATA-003 文件。
 - 结果：`status=rejected` 现在必须是 errors-only 且 nodes 为空；`status=accepted` 禁止顶层 errors、允许后置 validation_result；当前适配器只接受 `reproducibility_partial`。主孔/第二孔均显式表达 wall、hole_len、z_in、z_out、radial_offset、axial、over、angle 和结构化 placement；新增 semantic-validation.md 记录唯一性、ordinal、依赖、引用、条件和白名单检查。
-- 验证：临时隔离环境 `/tmp/ir001r1-jsonschema-venv` 的 Draft 2020-12 `jsonschema` self-check 和四示例验证通过；`python3 -m json.tool` 通过；临时语义脚本确认 10 个正/反例结果；`git diff --check` 通过。JSON 语法检查未被冒充为完整 Schema 验证。
+- 验证：临时隔离环境 `ir001r1-jsonschema-venv` 的 Draft 2020-12 `jsonschema` self-check 和四示例验证通过；`python3 -m json.tool` 通过；临时语义脚本确认 10 个正/反例结果；`git diff --check` 通过。JSON 语法检查未被冒充为完整 Schema 验证。
 - 限制：CAD-005 仍需冻结公式参数/单位/容差注册表；CAD-006 仍需冻结几何摘要容差；环形线程近似、STEP 字节 hash 不稳定、源码/外部资产 `reproducibility_partial` 和许可证不确定性均保留。
 - 下一步：Codex 中枢复核本轮契约后，再交给 CAD-005/006。
 
@@ -541,7 +541,7 @@
 
 - 动作：根据中枢最终小范围审查，固定 IR v0 的 BenchCAD source commit，按 node type 收紧五类首族节点契约，统一 validation_result 一致性和 accepted 参数序列化顺序；新增 `legal-second-screw.json` 与节点语义责任说明。
 - 结果：Schema 现在拒绝错误 source commit、缺失节点核心输入、错误输出/properties、参数乱序和不一致 validation_result；语义检查补充 `IR_SOURCE_COMMIT_MISMATCH`、`IR_NODE_*`、`IR_VALIDATION_RESULT_ERRORS_INCONSISTENT`、`IR_VALIDATION_STAGE_MISMATCH`、`IR_PARAMETER_ORDER_MISMATCH`、`IR_SECOND_SCREW_CONSTRAINT` 等边界。`second_screw=1` 示例只声明 IR 结构合法，不声称几何运行成功。
-- 验证：临时 `/tmp/ir001r1-jsonschema-venv` 的 Draft 2020-12 `Draft202012Validator.check_schema` 通过；5 个示例全部 Schema+语义通过；12 个指定反例按预期被拒绝；`python3 -m json.tool` 和 `git diff --check` 通过。未运行 CadQuery/STEP 验证。
+- 验证：临时 `ir001r1-jsonschema-venv` 的 Draft 2020-12 `Draft202012Validator.check_schema` 通过；5 个示例全部 Schema+语义通过；12 个指定反例按预期被拒绝；`python3 -m json.tool` 和 `git diff --check` 通过。未运行 CadQuery/STEP 验证。
 - 限制：CAD-005/006 仍需冻结公式参数/单位/容差和几何摘要契约；环形线程近似、STEP 字节 hash 不稳定、`reproducibility_partial`、外部资产和许可证边界均保留。
 - 下一步：Codex 中枢最终复核后再启动 CAD-005/006。
 
@@ -549,7 +549,7 @@
 
 - 动作：复核 R1 前序提交 `e3f88f7` 及 DATA-003/CAD-003/IR-001 接口；修复 `src/cad_compilation` 不可导入骨架，新增仓库内 `tests/cad_compilation/test_handoff.py`，补写 R2 续任复核、checkpoint 和中枢审查请求。
 - 结果：项目 venv 下复核脚本检查 `bore_d=20, second_screw=0` 为 1 solid，`bore_d=20, second_screw=1` 被 `spec.check()` 拒绝；系统 Python 运行脚本时因无 CadQuery 明确输出 `blocked`。5 个 IR 示例通过 Draft 2020-12 validator，CAD-003 测试 17 项通过，DATA-003 smoke exit 0。
-- 环境事实：Python 3.11.18、CadQuery 2.3.0、OCP 7.9.3.0、NumPy 1.26.4；未运行 Python 3.10。历史 `/mnt/outputs/test_handoff.py` 不存在，不能作为当前复现证据。
+- 环境事实：Python 3.11.18、CadQuery 2.3.0、OCP 7.9.3.0、NumPy 1.26.4；未运行 Python 3.10。历史沙箱临时目录下的 `test_handoff.py` 不存在，不能作为当前复现证据。
 - 边界：本轮不实现 Typed CAD IR 编译器、几何/STEP 验证器或正式测试矩阵；保留 STEP 字节 hash 不稳定、`reproducibility_partial`、螺纹环形近似和多实体风险。
 - 下一步：等待 Codex 中枢审查，决定是否启动 CAD-005/006 正式实现。
 
@@ -1309,9 +1309,9 @@ verified=
   `PYTHONPATH=src python3 -m unittest tests.llm.test_runner_r3 -q` → Ran 12, OK
   `PYTHONPATH=src python3 -m unittest discover -s tests/llm -p 'test_*.py' -q` → Ran 373, OK (skipped=8)
   `PYTHONPATH=src python3 -m unittest discover -s tests/schema -p 'test_*.py' -q` → Ran 17, OK
-  `/usr/bin/python3 -m py_compile src/llm/budget.py src/llm/real_transport.py src/llm/runner.py src/retrieval/config.py` → OK
+  `python3 -m py_compile src/llm/budget.py src/llm/real_transport.py src/llm/runner.py src/retrieval/config.py` → OK
   `git diff --check` → OK
-limits=验证使用 Python 3.10（VM 内无 python3.11）；用户须在 Mac 本机用 /opt/homebrew/bin/python3.11 再次运行验证命令确认一致；.git/index.lock 仍存在，commit 阻塞；8 个 FUSE lock skip 保持（原生文件系统可运行）；未运行正式评测，未访问真实 API
+limits=验证使用 Python 3.10（VM 内无 python3.11）；用户须在 Mac 本机用 python3.11 再次运行验证命令确认一致；.git/index.lock 仍存在，commit 阻塞；8 个 FUSE lock skip 保持（原生文件系统可运行）；未运行正式评测，未访问真实 API
 next=用户在本机：rm .git/index.lock → 运行 python3.11 验证 → git commit；Codex 中枢独立审查；通过后按 ADR-0014 放行 APP-001
 commit=待提交（index.lock 阻塞）
 
@@ -1362,7 +1362,7 @@ verified=
   `PYTHONPATH=src python3 -m unittest discover -s tests/schema -q` → Ran 17, OK
   `python3 -m py_compile src/llm/budget.py src/llm/real_transport.py src/llm/runner.py src/retrieval/config.py` → OK
   `git diff --check` → CLEAN
-limits=验证使用 Python 3.10.12（VM 内无 python3.11）；用户须在 Mac 本机用 /opt/homebrew/bin/python3.11 再次运行验证命令确认一致；.git/index.lock 仍存在，commit 阻塞；8 个 FUSE lock skip 保持；未运行正式评测，未访问真实 API
+limits=验证使用 Python 3.10.12（VM 内无 python3.11）；用户须在 Mac 本机用 python3.11 再次运行验证命令确认一致；.git/index.lock 仍存在，commit 阻塞；8 个 FUSE lock skip 保持；未运行正式评测，未访问真实 API
 next=用户在本机：rm .git/index.lock → 运行 python3.11 验证 → git commit；Codex 中枢独立审查
 commit=待提交（index.lock 阻塞）
 
@@ -1383,7 +1383,7 @@ verified=
   `PYTHONPATH=src python3 -m unittest discover -s tests/schema -q` → Ran 17, OK
   `python3 -m py_compile src/llm/budget.py src/llm/real_transport.py src/llm/runner.py src/retrieval/config.py` → OK
   `git diff --check` → CLEAN
-limits=验证使用 Python 3.10.12（VM 内无 python3.11）；用户须在 Mac 本机用 /opt/homebrew/bin/python3.11 再次运行验证命令确认一致；.git/index.lock 仍存在（FUSE 无法清理），commit 阻塞；8 个 FUSE lock skip 保持；未运行正式评测，未访问真实 API
+limits=验证使用 Python 3.10.12（VM 内无 python3.11）；用户须在 Mac 本机用 python3.11 再次运行验证命令确认一致；.git/index.lock 仍存在（FUSE 无法清理），commit 阻塞；8 个 FUSE lock skip 保持；未运行正式评测，未访问真实 API
 next=用户在本机：rm .git/index.lock → 运行 python3.11 验证 → git commit；Codex 中枢独立审查
 commit=待提交（index.lock 阻塞）
 
@@ -1400,7 +1400,7 @@ verified=
   `python3 -m py_compile src/llm/budget.py src/llm/real_transport.py` → OK
   `git diff --check` → CLEAN
   `git add` 成功（12 文件暂存），`.git/index.lock` 由 FUSE 残留，commit 阻塞
-limits=验证使用 Python 3.10.12（VM 内无 python3.11）；用户须在 Mac 本机用 /opt/homebrew/bin/python3.11 复核；.git/index.lock 阻塞 commit；8 个 FUSE lock skip 保持；未运行正式评测，未访问真实 API，未读取密钥
+limits=验证使用 Python 3.10.12（VM 内无 python3.11）；用户须在 Mac 本机用 python3.11 复核；.git/index.lock 阻塞 commit；8 个 FUSE lock skip 保持；未运行正式评测，未访问真实 API，未读取密钥
 next=用户在本机：rm .git/index.lock → git add R3-FIX-R6-checkpoint.md → python3.11 验证 → git commit；Codex 中枢独立审查
 commit=待提交（index.lock 阻塞，12 文件已暂存）
 [2026-11-07] agent=Codex task=APP-001-RUNNER-R3-FIX-R6-CODEX-REVIEW status=review
@@ -1449,7 +1449,7 @@ verified=
   `PYTHONPATH=src python3 -m unittest discover -s tests/schema -q` → Ran 17, OK
   `python3 -m py_compile src/llm/conditions.py src/llm/adapter.py` → OK
   `git diff --check` → CLEAN
-limits=验证使用 Python 3.10.12（VM 内无 python3.11）；用户须在 Mac 本机用 /opt/homebrew/bin/python3.11 复核；正式批次 app001-phase1-20261107-01 未被修改，需新批次 ID 重跑；未运行正式模型，未读取/打印 API key
+limits=验证使用 Python 3.10.12（VM 内无 python3.11）；用户须在 Mac 本机用 python3.11 复核；正式批次 app001-phase1-20261107-01 未被修改，需新批次 ID 重跑；未运行正式模型，未读取/打印 API key
 next=用户用 python3.11 复核 → git commit → git push -u origin cc/APP-001-PHASE1-FIX → Codex 中枢独立审查
 commit=ed56381（激活包与候选测试）+201710b（激活准备文档、状态和审查同步）
 
@@ -1487,7 +1487,7 @@ verified=
   `PYTHONPATH=src python3 -m unittest discover -s tests/schema -q` → Ran 17, OK
   `python3 -m py_compile` 未变更源文件，无需运行
   `git diff --check` → CLEAN
-  实际解释器: Python 3.10.12（VM 内无 python3.11）；用户须在 Mac 用 /opt/homebrew/bin/python3.11 复核
+  实际解释器: Python 3.10.12（VM 内无 python3.11）；用户须在 Mac 用 python3.11 复核
 limits=验证使用 Python 3.10.12；用户须在 Mac 复核；未修改正式批次；未运行真实模型
 next=用户用 python3.11 复核 → git commit → git push -u origin cc/APP-001-PHASE1-FIX → Codex 审查
 commit=待提交
@@ -1508,7 +1508,7 @@ verified=
   `PYTHONPATH=src python3 -m unittest discover -s tests/llm -q` → Ran 415, OK (skipped=8)
   `PYTHONPATH=src python3 -m unittest discover -s tests/schema -q` → Ran 17, OK
   `git diff --check` → CLEAN
-  实际解释器: Python 3.10.12（VM 内无 python3.11）；用户须在 Mac 用 /opt/homebrew/bin/python3.11 复核
+  实际解释器: Python 3.10.12（VM 内无 python3.11）；用户须在 Mac 用 python3.11 复核
 limits=验证使用 Python 3.10.12；用户须在 Mac 复核；VM 无 GitHub 凭据，推送需用户在本机执行；未运行真实模型，未读取用户 DEEPSEEK_API_KEY
 next=用户用 python3.11 复核 → git commit → git push -u origin cc/APP-001-PHASE1-FIX → Codex 审查
 commit=待提交
@@ -1561,11 +1561,11 @@ not_modified=
   contract.py、parser.py、adapter.py、real_transport.py、providers.py、runner.py
   prompt-v2.md、FROZEN_PROMPT_FILE_SHA256
 verified=
-  /usr/bin/python3 --version → Python 3.10.12（VM 无 python3.11，已如实报告）
-  PYTHONPATH=src:. /usr/bin/python3 -m unittest tests.llm.test_envelope_fix -v → Ran 38, OK
-  PYTHONPATH=src:. /usr/bin/python3 -m unittest discover -s tests/llm -q → Ran 453, OK (skipped=8)
-  PYTHONPATH=src:. /usr/bin/python3 -m unittest discover -s tests/schema -q → Ran 17, OK
-  PYTHONPATH=src:. /usr/bin/python3 -m py_compile src/llm/prompt_loader.py tests/llm/test_envelope_fix.py → OK
+  python3 --version → Python 3.10.12（VM 无 python3.11，已如实报告）
+  PYTHONPATH=src:. python3 -m unittest tests.llm.test_envelope_fix -v → Ran 38, OK
+  PYTHONPATH=src:. python3 -m unittest discover -s tests/llm -q → Ran 453, OK (skipped=8)
+  PYTHONPATH=src:. python3 -m unittest discover -s tests/schema -q → Ran 17, OK
+  PYTHONPATH=src:. python3 -m py_compile src/llm/prompt_loader.py tests/llm/test_envelope_fix.py → OK
   git diff --check → CLEAN
   修复后 load_frozen_prompt().system_prompt 含 contract_version 和 prompt_version → True
   prompt-v2.md 文件 hash 仍为 d95f853d… → True（artifact 未修改）
@@ -1576,7 +1576,7 @@ formal_batches_modified=否；正式批次 app001-phase1-20261107-01/-02 保持�
 unresolved=
   .git/index.lock 存在（0 字节，FUSE 环境下 git status 创建后无法清理），阻塞 git add/commit/push；
   按任务规则不自行删除锁，需要用户在本机执行：rm .git/index.lock → git add … → git commit → git push
-  Python 3.11.18 不可用（VM 仅有 3.10.12），用户须在 Mac 本机用 /opt/homebrew/bin/python3.11 复核
+  Python 3.11.18 不可用（VM 仅有 3.10.12），用户须在 Mac 本机用 python3.11 复核
 next=用户在本机删除 .git/index.lock → Python 3.11.18 复核验证 → git commit → git push -u origin cc/APP-001-PHASE1-ENVELOPE-FIX → Codex 中枢独立审查；审查通过后是否启动新正式批次由项目负责人按 ADR-0014 授权；本任务保持 review
 commit=待提交（index.lock 阻塞）
 
@@ -1610,7 +1610,7 @@ schema_design=
   Schema SHA-256: d82e53ad7de7676b5a63ac8cdbf276846a78201bec964d25d9771d9e775bb043
   Schema 标识: ollama-app001-io-v1.0
 verified=
-  /usr/bin/python3 --version → Python 3.10.12（VM 无 python3.11）
+  python3 --version → Python 3.10.12（VM 无 python3.11）
   PYTHONPATH=src:. python3 -m unittest tests.llm.test_providers tests.llm.test_envelope_fix -v → Ran 86, OK
   PYTHONPATH=src:. python3 -m unittest discover -s tests/llm -q → Ran 487, OK (skipped=8)
   PYTHONPATH=src:. python3 -m unittest discover -s tests/schema -q → Ran 17, OK
@@ -1680,7 +1680,7 @@ scope=修复 parser evidence null 放行 bug，与 OLLAMA_FORMAT_SCHEMA string �
 修复=src/llm/parser.py evidence type-check 循环移除 val is not None 守护；None 现在产生 EVIDENCE_FIELD_TYPE_ERROR；其他 parser 行为不变
 测试=tests/llm/test_parser.py 新增 EvidenceNullFieldTests 12 项：合法 string 通过、field/quote/source null 各自失败并含准确路径、三个 null 产生三个错误、非枚举字符串仍为 EVIDENCE_SOURCE_INVALID、非字符串整数/bool 仍失败
 verified=
-  /usr/bin/python3 --version → Python 3.10.12
+  python3 --version → Python 3.10.12
   PYTHONPATH=src:. python3 -m unittest tests.llm.test_r1_regression tests.llm.test_providers -v → Ran 83, OK
   PYTHONPATH=src:. python3 -m unittest tests.llm.test_parser -v → Ran 36, OK
   PYTHONPATH=src:. python3 -m unittest discover -s tests/llm -q → Ran 499, OK (skipped=8)
@@ -1693,7 +1693,7 @@ commit=待提交
 [2026-11-07] agent=Codex task=APP-001-PHASE1-20261107-04-CODEX-REVIEW status=review
 scope=对已授权完成的 APP-001 第四批次做只读独立核对；不重新运行模型、不修改代码或旧批次
 动作=
-  1) 确认仓库根目录为 `/Users/syd/Desktop/参数化 cad 工程辅助设计`，起始状态 `main...origin/main` 干净，HEAD `1ccc504`；读取 PROJECT_STATUS、PROJECT_PLAN、DECISIONS、交接复核协议、ADR-0014/0015 和第三批次报告；
+  1) 确认仓库为预期仓库根目录，起始状态 `main...origin/main` 干净，HEAD `1ccc504`；读取 PROJECT_STATUS、PROJECT_PLAN、DECISIONS、交接复核协议、ADR-0014/0015 和第三批次报告；
   2) 只读分析批次 `work/app001-runs/app001-phase1-20261107-04/` 的 36 条 runs 记录、预算账本和 Git 忽略状态；不输出 raw 正文；
   3) 核对组合唯一性、请求与账本计数、重试上限、C1 阻塞、parse/schema stage、显式字段、DeepSeek usage/cost、Ollama 延迟、模型 digest、raw 留存和凭据特征；
   4) 新建 `agent-work/reviews/APP-001-phase1-20261107-04-codex-review.md`，更新本状态页。
@@ -1986,7 +1986,7 @@ commit=待提交
 
 - 动作：完成决策同步和 final preflight；修正 readiness、checkpoint 与状态页中的过期 baseline、P1/P2 状态和 Ollama Schema hash 口径。
 - 结果：`main` 与 `origin/main` 同步于 `7bafecb`；P1 evidence-null 门由 `ADR-0015-CLOSEOUT` 关闭，P2 当前 v4 继承 scope 由 `ADR-0014-AMENDMENT` 同步；v4 prompt SHA-256=`73cb6b8f…`；当前 v4 Ollama Schema SHA-256=`04d159d2…`，`d82e53ad…` 保留为 v2 历史 smoke hash。
-- 环境证据：`/opt/homebrew/bin/python3.11` 为 3.11.18；Ollama 0.40.14 可访问；`qwen3:8b` digest=`500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41`；RET-002 manifest SHA-256=`b7b6c737…`、candidate_roles=`('retrieval_source',)`、default_top_k=`3`。
+- 环境证据：`python3.11` 为 3.11.18；Ollama 0.40.14 可访问；`qwen3:8b` digest=`500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41`；RET-002 manifest SHA-256=`b7b6c737…`、candidate_roles=`('retrieval_source',)`、default_top_k=`3`。
 - 安全边界：当前 shell 未注入 `DEEPSEEK_API_KEY`，仓库根 `.env` 仅做存在性检查未读取；没有调用 DeepSeek/Ollama chat、没有创建新正式批次、没有修改旧批次，`FORMAL_EVALUATION_ALLOWED=False` 保持不变。
 - 验证：prompt/loader/schema 哈希核对、main/origin 同步、runtime/model metadata、retrieval identity 和空批次目录检查均完成；文档同步已提交为 `3c82117`，尚未 push。
 - 下一步：项目负责人填写并明确批准 `agent-work/llm/APP-001-v4-effect-evaluation/authorization-request-template.md` 中的新唯一 `batch_id` 和完整 36-run scope；批准前不得让 CC 启动正式运行。
@@ -2043,9 +2043,9 @@ commit=待提交
 - 处置：编写完整 Mac 原生运行脚本 `scripts/run_app001_v4_formal_batch.py`，包含所有 preflight 检查（commit、sha256 全套、Ollama 连通性与 digest 验证、batch dir 干净检查、.env 密钥存在性校验）；脚本直接调用现有 `App001Runner.run_formal()` 和 `authorize_phase1_run()`，不修改任何生产代码。
 - 下一步：项目负责人在 Mac 终端运行：
   ```
-  cd "/Users/syd/Desktop/参数化 cad 工程辅助设计"
+  cd "$(git rev-parse --show-toplevel)"
   source .env
-  PYTHONPATH=src /opt/homebrew/bin/python3.11 scripts/run_app001_v4_formal_batch.py
+  PYTHONPATH=src python3.11 scripts/run_app001_v4_formal_batch.py
   ```
   完成后将输出摘要追加至 WORKLOG，并提交 Git commit。
 - 边界：未发起任何 DeepSeek/Ollama 请求；未读取 API key 值；未修改生产代码、prompt、Schema、预算或授权范围；未修改旧批次。
@@ -2085,8 +2085,8 @@ commit=待提交
   - 原 `OllamaAbsentTests` 替换为 `OllamaRuntimeTests`：直接调用 `check_ollama_runtime(urlopen_fn=...)`（5 个用例：不可达/模型缺失/digest 不符/正常通过/run_formal 未调用）；
   - 原有 commit 校验（8 个）、syntax（3 个）、dry_run（3 个）测试全部保留。
 - 验证：
-  - `~/.local/bin/python3.11 -m py_compile scripts/... tests/...` 通过；
-  - `PYTHONPATH=src:. ~/.local/bin/python3.11 -m pytest tests/llm/test_run_script_v4_batch.py` → **22 passed**（Python 3.11.17）；
+  - `python3.11 -m py_compile scripts/... tests/...` 通过；
+  - `PYTHONPATH=src:. python3.11 -m pytest tests/llm/test_run_script_v4_batch.py` → **22 passed**（Python 3.11.17）；
   - `PYTHONPATH=src:. python3 -m pytest tests/llm/test_run_script_v4_batch.py` → **22 passed**（Python 3.10.12）；
   - 本轮没有真实模型请求、没有 API key 读取或打印、没有生产代码/prompt/schema/预算/授权范围/旧批次修改。
 
@@ -2184,7 +2184,7 @@ commit=待提交
   - `tests/llm/test_prompt_v5_candidate.py`：新增 9 项离线结构/版本/hash 检查。
 - 发现并修正候选 checker 与 prompt 规则的覆盖差异：P1 合法冲突抑制和 P2-5 answer 冲突判定由仅覆盖 `outer_d` 扩展到冻结目录中所有显式耦合尺寸（`outer_d`、`width`、`screw_d`、`screw_len`），并保留 `second_screw` 的严格 `bore_d > 70` 规则；为 width/screw_d/screw_len 正常冲突和 answer/ask/refuse 路径补测试。
 - 验证（Mac Python 3.11.18）：
-  - `PYTHONPATH=src:. /opt/homebrew/bin/python3.11 -m unittest tests.llm.test_decision_policy_v5_candidate tests.llm.test_prompt_v5_candidate -v` → **93 项通过**。
+  - `PYTHONPATH=src:. python3.11 -m unittest tests.llm.test_decision_policy_v5_candidate tests.llm.test_prompt_v5_candidate -v` → **93 项通过**。
   - v3/v4 candidate、authorization、parser、budget、run-script 定向回归 → **191 项通过，6 个既有 skip**。
   - LLM 全量 → **800 项通过，8 个既有环境 skip**；Schema 全量 → **17 项通过**。
   - `py_compile`（checker 与相关测试）及 `git diff --check` → 通过。
@@ -2226,7 +2226,7 @@ commit=待提交
 - 下一步：提交 R1 修正，交回独立审查者确认 findings closure；之后中枢决定是否合入。
 ### APP-001-V5-ACTIVATION / Codex 中枢 / done / 2026-11-11
 
-- 核验用户报告的合入状态：本机仓库 `/Users/syd/Desktop/参数化 cad 工程辅助设计`，`main` 与 `origin/main` 均指向 `2c702257ed56b3d9e49209f0455c2aaffb608b8b`；该提交同时为 v5 激活 R1 收束提交，工作区干净。
+- 核验用户报告的合入状态：本机仓库 仓库根目录，`main` 与 `origin/main` 均指向 `2c702257ed56b3d9e49209f0455c2aaffb608b8b`；该提交同时为 v5 激活 R1 收束提交，工作区干净。
 - 合入前复审结论为 pass；本机 Python 3.11.18 重跑 `tests.llm.test_v5_activation tests.llm.test_v4_activation`，72 项通过；目标提交 `git show --check` 通过。
 - 关键不变量：v5 prompt hash `18cc180fca975da89ed01e10b750ecf023cf800a30e84f99664191ede2faafe9`；v4 rollback hash `73cb6b8fbc38de09fe72a7714c172cf0598835dc845aca175c90cbd2f263a8bc`；acceptance-set hash `ed59e2b6ba7a20fa1870fab90aad1f2bb74d9547cedefcf6b2dd52f83923cbdf`；`FORMAL_EVALUATION_ALLOWED=False`。
 - 项目负责人随后明确要求推进 v5 效果测试并必须到真实模型阶段。新工作单元 `APP-001-V5-FORMAL-EFFECT-EVALUATION` 启动；将准备独立 v5 受控入口与唯一批次，旧 v4 批次保持只读且分开统计。当前尚未发起任何模型请求。
@@ -2281,7 +2281,7 @@ commit=待提交
 
 - 动作：在独立审查通过 `3a55cc1` 文档状态跟进后，对完整 v5 评测分支做合入前最终验收。
 - 差异：验收时分支基于 `main=2c702257`；HEAD `3a55cc1`，工作区干净。完整差异 11 个文件，涉及 v5 授权/档案/审查报告、专用入口及测试、`src/llm/runner.py` 的未来 raw 路径修正、项目状态/计划/工作日志；无旧批次 tracked 文件改动。生产代码差异仅为正式 raw retention 目标改为 `work/app001-runs/<batch_id>/raw/`。最终状态同步还将明确标注预运行 handoff 为历史指令，避免误将已完成批次再次执行。
-- 验证（Mac Python 3.11.18）：`PYTHONPATH=src:. /opt/homebrew/bin/python3.11 -m unittest discover -s tests/llm -q` → 842 passed、8 个既有 FUSE skip；Schema 全量 17/17；runner、v5 batch script 和相关测试 `py_compile` 通过；`git diff --check main...HEAD` 与目标提交 `git show --check` 通过。
+- 验证（Mac Python 3.11.18）：`PYTHONPATH=src:. python3.11 -m unittest discover -s tests/llm -q` → 842 passed、8 个既有 FUSE skip；Schema 全量 17/17；runner、v5 batch script 和相关测试 `py_compile` 通过；`git diff --check main...HEAD` 与目标提交 `git show --check` 通过。
 - 审查：独立复核结论 pass；Codex 中枢确认历史 32 个 raw 位于批次根目录的偏离被如实保留，未来路径修正不追溯改变旧批次。C2/IR/CAD/geometry/STEP 未运行；没有读取 raw 正文、密钥或发起模型请求。
 - 结论：分支可供项目负责人 push/合入；状态继续为 `review`，待 main 合入和合入后核验才可标 `done`。不授权新批次或额外模型调用。
 
@@ -2305,11 +2305,11 @@ commit=待提交
 ### APP-001-NEXT-REAL-MODEL-EVALUATION-OFFLINE-PREFLIGHT / Codex 中枢 / blocked / 2026-11-11
 
 - 动作：依据项目负责人“先验证、验证后分配 batch_id、再提交授权”的指令，对已原则批准的 RET-003 held-out × C0/C1 × 两 provider 方案做离线设计核验。该原则批准不授权真实模型调用。
-- 仓库：项目根 `/Users/syd/Desktop/参数化 cad 工程辅助设计`；`main` HEAD `2054565b15ba232d151664bfa832b77be10d5a14`，`origin/main=95d1dcb8e1ba693769b19b1262228c51ba4f8f7d`，本地 ahead 2 文档提交。工作区开始时干净。
+- 仓库：已核对项目根目录；`main` HEAD `2054565b15ba232d151664bfa832b77be10d5a14`，`origin/main=95d1dcb8e1ba693769b19b1262228c51ba4f8f7d`，本地 ahead 2 文档提交。工作区开始时干净。
 - 输入核验：Python 3.11.18 下读取 acceptance-set-v0 并按冻结 SHA `ed59e2b6ba7a20fa1870fab90aad1f2bb74d9547cedefcf6b2dd52f83923cbdf` 投影；9 条模型可见自然语言输入的 case_id 均不是 RET-003 的三个 held-out query_id。bore_d=80 的已有验收输入显式包含 `second_screw=0`，是规则冲突样例，不能替代无偏 held-out 请求。RET-003 query-set 仅引用 manifest 的结构化参数，不含已冻结自然语言输入。
 - 授权接口核验：正常路径对 9-case 投影生成 36 个组合；失败路径对 3-case projection 返回 `expected 9 acceptance cases, got 3`。`FormalRunAuthorization` 固定 acceptance-set-v0、36 runs、108 总尝试、54/provider；不能直接支撑拟议的 12 runs、36 总尝试、18/provider。不得绕过或放宽现有工厂。
 - 修改：更新评测提案状态/前置门，新增任务 checkpoint，并同步 PROJECT_STATUS、PROJECT_PLAN。明确当前 `blocked`、无 batch_id、无模型调用授权及解除条件。
-- 验证：`/opt/homebrew/bin/python3.11 --version` → 3.11.18；只读投影/组合正常与拒绝检查如上；`git diff --check` 通过。无网络/模型请求、无密钥或 `.env` 读取、无批次目录创建。
+- 验证：`python3.11 --version` → 3.11.18；只读投影/组合正常与拒绝检查如上；`git diff --check` 通过。无网络/模型请求、无密钥或 `.env` 读取、无批次目录创建。
 - 下一步：项目负责人决定 held-out 自然语言输入的合法来源/构造流程，以及是否接受记录新的精确 12-run 授权接口决策。解决后再冻结输入与 evaluator labels、独立检查泄漏并实现入口；全部审查和 final preflight 通过后才生成并呈批 batch_id 与正式授权模板。
 
 ### APP-001-NEXT-REAL-MODEL-EVALUATION / Codex 中枢 / in_progress / 2026-11-11
@@ -2325,7 +2325,7 @@ commit=待提交
 - 结果：Python 3.11.18 解析两份 JSON；inputs SHA-256 `c00ef6dce6b227368b3bfb63a91bbf7362316f64796834a045c5fea536dc83a6`、labels SHA-256 `bfe94d89d2809634b9e52cb73c9f4733fee30a7b7130a65ef9e13c33545cc35a`、来源 manifest SHA-256 `b7b6c737ec19986d005f3a2df3904929b1e05bb85d0efc35e6110112b2e7f297` 均与 ADR/labels 一致；三条标签参数均逐条匹配 manifest，显式 bore_d 与 NLI 一致，query ID 一一对应且不重复。模型输入不含 sample_id 或预期 Schema 参数。
 - 交接状态：修正 checkpoint 的过时 `blocked` 状态，PROJECT_STATUS/PROJECT_PLAN 同步 ADR-0019 已解决输入/授权设计门；尚未实现专用 profile/入口。旧 9-case/36-run 授权保持冻结。
 - 边界：未读 `.env`/密钥，未发模型或网络请求，未创建批次目录，未读取历史 raw；无 batch_id、无请求授权。
-- 验证：`/opt/homebrew/bin/python3.11 -m json.tool` 两份 JSON 均通过；上述 hash/manifest/正常样例/映射检查通过；`git diff --check` 通过。
+- 验证：`python3.11 -m json.tool` 两份 JSON 均通过；上述 hash/manifest/正常样例/映射检查通过；`git diff --check` 通过。
 - 下一步：实现独立 profile/入口与离线拒绝/正常路径覆盖；通过 Python 3.11.18 和独立复核后，再生成唯一 batch_id 与完整授权模板交项目负责人批准。
 
 ### APP-001-NEXT-REAL-MODEL-EVALUATION-BUDGET-PREFLIGHT / Codex 中枢 / blocked / 2026-11-11
@@ -2600,7 +2600,7 @@ commit=待提交
 - 授权：项目负责人明确批准 batch `app002-a2-smoke-20261112-03` 的 live preflight 与三条 DeepSeek `deepseek-flash` / C0 整链请求（`A2-24mm`、`A2-80mm`、`A2-ask-bore`），最多 9 次 HTTP，允许 CAD pipeline。
 - 执行前核验：分支 `codex/APP-002-A2-GATE-STATUS-FIX`、HEAD `1dc61bc`、工作区干净；Python 3.11.18 离线 preflight 通过，inputs hash、v5 prompt、9 次预算可行，batch 目录不存在。
 - 结果：三条均发出 1 次 HTTP，账本为 3/9。`A2-24mm` 和 `A2-80mm` 的模型决策均为 answer，但 CAD pipeline 在 IR Schema 校验阶段因 `CAD_SCHEMA_VALIDATOR_UNAVAILABLE` 失败，没有 STEP；`A2-ask-bore` 为 ask，正确停止构造。摘要 `batch_status=partial`，与逐条结果相符。
-- 根因：本次用 `/opt/homebrew/bin/python3.11` 启动 A2 runner，该解释器没有 `jsonschema`；固定 CAD venv 则为 Python 3.11.18、jsonschema 4.26.0、支持 Draft 2020-12、CadQuery 2.3.0、OCP 7.9.3.0。后续 A2 整链必须由 CAD venv 启动。
+- 根因：本次用 `python3.11` 启动 A2 runner，该解释器没有 `jsonschema`；固定 CAD venv 则为 Python 3.11.18、jsonschema 4.26.0、支持 Draft 2020-12、CadQuery 2.3.0、OCP 7.9.3.0。后续 A2 整链必须由 CAD venv 启动。
 - 安全与批次边界：凭据仅在 Python 进程内从 `.env` 读取，未显示或另行持久化；未读取 evaluator labels 或 raw 正文。`...-03` 已使用，目录只读保留，不补跑、不覆盖、不更新 summary。模型输出原始文本未查看。
 - 另有一个仅影响本次结果显示的脚本错误：run 完成后访问了不存在的 `A2BatchResult.summary_status`，外层以 AttributeError 退出；持久化 summary 与账本仍为实际状态事实源。
 - 下一步：独立复核并合入 `1dc61bc`；之后以固定 CAD venv、新唯一 batch ID 做离线 preflight，并向负责人另行申请 live 执行授权。全局 `FORMAL_EVALUATION_ALLOWED=False` 与 ADR-0021 专用 gate 不变。
@@ -3641,6 +3641,117 @@ commit=待提交
 - 验证：负责人提供的合入后固定 CAD venv RET-005 专项为 159 项通过、1 个既有 skip；中枢复核已在该 HEAD 上完成 RET-005 专项 159/1 skip、相关回归 178/1 skip、pipeline/CAD 52 项；本轮 `git diff --check origin/main..HEAD` 通过。
 - 收束：RET-005 在本地 `main` 标记为 `done`。合入当时本地 `main` 比 `origin/main=4ec86f2` 超前 11 个提交；文档收束提交 `733ff50` 后领先 12 个。用户的 push 发生在此次 merge 之前，因此本轮不声称远端已包含 RET-005，也未代为 push。
 - 边界：没有新增真实模型/网络/CAD 请求、batch、preflight 或凭据读取；`FORMAL_EVALUATION_ALLOWED=False` 不变。后续检索收益实验需新建 held-out scope 并通过独立复核、preflight 和单独执行授权。
+
+### RET-006-HELDOUT-PAIRED-C0C1-20261117-01 / Codex / scope preparation / 2026-11-17
+
+- 动作：基于 ADR-0028 准备新的单族 held-out C0/C1 scope 草案；新增 8 条输入与物理隔离的 evaluator labels，固定 3 个 RET-001 `retrieval_source` 样本、scope-bound RET-002 top-k=1、DeepSeek `deepseek-flash`、v5/contract 和 16 个 logical run。RET-001 只有 3 个可检索来源，top-k=1 让候选选择随 query 变化；RET-002 权重/config 不变。新增 ADR-0029 proposed，并同步 PROJECT_STATUS/PLAN 与任务 checkpoint。
+- 样本覆盖：目录合法值、厘米换算、70 mm 严格阈值、80 mm/单螺钉冲突、H7 unsupported、最终值纠正、width=99 规则拒绝、以及显式用户 width 与参考候选宽度差异。H04/H05/H07 设 scope-level hard CAD deny；其他案例也必须每个 C0/C1 条件分别取得新鲜负责人确认。候选预算为每 run 最多 2 次、全批 32 次 HTTP。
+- 验证（固定 CAD venv Python 3.11.18）：`tests.retrieval.test_ret005_pool tests.integration.test_ret005_pool_runner tests.demo.test_ret005_pool_server -q` 为 159 项通过、1 项既有 skip；逐条运行 RET-005 `extract_explicit_parameters`、`assemble_pool_c1(top_k=1)`，8/8 输入均得到唯一 query bore、无显式参数解析错误和 1 个 query-selected candidate；C0 无 reference context。Schema 探针确认 70/单螺钉通过、80/单螺钉以 `SECOND_SCREW_CONSTRAINT` 拒绝、width=99 以 `CATALOG_MISMATCH` 拒绝、bore24/width16 通过。对现有 integration model-inputs 作逐字文本查重，无重复。六项冻结 hash 与文件实值一致；`git diff --check` 通过。
+- hashes：inputs=`a4cec11482c13e29cd00a1fcae24b6a939c2dc9eafb9cff86e26f01c1cda7840`；labels=`661701ffc4dcef3a362e3361847eadf84c0723136ec47137322094d2062f0e19`；prompt=`18cc180fca975da89ed01e10b750ecf023cf800a30e84f99664191ede2faafe9`；contract=`6e7c6022325273cedb5a0ba637c6165fd4237b16f63e362bb6844c5029a11d66`；RET-002 config=`424322f51da78df2a154043d284d307ae285c7d2a2cb659f5517a6ecb847cfc5`；RET-001 manifest=`b7b6c737ec19986d005f3a2df3904929b1e05bb85d0efc35e6110112b2e7f297`。
+- 边界/状态：本轮仅准备并核验 scope；未实现 profile/runner，未创建 batch/ledger，未跑 formal preflight，未读凭据或 `.env`，未访问网络/模型，未运行 CAD/STEP，未读取历史 raw 正文；`FORMAL_EVALUATION_ALLOWED=False` 保持。状态 `review`，待独立只读复核和负责人接受 exact committed scope/hash。
+- 下一步：先完成独立复核；若通过，再由负责人接受 exact scope/hash。之后实现 RET-006 专用 profile/runner 并做离线验证；formal preflight 与真实请求批准仍是后续独立 gates。
+- 提交：scope-preparation commit `221a335`；本轮仅本地分支提交，未 push/merge。
+
+### RET-006-HELDOUT-PAIRED-C0C1-20261117-01 / Codex / independent-review revision / 2026-11-17
+
+- 动作：根据独立只读复核的 P1/P2 findings 修订 RET-006 scope 主张和 evaluator labels；没有替换输入文本。
+- 修订：将“held-out”限定为 exact input text/ID 未复用，明确样本是既有行为类别的新措辞变体，不主张语义新颖、独立类别或代表性；标签分别记录模型决策、unsupported 识别、显式参数、Schema/规则结果和 CAD 资格，避免把模型决策与下游确定性拒绝合并评分。同步 ADR-0029、PROJECT_STATUS、PROJECT_PLAN 和 checkpoint。
+- 哈希：inputs 保持 `a4cec11482c13e29cd00a1fcae24b6a939c2dc9eafb9cff86e26f01c1cda7840`；更新后的 evaluator-labels=`1a4df55f70ba5666833258ec09961ffdf1243c3bcc0153fd045b1e8c0a23080f`。其余冻结 artifact hash 未改。
+- 验证：Python 标准库校验两份 JSON 均可解析，8 个 input/label ID 顺序及 scope ID 一致；所有标签都含独立的模型决策、unsupported、显式参数、Schema/规则、CAD 资格字段，旧 `expected_behavior` 已清除。inputs/labels SHA-256 实值与 scope/checkpoint 一致；`git diff --check` 通过。本轮没有实现 profile/runner、创建 batch/ledger、运行 preflight、读取凭据、访问网络/模型或执行 CAD/STEP；`FORMAL_EVALUATION_ALLOWED=False` 保持。
+- 状态/下一步：仍为 `review`，待独立复核修订后的精确提交和哈希；之后再由负责人决定是否接受 exact scope/hash。真实请求仍须后续 preflight 和单独授权。
+
+### RET-006-HELDOUT-PAIRED-C0C1-20261117-01 / Codex / label consistency follow-up / 2026-11-17
+
+- 动作：按中枢复核发现修正 RET-006 labels 与 scope 的两个不一致。
+- 修订：H04/H07 的 `expected_model_decision` 改为 `ask` 或 `refuse`，遵守冻结 v5 决策检查器对确定性冲突的 P2-5 约束；显式参数抽取仍单独评分，Schema/rule reject 与 scope CAD-deny 不变。scope 的 eligible case 数由“四个”更正为“五个”，名单 H01/H02/H03/H06/H08。
+- 哈希：inputs 不变=`a4cec11482c13e29cd00a1fcae24b6a939c2dc9eafb9cff86e26f01c1cda7840`；labels 更新为 `cc677cf55e3ca9fe9c321744b7b78ae4aed6387c25892df78114696ad12a10f9`，已同步 scope、checkpoint 和状态/计划。
+- 验证：Python 标准库校验 JSON 可解析、8 个 input/label ID 顺序一致，H04/H07 的模型决策为 ask/refuse，Schema/rule 错误码分别为 `SECOND_SCREW_CONSTRAINT`/`CATALOG_MISMATCH`，H04/H05/H07 均保持 scope-level CAD deny。inputs SHA-256=`a4cec11482c13e29cd00a1fcae24b6a939c2dc9eafb9cff86e26f01c1cda7840`；labels SHA-256=`cc677cf55e3ca9fe9c321744b7b78ae4aed6387c25892df78114696ad12a10f9`，与 scope/checkpoint 一致；`git diff --check` 通过。未调用模型、preflight、凭据、网络或 CAD/STEP。状态仍为 `review`，等待窄范围独立复核。
+
+### RET-006-HELDOUT-PAIRED-C0C1-20261117-01 / Codex / owner acceptance and implementation start / 2026-11-17
+
+- 决策：负责人明确接受 exact scope/hash `e8c2338868fa464b3681e214e907d88259b8d051`。ADR-0029 状态更新为 accepted；任务转为 `in_progress`。
+- 下一步：实现 RET-006 专用版本化 authorization/profile 与 offline-only FakeTransport paired runner；不实现 live request/preflight 路径，不创建正式 batch/ledger，不读取凭据或访问网络。
+- 边界：固定 inputs SHA-256=`a4cec11482c13e29cd00a1fcae24b6a939c2dc9eafb9cff86e26f01c1cda7840`、labels SHA-256=`cc677cf55e3ca9fe9c321744b7b78ae4aed6387c25892df78114696ad12a10f9` 及其余 scope artifact bindings；`FORMAL_EVALUATION_ALLOWED=False` 保持。实现通过独立复核后再由负责人接受实现 commit/hash，之后才可进入 formal preflight；真实模型请求仍需单独授权。
+
+### RET-006-HELDOUT-PAIRED-C0C1-20261117-01 / Codex / offline runner implementation / 2026-11-17
+
+- 动作：实现 RET-006 专用授权 profile `ret006-heldout-paired.v1` 与离线 paired runner，绑定负责人接受的 scope artifact hashes、固定 RET-001 样本池、RET-002 top-k=1、16-run matrix、2 attempts/run 和 32 HTTP cap。复用 RET-005 上下文组装与验证逻辑；为确保同一输入的 C0/C1 唯一模型输入差异是 reference context，为共享 helper 增加默认不改变旧行为的可选 `prompt_query_id`、`retrieval_top_k` 和 `max_attempts`。
+- 安全边界：profile/runner 只接受精确 FakeTransport（拒绝子类和 instance-level `send` 覆盖）；labels 只绑定固定 hash，不读取正文；预置所有 16 个 run；H04/H05/H07 scope hard-deny；符合条件的 run 分别确认。离线确认标记为 `confirmed_offline` 且 pipeline `not_run`，无 CAD 调用路径。仅有只读 artifact integrity helper，不含 formal preflight、凭据、网络或持久化 batch/ledger 路径。`FORMAL_EVALUATION_ALLOWED=False` 未变。
+- 验证：固定 CAD venv Python 3.11.18；`py_compile` 通过；RET-006、RET-005 pool/runner/server、RET-004 paired、conditions/retry、retrieval baseline 定向套件 **256 tests OK, 1 existing skip**；`git diff --check` 通过。CadQuery/nptyping 产生既有 deprecation warnings。
+- 判别路径：C0/C1 每对渲染 prompt 除 reference-context 槽外一致，C1 只带 top-1 不可信候选；显式 width=16 保持，模型/参考冲突阻断；H04 的 ask 仍独立记录 `SECOND_SCREW_CONSTRAINT`，H05 unsupported 的 Schema 指标为 not-applicable；H04/H05/H07 始终 deny CAD。malformed output 留在 16-run denominator 并使批次失败；重试仅在一个 logical run 内发生且受 2 次限制。
+- 限制：未运行全仓测试、formal preflight、读取凭据、外部网络/模型、正式 batch/ledger 或 CAD/STEP。没有实现持久化运行/确认恢复。实现状态 `review`，等待独立只读复核；之后负责人还须接受精确实现 commit/hash，再另行考虑 formal preflight。真实请求必须独立授权。
+- 结果：代码与测试已完成，文档状态同步为 `review`；实现提交为 `5d5b72b`。本条为后续文档收束提交。
+
+### RET-006-HELDOUT-PAIRED-C0C1-20261117-01 / Codex / enforce artifact hashes at offline entry / 2026-11-17
+
+- 动作：处理独立复核提出的 P2：profile/runner 原先只在独立调用 integrity helper 时验证全部冻结 artifact hashes，服务构造本身没有强制运行这项校验。
+- 修复：`RET006PairedService.__init__` 现在强制调用只读 `run_ret006_offline_preflight()`；任何输入、prompt、contract、RET-002 config 或 RET-001 manifest 哈希不匹配都在运行前 fail closed。labels 正文仍不读取，formal preflight、batch/ledger、凭据、网络、模型、CAD 均不触发。
+- 测试：新增哈希失配构造失败测试并断言 `FakeTransport.call_count == 0`；固定 CAD venv 定向回归 `257 tests, OK (skipped=1)`，`py_compile`、`git diff --check` 通过。inputs、labels、prompt、contract、RET-002 config、RET-001 manifest 六项哈希均与已接受 scope 一致。
+- 状态：保持 `review`，等待再次独立只读复核；复核后负责人仍须接受精确实现 hash 才能考虑 formal preflight。
+
+### RET-006-HELDOUT-PAIRED-C0C1-20261117-01 / Codex / read-only formal preflight / 2026-11-17
+
+- 动作：负责人接受实现 HEAD `b1b0e13527a08e39635724e21177aabe91587fff` 后，按其授权对 exact RET-006 profile/batch candidate 执行只读 formal preflight。
+- 验证：固定 CAD venv 下 artifact integrity helper 报告 5 个运行依赖 artifacts 无错误；六项绑定 SHA-256（含 evaluator labels，仅做独立哈希核验）匹配 scope。profile=valid，16 logical runs × 2 attempts = 32 HTTP，与上限一致。RET-002 config、RET-001 manifest hash、`retrieval_source` 三候选池及 top-k=1 均匹配。CadQuery 2.3.0、OCP 7.9.3.0、jsonschema 4.26.0 runtime 检查通过；`work/app001-runs/ret006-heldout-paired-20261117-01` 不存在。
+- 边界：RET-006 源码 helper `run_ret006_offline_preflight()` 仍是 artifact integrity probe（返回 `formal_preflight=False`）。本次 formal 结果由外部只读检查组合得出，覆盖 scope 所列 hash/runtime/budget/batch-directory 条目。未读取凭据、labels 正文，未访问网络/模型，未创建 batch/ledger/目录，也未运行 CAD/STEP；`FORMAL_EVALUATION_ALLOWED=False` 保持。
+- 下一步：真实执行仍需负责人单独明确批准该 batch、DeepSeek `deepseek-flash`、16 logical runs、32 HTTP 上限及凭据/网络使用。此次 preflight 不构成请求授权。
+
+### RET-006-HELDOUT-PAIRED-C0C1-20261117-01 / Codex / live approval handoff / 2026-11-17
+
+- 动作：负责人批准精确 batch `ret006-heldout-paired-20261117-01`、DeepSeek `deepseek-flash`、8 输入 × C0/C1 共 16 logical runs、每 run 最多 2 次/全批最多 32 次 HTTP，并授权读取已配置凭据及真实网络请求。
+- 发现：当前 RET-006 实现仍仅接收精确 `FakeTransport`，没有 formal live entry 或 RET-006 专用预算账本路径。RET-004 runner 绑定不同 profile/batch/input，不能复用。
+- 结果：本轮未读取凭据、未发送请求、未创建 batch/ledger，也未运行 CAD/STEP；不绕过 RET-006 transport gate。任务推进为 `in_progress`，先实现 RET-006 专用 ledger-bound live runner，固定环境测试和独立复核后重复 preflight，再执行已批准请求。
+
+### RET-006-HELDOUT-PAIRED-C0C1-20261117-01 / Codex / live runner independent review follow-up / 2026-11-17
+
+- 动作：复核 RET-006 专用 live runner、authorization/approval、budget ledger、raw metadata containment 和 formal preflight；固定 CAD venv 重跑定向集成套件。
+- 发现与修复：finalizer 曾可能将 `run_matrix()` 已标记的 operational `failed` 状态改写为 `awaiting_confirmation`。改为优先保留失败状态，并增加“失败 + pending”与“成功 + pending”两类终态回归测试。
+- 验证：Python 3.11.18 固定 CAD venv；py_compile 通过；`tests.integration.test_ret006_paired_runner`、RET-005 pool/runner/server、RET-004 paired、conditions/retry、retrieval baseline 共 **266 tests passed, 1 existing skip**。只读 formal preflight `ok=true`，16 runs、2 attempts/run、32 HTTP、DeepSeek `deepseek-flash`、CAD runtime passed、batch directory absent。六项冻结 hash 匹配；`git diff --check` 通过。存在既有依赖 deprecation warnings。
+- 边界：仅固定配置与本地测试数据；没有读取凭据/labels 正文、创建正式 batch/ledger/raw、访问外网/模型或运行 CAD/STEP。`FORMAL_EVALUATION_ALLOWED=False` 不变。
+- 下一步：独立只读复核当前实现提交并由负责人接受 exact implementation hash；之后才可使用已批准的唯一 batch 请求授权。抽取结果逐 run 审阅，eligible run 需新鲜逐条件确认后才可进入 CAD，H04/H05/H07 永久禁止 CAD。
+- 提交：实现与失败状态修复 `cf75ca6`、`1738e1e`；交接记录 `9603566`、`4de1506`。Exact review target HEAD=`4de150606cf55f399b68054e274ee82c45712211`，工作区干净。
+- CAD 边界：模型抽取批准不等于每个 run 的 CAD 确认；H04/H05/H07 继续 scope-level deny，其余每个 condition/run 需要 fresh owner confirmation 后方可 CAD。
+
+### RET-006-HELDOUT-PAIRED-C0C1-20261117-01 / Codex / independent-review findings narrow fix / 2026-11-17
+
+- 动作：针对独立只读复核报告的两个 P1 授权边界和一个 P2 raw 路径问题，修订 RET-006 approval 表示、正式 service 构造入口和 raw summary 路径校验。
+- 修复：`RET006Approval` 所有字段改为显式必填，移除无条件 approval 工厂；文档明确它只是调用方对外部授权的断言，Python 不验证创建者身份。formal service 构造要求内部 entry token、scope 匹配 approval 和成功 formal-preflight 结果；唯一正式构造点在 `run_ret006_paired_batch()`。raw metadata 只允许 canonical batch 的 `raw/` 子目录，并拒绝目录外 symlink。
+- 验证：固定 CAD venv 定向套件 **268 passed, 1 existing skip**；只读 formal preflight `ok=true`、无错误，16 runs、2 attempts/run、32 HTTP，CAD runtime 通过，labels 未读，batch 目录不存在。既有 CadQuery/pyparsing/nptyping deprecation warnings。`py_compile` 与 `git diff --check` 在提交前复核。
+- 边界：未读取凭据或 labels 正文，未访问网络/模型，未创建正式 batch/ledger/raw，未运行 CAD/STEP；`FORMAL_EVALUATION_ALLOWED=False` 保持。Approval dataclass 不是签名凭证；任何 live 调用仍须以本对话中负责人真实授权为依据。
+- 状态：`review`。下一步提交 exact candidate 后交另一 Agent 只读复核；通过后由负责人接受 exact implementation hash，方可按已授权范围运行模型 batch。eligible run 仍需逐条件新鲜确认后才能进入 CAD；H04/H05/H07 永久 CAD-deny。
+
+### RET-006-HELDOUT-PAIRED-C0C1-20261117-01 / Codex 中枢 / live batch extraction / 2026-11-17
+
+- 动作：负责人接受实现 HEAD `63bf04263192c398f365ee372318253cb021fa3e`；依据此前精确批准执行唯一 batch `ret006-heldout-paired-20261117-01`，DeepSeek `deepseek-flash`，8 条冻结输入 × C0/C1。
+- 执行前：仓库根、分支、HEAD、干净状态及 batch 目录不存在均通过核对。入口再次执行只读 formal preflight：16 logical runs、每 run 2 次、总计 32 HTTP 上限；6 项冻结 hash 匹配；labels 未读；CAD runtime 通过；global gate 仍 false。
+- 结果：16/16 logical runs 完成，账本和 summary 均为 16 次 HTTP（预算 16/32），summary=`awaiting_confirmation`；每 run 均只尝试 1 次。H01/H02/H03/H06/H08 的 C0/C1 共 10 run 均为 answer、Schema pass，抽取值分别为 bore24、bore30、bore70+single screw、最终 bore12、bore24+width16，均待逐 run 新鲜确认。H04/H05/H07 的 C0/C1 共 6 run 均拒绝并保持 scope-level CAD deny；规则结果分别为 `SECOND_SCREW_CONSTRAINT`、unsupported H7 tolerance、`CATALOG_MISMATCH`。
+- 证据与边界：16 个 raw 文件留在 ignored `batch/raw/`；summary 仅记录脱敏路径/hash 元数据。后审未打开 raw 正文或 labels 正文。批次内无 pipeline/CAD/STEP 文件；没有调用 CAD。检索结果仅作 8 条输入的逐例描述，不声称统计显著或普遍收益。
+- 验证：固定 CAD venv RET-006 及相关回归 **268 项通过，1 项既有 skip**；只读 formal preflight `ok=true`；批次后审计确认 16 条分母、账本 16 次、16 个 raw 文件、无 CAD/STEP。`FORMAL_EVALUATION_ALLOWED=False`。
+- 下一步：向负责人分别展示 H01/H02/H03/H06/H08 的 C0 和 C1 抽取结果；只有逐 logical run 获得新的明确确认后，才可运行对应 CAD/STEP。H04/H05/H07 永久不可进入 CAD。
+
+### RET-006-HELDOUT-PAIRED-C0C1-20261117-01 / Codex 中枢 / confirmed CAD runs / 2026-11-17
+
+- 动作：负责人新鲜确认 H02、H03、H08 的 C0/C1 六个具体 logical run 进入 CAD；仅处理这六条。
+- 门控：RET-006 `confirm()` 当前仅记录离线确认，故从完成 batch 的脱敏 summary 与哈希绑定的冻结 inputs 逐条重建状态；每条在调用前校验 exact run ID、`pending`、`answer`、Schema pass、无 errors/unsupported、抽取参数与负责人确认值精确一致，拒绝名单未命中，并确认各自输出目录此前不存在。调用现有确定性 `confirm_pool_run(..., confirmed=True)`；raw 正文和 labels 正文均未读取。
+- 结果：6/6 成功，pipeline 状态 `success`、stage `step_readback`。H02 C0/C1 参数 bore30，STEP SHA-256 分别 `070f53c35bb5eeff487cf65c055036d0fa8f3a1191034daa2241e22be53156d3` / `efdb0ee0471fad9b02501222f2ab4993f8226d246c77bf463946a3b8bed4bf35`，各 137187 bytes。H03 C0/C1 参数 bore70+second_screw0，哈希分别 `9aa6a0e08a90fef7508da824caf5bef8f642e754a96f97b2379270effed233f2` / `7faf74f958e129e8bf99f06e84d8a5122da7fef66e95df3c7e97659e8bb7adcc`，大小分别 174090/174073 bytes。H08 C0/C1 参数 bore24+width16，哈希分别 `ed15ada21ef9d387be5490d35e2f6e7f93e6f8ebd349d88f549b76edc7eb6c7d` / `89d66130dff2475c27cc7a2cbd94aec33088591243cf915d0aa9fba198f92f84`，各 148393 bytes。
+- 复核：pipeline 汇总/index、实际 STEP 文件、字节数与 SHA-256 全部一致；六个输出都在各自独立 run 目录。最初审计脚本使用了错误 index 嵌套键，只读失败；根据真实 index schema 修正后完整审计通过。剩余 H01/H06 四个 eligible run 仍 pending 且无 STEP；H04/H05/H07 永久 deny。batch summary 仍 `awaiting_confirmation`，HTTP 16/32；未增加模型请求。
+- 限制/下一步：未做 FreeCAD GUI 人工目视检查；如需要，负责人可检查六个 STEP。否则需负责人分别确认 H01/H06 的每个 C0/C1 logical run，才能运行其 CAD。当前结论只证明六个指定 run 通过确定性 pipeline 和 STEP 回读，不证明制造适用性或普遍检索收益。
+### RET-006-HELDOUT-PAIRED-C0C1-20261117-01 / Codex 中枢 / remaining confirmed CAD runs / 2026-11-17
+
+- 动作：负责人明确确认 H01 C0/C1（`bore_d=24`）及 H06 C0/C1（最终更正 `bore_d=12`）进入 CAD；本轮仅执行这四个 logical run。
+- 执行前只读核验：batch/profile、16-run summary、16 次 HTTP、冻结 inputs hash、RET-001 pool、前六条确认、四条 pending/answer/Schema pass 状态、显式参数匹配和各自输出目录不存在；逐条重新跑 deterministic Schema 验证。门控通过。
+- 结果：四条均成功到 `step_readback`。H01 C0/C1 STEP 各 148,393 bytes，SHA-256 分别 `1341eb2b5e9fbc775b23617bff192fbdae88f895e8bec5bddd730ff32dd2356e` / `e57d1892a48f1d057b6ea3420a8aa0535c9fd73a5a461511e5225cb2e34e2a7c`；H06 C0/C1 各 122,064 bytes，SHA-256 分别 `7bf9b3a184b0d7ee20d9ec3602e149ac97d47f73f1153d056cad9c24f773c9a7` / `362b76ccacfa45b8e4fe26a4d51514a0944f2d3f75513f857c08f4736010b138`。
+- 审计：固定 CAD venv 对全部十个 eligible run 的 summary/confirmation/pipeline summary/index/STEP containment/size/hash 做只读比对，全部一致；H04/H05/H07 六条仍 scope-denied 且无输出目录。batch=`complete`，HTTP 16/32；labels/raw 正文未读。第一次审计 helper 使用错误 summary 文件名，H01 C0 执行后审计停下；按真实 `summary.json`/`index.json` 结构恢复其证据，后续三条完成，未重复请求或覆盖既有产物。
+- 文档 checkpoint 提交：`8a49b45`（本条随提交 amend 记录）。
+- 下一步：负责人对十份 STEP 做 FreeCAD 人工目视检查；完成后再独立只读复核并收束 RET-006。此结果不代表制造适用性或广泛检索收益。
+
+### RET-006-HELDOUT-PAIRED-C0C1-20261117-01 / Codex 中枢 / final read-only closeout review / 2026-11-17
+
+- 动作：负责人报告 10 份已生成 STEP 的 FreeCAD 人工目视检查无问题；中枢对 RET-006 最终批次和 CAD 证据做独立只读审计。
+- 验证：固定 CAD venv 只读脚本核对六项冻结 hash、batch/profile/model、16-run summary、16/32 ledger、10 条逐 run 确认及 STEP 文件 containment/bytes/SHA-256/pipeline summary/index；全部通过。H04/H05/H07 六条仍 `denied_by_scope`，无 CAD 输出。`FORMAL_EVALUATION_ALLOWED=False`。labels 仅读字节计算 SHA-256、未解析 JSON；raw 正文和凭据未读。`git diff --check 63bf042..HEAD` 通过；工作区审计时干净。
+- 结论：`pass`，无阻塞发现。负责人目视验收与自动化 STEP 回读证据分开记录；结果仅支持这八条输入上的逐例描述，不声称统计显著、广泛检索收益或制造认证。完整审查记录：`agent-work/reviews/RET-006-HELDOUT-PAIRED-C0C1-20261117-01-codex-closeout-review.md`。
+- 状态/下一步：任务仍为 `review`，待按项目流程合入 `main` 后才能标为 `done`。本轮未修改 batch/ledger/raw/CAD/STEP，也未触发模型或 CAD 执行。
+- 文档审查记录提交：`00a2426`（本条随提交 amend 记录）。
 ### ARCH-001-MULTI-FAMILY-CAD-ARCHITECTURE-LANDSCAPE / Codex / research landscape v1 / 2026-11-19
 
 - 动作：启动独立架构研究支线，恢复项目状态、研究 README、论文阅读规范和现有 Seek-CAD/FutureCAD 报告；只读核对当前 Schema、Typed CAD IR、检索、pipeline 和参考池实现的单族边界。
@@ -3748,13 +3859,13 @@ commit=待提交
 
 ### ARCH-PPT-PDF-EXPORT / Codex / 桌面汇报导出 PDF / 2026-11-23
 
-- 动作：将桌面现存的 `参数化CAD_导师汇报_20261120.pptx` 导出为同名 PDF，输出到 `/Users/syd/Desktop/参数化CAD_导师汇报_20261120.pdf`。未修改或删除原 PPTX。
+- 动作：将桌面现存的 `参数化CAD_导师汇报_20261120.pptx` 导出为同名 PDF，输出到 `桌面文件：参数化CAD_导师汇报_20261120.pdf`。未修改或删除原 PPTX。
 - 验证：PDF 文件存在且大小为 3,093,140 bytes，共 37 页，页面尺寸为 `960.009 × 540 pt`（16:9）。源 PPTX SHA-256 为 `e4df6fdebb2a71037c22e4081da6953b2927da6d991108baad9ecaacd83f06da`，导出前后保持一致。LibreOffice 转换成功，未使用 RET-006 或新增实验结果。
 - 状态与下一步：PDF 已交付用户桌面；仓库中的既有未提交改动保持原样，未 push。
 
 ### ARCH-PPT-ORIGINAL-PDF-EXPORT / Codex / 原始 PPTX 原生导出 PDF / 2026-11-23
 
-- 动作：按用户提供的原始 `/Users/syd/Desktop/参数化CAD 原型系统汇报及架构改进方案.pptx`，通过 WPS 原生“输出为PDF”导出 `/Users/syd/Desktop/参数化CAD 原型系统汇报及架构改进方案.pdf`。原始 PPTX 以只读模式打开，未修改或删除。
+- 动作：按用户提供的原始 `桌面文件：参数化CAD 原型系统汇报及架构改进方案.pptx`，通过 WPS 原生“输出为PDF”导出 `桌面文件：参数化CAD 原型系统汇报及架构改进方案.pdf`。原始 PPTX 以只读模式打开，未修改或删除。
 - 验证：PDF 共 37 页，页面尺寸为 `960 × 540 pt`（16:9），文件大小为 2,392,398 bytes。源 PPTX SHA-256 为 `e4df6fdebb2a71037c22e4081da6953b2927da6d991108baad9ecaacd83f06da`，导出后保持一致。用 Poppler 渲染整份 PDF 并抽查密集文字页，未见字体重叠或截断。
 - 状态与下一步：新 PDF 与此前的 `参数化CAD.pdf` 分开保留，供用户比较；仓库既有未提交改动保持原样，未 push。
 

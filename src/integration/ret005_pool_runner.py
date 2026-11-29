@@ -116,6 +116,7 @@ class PoolRunState:
     ir_index: dict[str, Any] | None = None
     # LLM metadata
     llm_meta: dict[str, Any] = field(default_factory=dict)
+    raw_retention_meta: dict[str, Any] | None = None
     request_text: str = ""
     prompt_version: str = PROMPT_VERSION
     contract_version: str = CONTRACT_VERSION
@@ -147,6 +148,7 @@ class PoolRunState:
             "step_path": self.step_path,
             "ir_index": self.ir_index,
             "llm_meta": self.llm_meta,
+            "raw_retention_meta": self.raw_retention_meta,
             "request_text": self.request_text,
             "prompt_version": self.prompt_version,
             "contract_version": self.contract_version,
@@ -220,6 +222,10 @@ def _run_extraction(
     transport: Any,
     prompt: Any,
     repo_root: Path | None = None,
+    retrieval_top_k: int = 3,
+    max_attempts: int = 3,
+    prompt_query_id: str | None = None,
+    raw_retention_policy: Any | None = None,
 ) -> PoolRunState:
     """Run extraction for one (request, condition) pair using the provided transport.
 
@@ -249,6 +255,7 @@ def _run_extraction(
     from schema.set_screw_shaft_collar import validate_parameters
 
     now = _utc_now_iso()
+    visible_query_id = prompt_query_id or run_id
 
     # --- Build pool and assemble context ---
     pool: ReferencePool | None = None
@@ -267,8 +274,8 @@ def _run_extraction(
             assembled_error = f"POOL_LOAD_ERROR: {exc.code}: {exc.message}"
             assembled_error_code = exc.code
         if pool is not None:
-            case = ProjectedCase(run_id, request_text, None, ("bore_d",))
-            assembled = assemble_pool_c1(case, pool)
+            case = ProjectedCase(visible_query_id, request_text, None, ("bore_d",))
+            assembled = assemble_pool_c1(case, pool, top_k=retrieval_top_k)
             if assembled.blocked_reason:
                 assembled_error = assembled.blocked_reason
                 assembled_error_code = assembled.error_code or "POOL_C1_BLOCKED"
@@ -288,7 +295,7 @@ def _run_extraction(
                 if _vr.ok and _vr.normalized is not None:
                     try:
                         _pr = pool.query(parameters=_vr.normalized,
-                                          top_k=min(3, pool.candidate_count))
+                                          top_k=min(retrieval_top_k, pool.candidate_count))
                         pool_query_results = _safe_query_results_for_state(
                             _pr.get("results", [])
                         )
@@ -296,7 +303,7 @@ def _run_extraction(
                         pool_query_results = []
     else:
         # C0: no pool context
-        case = ProjectedCase(run_id, request_text, None, ("bore_d",))
+        case = ProjectedCase(visible_query_id, request_text, None, ("bore_d",))
         assembled = assemble_pool_c0(case)
         # C0 is always unblocked
 
@@ -321,7 +328,7 @@ def _run_extraction(
 
     # --- Render prompt ---
     rendered_user = prompt.user_template.format(
-        query_id=run_id,
+        query_id=visible_query_id,
         natural_language_input=request_text,
         reference_context_or_null=reference_context if reference_context else "null",
     )
@@ -341,8 +348,11 @@ def _run_extraction(
     }
 
     # --- Send via transport (with retry) ---
+    raw_meta = None
     try:
-        response, attempts, elapsed_ms = send_with_retry(transport, request)
+        response, attempts, elapsed_ms = send_with_retry(
+            transport, request, max_attempts=max_attempts
+        )
     except Exception as exc:
         return PoolRunState(
             run_id=run_id,
@@ -363,6 +373,8 @@ def _run_extraction(
         )
 
     if response is None:
+        diagnostic_meta = next((item.diagnostic_retention for item in reversed(attempts)
+                                 if item.diagnostic_retention), None)
         return PoolRunState(
             run_id=run_id,
             condition_id=condition_id,
@@ -379,11 +391,16 @@ def _run_extraction(
                      "message": "transport returned no response after retries"}],
             pool_sample_ids=list(pool_sample_ids),
             llm_meta=llm_meta,
+            raw_retention_meta=diagnostic_meta,
             request_text=request_text,
         )
 
     llm_meta["attempt_count"] = len(attempts)
     llm_meta["total_elapsed_ms"] = elapsed_ms
+    if raw_retention_policy is not None:
+        from llm.adapter import _retain_response
+        raw_meta = _retain_response(response.body, run_id, visible_query_id,
+                                    raw_retention_policy)
 
     # --- Parse response ---
     parse_result = parse_response(response.body)
@@ -407,6 +424,7 @@ def _run_extraction(
             candidate_source_ids=list(candidate_source_ids),
             bore_d_used_for_query=bore_d_used,
             llm_meta=llm_meta,
+            raw_retention_meta=raw_meta,
             request_text=request_text,
         )
 
@@ -432,7 +450,7 @@ def _run_extraction(
             reference_context_sha256=reference_context_sha256,
             candidate_source_ids=list(candidate_source_ids),
             bore_d_used_for_query=bore_d_used,
-            llm_meta=llm_meta, request_text=request_text,
+            llm_meta=llm_meta, raw_retention_meta=raw_meta, request_text=request_text,
         )
 
     if decision == "refuse":
@@ -449,7 +467,7 @@ def _run_extraction(
             reference_context_sha256=reference_context_sha256,
             candidate_source_ids=list(candidate_source_ids),
             bore_d_used_for_query=bore_d_used,
-            llm_meta=llm_meta, request_text=request_text,
+            llm_meta=llm_meta, raw_retention_meta=raw_meta, request_text=request_text,
         )
 
     if missing_fields:
@@ -466,7 +484,7 @@ def _run_extraction(
             reference_context_sha256=reference_context_sha256,
             candidate_source_ids=list(candidate_source_ids),
             bore_d_used_for_query=bore_d_used,
-            llm_meta=llm_meta, request_text=request_text,
+            llm_meta=llm_meta, raw_retention_meta=raw_meta, request_text=request_text,
         )
 
     if unsupported:
@@ -483,7 +501,7 @@ def _run_extraction(
             reference_context_sha256=reference_context_sha256,
             candidate_source_ids=list(candidate_source_ids),
             bore_d_used_for_query=bore_d_used,
-            llm_meta=llm_meta, request_text=request_text,
+            llm_meta=llm_meta, raw_retention_meta=raw_meta, request_text=request_text,
         )
 
     # --- User parameter priority check (before Schema/CAD) ---
@@ -514,7 +532,7 @@ def _run_extraction(
             reference_context_sha256=reference_context_sha256,
             candidate_source_ids=list(candidate_source_ids),
             bore_d_used_for_query=bore_d_used,
-            llm_meta=llm_meta, request_text=request_text,
+            llm_meta=llm_meta, raw_retention_meta=raw_meta, request_text=request_text,
         )
     explicit_params = explicit_result.values
     param_conflicts = check_user_param_priority(explicit_params, extracted)
@@ -538,7 +556,7 @@ def _run_extraction(
             reference_context_sha256=reference_context_sha256,
             candidate_source_ids=list(candidate_source_ids),
             bore_d_used_for_query=bore_d_used,
-            llm_meta=llm_meta, request_text=request_text,
+            llm_meta=llm_meta, raw_retention_meta=raw_meta, request_text=request_text,
         )
 
     # --- Schema preflight (no CAD) ---
@@ -559,7 +577,7 @@ def _run_extraction(
             reference_context_sha256=reference_context_sha256,
             candidate_source_ids=list(candidate_source_ids),
             bore_d_used_for_query=bore_d_used,
-            llm_meta=llm_meta, request_text=request_text,
+            llm_meta=llm_meta, raw_retention_meta=raw_meta, request_text=request_text,
         )
 
     schema_result = validate_parameters(projection.projected_payload)
@@ -577,7 +595,7 @@ def _run_extraction(
             reference_context_sha256=reference_context_sha256,
             candidate_source_ids=list(candidate_source_ids),
             bore_d_used_for_query=bore_d_used,
-            llm_meta=llm_meta, request_text=request_text,
+            llm_meta=llm_meta, raw_retention_meta=raw_meta, request_text=request_text,
         )
 
     # All gates pass: needs_confirmation.  CAD is NOT called here.
@@ -594,7 +612,7 @@ def _run_extraction(
         candidate_source_ids=list(candidate_source_ids),
         bore_d_used_for_query=bore_d_used,
         pool_query_results=pool_query_results,
-        llm_meta=llm_meta, request_text=request_text,
+        llm_meta=llm_meta, raw_retention_meta=raw_meta, request_text=request_text,
     )
 
 
