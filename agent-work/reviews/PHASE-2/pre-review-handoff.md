@@ -56,4 +56,6 @@ git diff --check eaf077a HEAD
 
 ## 二次独立复核交接点
 
-定向修订全量复跑后，以候选 commit `7f502ac` 交回负责人派发二次只读复核。复核返回前，不出具最终阶段初验报告，不宣称共享契约 v1 冻结。复核重点为 `UNREACHABLE_BINDING`、`PATCH_LOCKED_TARGET`、同一 `profile.circle.v1` 送入两个 `solid.extrude.v1` 并将两个结果都送入 `boolean.cut.v1`，以及只读工作区中的完整测试发现。
+候选 `03ca754b684a9740db6830a95ad72bfd0a3e5865` 的二次独立复核结论为 `BLOCK`，回执原样归档于 `independent-review-second-block.md`。该回执发现死分支 `supports + locked` 可通过校验。本次定向微修将所有绑定角色的可达性约束统一为 `UNREACHABLE_BINDING`，覆盖 `supports + locked` 和 `supports + editable`，并保留合法可达 `supports` 的回归断言。
+
+最新候选以本交接单所在提交为准，可通过 `git rev-parse HEAD` 读取精确哈希。负责人派发增量只读复核后，复核返回前不出具最终阶段初验报告，不宣称共享契约 v1 冻结。复核重点为所有绑定角色均在构造前拒绝死分支、`supports` 合法可达用例通过、`PATCH_LOCKED_TARGET`、共享截面双消费者布尔差、只读工作区完整测试发现、GOPR、轴环等价性与旧轨 301 项兼容回归。

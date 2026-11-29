@@ -148,6 +148,8 @@ def validate_graph(graph: Graph) -> ValidatedGraph:
                  and _identifier(binding.requirement_id) and binding.requirement_id in requirements
                  and _identifier(binding.node_id) and binding.node_id in nodes,
                  "DANGLING_BINDING", "Binding must name a requirement and node.")
+        _require(binding.node_id in reachable, "UNREACHABLE_BINDING",
+                 "A binding must target a node reachable upstream of graph.result.", binding.node_id)
         kind, _, target = binding.target_ref.partition(":")
         node = nodes[binding.node_id]
         target_valid = (
@@ -160,9 +162,6 @@ def validate_graph(graph: Graph) -> ValidatedGraph:
                  and binding.role in ("realizes", "supports") and binding.mutability in ("locked", "editable")
                  and (binding.mutability == "locked" or (kind == "parameter" and binding.role == "realizes")),
                  "INVALID_BINDING", "Binding target, check, role or mutability is invalid.", node.id)
-        if binding.role == "realizes":
-            _require(binding.node_id in reachable, "UNREACHABLE_BINDING",
-                     "A realizing binding must target a node reachable upstream of graph.result.", node.id)
         keys.add(key)
         by_requirement[binding.requirement_id].append(binding)
         by_node[binding.node_id].append(binding)

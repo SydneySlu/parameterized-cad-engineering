@@ -97,6 +97,32 @@ class ContractTests(unittest.TestCase):
         )
         self.assert_rejected_before_build(graph, "UNREACHABLE_BINDING")
 
+    def test_supporting_binding_must_be_upstream_regardless_of_mutability(self):
+        graph = fixture()
+        orphan = Node("orphan", "profile.circle.v1", parameters={"radius": Quantity(1, "mm")})
+        length = graph.requirements[0]
+        for mutability in ("locked", "editable"):
+            orphan_binding = Binding(length.id, orphan.id, "parameter:radius", "supports",
+                                     length.check_id, mutability)
+            with self.subTest(mutability=mutability):
+                invalid = replace(
+                    graph,
+                    nodes=graph.nodes + (orphan,),
+                    bindings=graph.bindings + (orphan_binding,),
+                )
+                self.assert_rejected_before_build(invalid, "UNREACHABLE_BINDING")
+
+    def test_reachable_supporting_binding_is_indexed_and_stays_locked(self):
+        graph = fixture()
+        length = graph.requirements[0]
+        support = Binding(length.id, "section", "parameter:radius", "supports", length.check_id)
+        checked = validate_graph(replace(graph, bindings=graph.bindings + (support,)))
+        self.assertIn(support, checked.by_requirement[length.id])
+        self.assertEqual(checked.by_node["section"], (support,))
+
+        editable = replace(support, mutability="editable")
+        self.assert_rejected_before_build(replace(graph, bindings=graph.bindings + (editable,)), "INVALID_BINDING")
+
     def test_absent_duplicate_and_inconsistent_bindings_fail_closed(self):
         graph = fixture()
         first, second, third = graph.bindings
