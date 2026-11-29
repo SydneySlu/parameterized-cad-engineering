@@ -1,0 +1,123 @@
+"""Focused contract, requirement binding and mutation guard tests."""
+
+from dataclasses import replace
+import json
+from pathlib import Path
+import unittest
+from unittest.mock import patch
+
+from jsonschema import Draft202012Validator
+
+from cadv2 import (
+    Binding, ContractError, Feature, Graph, Node, OPERATIONS, Quantity, Ref, Requirement,
+    apply_patch, execute, graph_json, graph_sha256, parse_graph, validate_graph,
+)
+from cadv2.backend import KERNELS
+from cadv2.packs.shaft_collar import RuleRejection, build_graph
+
+
+def fixture() -> Graph:
+    profile = Node("section", "profile.circle.v1", parameters={"radius": Quantity(3, "mm")})
+    body = Node("section-body", "solid.extrude.v1", {"profile": Ref(profile.id)}, {"distance": Quantity(10, "mm")})
+    placed = Node("place", "shape.transform.v1", {"shape": Ref(body.id)}, {"angle": Quantity(0, "deg")})
+    length = Requirement("length", "fixture.length", 10, "mm", 0.01, "measure.length.v1")
+    angle = Requirement("angle", "fixture.angle", 0, "deg", 0.1, "measure.angle.v1")
+    bindings = (
+        Binding(length.id, body.id, "parameter:distance", "realizes", length.check_id, "editable"),
+        Binding(length.id, placed.id, "feature:stock", "supports", length.check_id),
+        Binding(angle.id, placed.id, "parameter:angle", "realizes", angle.check_id, "editable"),
+    )
+    return Graph("synthetic", (placed, body, profile), Ref(placed.id), (length, angle), bindings,
+                 (Feature("stock", "root", Ref(placed.id)),), {"fixture": "contract.v1"})
+
+
+class ContractTests(unittest.TestCase):
+    def assert_rejected_before_build(self, graph, code):
+        with patch("cadv2.executor._build") as build:
+            with self.assertRaises(ContractError) as error:
+                execute(graph, output_dir="work/stage2/contract-rejected")
+        self.assertEqual(error.exception.code, code)
+        build.assert_not_called()
+
+    def test_json_roundtrip_tracks_checked_bindings_and_dependencies(self):
+        graph = fixture()
+        parsed = parse_graph(graph_json(graph))
+        self.assertEqual(graph, parsed)
+        self.assertEqual(graph_sha256(graph), graph_sha256(parsed))
+        checked = validate_graph(parsed)
+        self.assertEqual(checked.order, ("section", "section-body", "place"))
+        self.assertEqual(checked.dependencies["place"], ("section-body",))
+        self.assertEqual(checked.by_requirement["length"], graph.bindings[:2])
+        self.assertEqual(checked.by_node["place"], graph.bindings[1:])
+        self.assertEqual(OPERATIONS.keys(), KERNELS.keys())
+
+    def test_json_schema_covers_registry_without_accepting_supplementary_fields(self):
+        schema_path = Path("agent-work/typed-cad-ir/PHASE-2/operation-graph-v1.schema.json")
+        schema = json.loads(schema_path.read_text(encoding="utf-8"))
+        Draft202012Validator.check_schema(schema)
+        self.assertEqual(set(schema["$defs"]["node"]["properties"]["operation"]["enum"]), set(OPERATIONS))
+        for raw in ('{"version":"x","version":"y"}', '{"extra":true}'):
+            with self.subTest(raw=raw), self.assertRaises(ContractError):
+                parse_graph(raw)
+
+    def test_bad_operation_unit_and_port_are_rejected_before_build(self):
+        placed, body, profile = fixture().nodes
+        variations = (
+            (replace(profile, operation="python.exec"), "UNKNOWN_OPERATION"),
+            (replace(profile, parameters={"radius": Quantity(3, "deg")}), "UNIT_MISMATCH"),
+            (replace(body, inputs={"profile": Ref(profile.id, "unregistered")}), "UNKNOWN_PORT"),
+            (replace(body, inputs={"profile": Ref(placed.id)}), "PORT_TYPE_MISMATCH"),
+        )
+        for node, code in variations:
+            graph = fixture()
+            nodes = tuple(node if other.id == node.id else other for other in graph.nodes)
+            with self.subTest(code=code):
+                self.assert_rejected_before_build(replace(graph, nodes=nodes), code)
+
+    def test_cycle_is_rejected_before_build(self):
+        graph = fixture()
+        placed, body, profile = graph.nodes
+        cyclic = replace(placed, inputs={"shape": Ref(placed.id)})
+        self.assert_rejected_before_build(replace(graph, nodes=(cyclic, body, profile)), "DEPENDENCY_CYCLE")
+
+    def test_absent_duplicate_and_inconsistent_bindings_fail_closed(self):
+        graph = fixture()
+        first, second, third = graph.bindings
+        variations = (
+            ((replace(first, requirement_id="unknown"), second, third), "DANGLING_BINDING"),
+            ((replace(first, check_id="catalog"), second, third), "INVALID_BINDING"),
+            ((replace(first, target_ref="parameter:diameter"), second, third), "INVALID_BINDING"),
+            ((first, second, third, first), "INVALID_BINDING"),
+            ((second, third), "UNBOUND_REQUIREMENT"),
+        )
+        for bindings, code in variations:
+            with self.subTest(code=code):
+                self.assert_rejected_before_build(replace(graph, bindings=bindings), code)
+
+    def test_patch_changes_only_declared_parameters_and_revalidates(self):
+        graph = fixture()
+        before = graph_sha256(graph)
+        updated = apply_patch(graph, "length", {("section-body", "distance"): Quantity(11, "mm")})
+        self.assertEqual(updated.nodes[1].parameters["distance"], Quantity(11, "mm"))
+        self.assertNotEqual(before, graph_sha256(updated))
+        self.assertEqual(before, graph_sha256(graph))
+        self.assertEqual(updated.bindings, graph.bindings)
+        self.assertEqual(updated.nodes[0], graph.nodes[0])
+        cases = (
+            ({"section-body": Quantity(11, "mm")}, "PATCH_OUT_OF_SCOPE"),
+            ({("place", "angle"): Quantity(11, "deg")}, "PATCH_OUT_OF_SCOPE"),
+            ({("section-body", "distance"): Quantity(11, "deg")}, "UNIT_MISMATCH"),
+        )
+        for updates, code in cases:
+            with self.subTest(code=code), self.assertRaises(ContractError) as error:
+                apply_patch(graph, "length", updates)
+            self.assertEqual(error.exception.code, code)
+
+    def test_frozen_rules_are_enforced_before_graph_generation(self):
+        with self.assertRaises(RuleRejection) as error:
+            build_graph({"bore_d": 70, "second_screw": 1})
+        self.assertIn("SECOND_SCREW_CONSTRAINT", {item["code"] for item in error.exception.errors})
+
+
+if __name__ == "__main__":
+    unittest.main()

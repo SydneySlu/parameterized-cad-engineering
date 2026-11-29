@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Shared CAD operation graph v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "family_id", "nodes", "result", "requirements", "bindings", "features", "provenance"],
+  "properties": {
+    "version": {"const": "cadv2.operation-graph.v1"},
+    "family_id": {"$ref": "#/$defs/identifier"},
+    "nodes": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/node"}},
+    "result": {"$ref": "#/$defs/reference"},
+    "requirements": {"type": "array", "items": {"$ref": "#/$defs/requirement"}},
+    "bindings": {"type": "array", "items": {"$ref": "#/$defs/binding"}},
+    "features": {"type": "array", "items": {"$ref": "#/$defs/feature"}},
+    "provenance": {
+      "type": "object",
+      "propertyNames": {"$ref": "#/$defs/identifier"},
+      "additionalProperties": {"type": "string", "minLength": 1}
+    }
+  },
+  "$defs": {
+    "identifier": {"type": "string", "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$"},
+    "unit": {"enum": ["mm", "deg", "1"]},
+    "reference": {
+      "type": "object",
+      "required": ["node_id", "port"],
+      "additionalProperties": false,
+      "properties": {
+        "node_id": {"$ref": "#/$defs/identifier"},
+        "port": {"const": "result"}
+      }
+    },
+    "quantity": {
+      "type": "object",
+      "required": ["unit", "value"],
+      "additionalProperties": false,
+      "properties": {
+        "unit": {"$ref": "#/$defs/unit"},
+        "value": {
+          "oneOf": [
+            {"type": "number"},
+            {"enum": ["XY", "XZ", "YZ"]},
+            {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 3},
+            {"type": "array", "minItems": 3, "items": {
+              "type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2
+            }}
+          ]
+        }
+      }
+    },
+    "node": {
+      "type": "object",
+      "required": ["id", "operation", "inputs", "parameters"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"$ref": "#/$defs/identifier"},
+        "operation": {"enum": [
+          "profile.polygon.v1", "profile.circle.v1", "solid.extrude.v1",
+          "solid.revolve.v1", "shape.transform.v1", "boolean.cut.v1"
+        ]},
+        "inputs": {
+          "type": "object",
+          "propertyNames": {"$ref": "#/$defs/identifier"},
+          "additionalProperties": {"$ref": "#/$defs/reference"}
+        },
+        "parameters": {
+          "type": "object",
+          "propertyNames": {"$ref": "#/$defs/identifier"},
+          "additionalProperties": {"$ref": "#/$defs/quantity"}
+        }
+      }
+    },
+    "requirement": {
+      "type": "object",
+      "required": ["id", "source_ref", "expected", "unit", "tolerance", "check_id"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"$ref": "#/$defs/identifier"},
+        "source_ref": {"type": "string", "minLength": 1},
+        "expected": {"type": ["boolean", "string", "number"]},
+        "unit": {"$ref": "#/$defs/unit"},
+        "tolerance": {"type": "number", "minimum": 0},
+        "check_id": {"$ref": "#/$defs/identifier"}
+      }
+    },
+    "binding": {
+      "type": "object",
+      "required": ["requirement_id", "node_id", "target_ref", "role", "check_id", "mutability"],
+      "additionalProperties": false,
+      "properties": {
+        "requirement_id": {"$ref": "#/$defs/identifier"},
+        "node_id": {"$ref": "#/$defs/identifier"},
+        "target_ref": {"type": "string", "pattern": "^(parameter|port|feature):[a-zA-Z0-9][a-zA-Z0-9_.-]*$"},
+        "role": {"enum": ["realizes", "supports"]},
+        "check_id": {"$ref": "#/$defs/identifier"},
+        "mutability": {"enum": ["locked", "editable"]}
+      }
+    },
+    "feature": {
+      "type": "object",
+      "required": ["id", "scope", "target"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"$ref": "#/$defs/identifier"},
+        "scope": {"$ref": "#/$defs/identifier"},
+        "target": {"$ref": "#/$defs/reference"}
+      }
+    }
+  }
+}

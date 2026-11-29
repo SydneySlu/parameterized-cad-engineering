@@ -1,0 +1,538 @@
+{
+  "baseline": "eaf077aa2347a74034b063f625780a457de19efe",
+  "environment": {
+    "python": "3.11.18",
+    "platform": "Darwin",
+    "machine": "arm64",
+    "cadquery": "2.3.0",
+    "cadquery_ocp": "7.9.3.0",
+    "numpy": "1.26.4",
+    "jsonschema": "4.26.0"
+  },
+  "policy": "CAD-006.geometry-comparison.v1",
+  "measurement_version": "shaft-collar-brep.v1",
+  "passed": true,
+  "summary": {
+    "catalog": {
+      "passed": 15,
+      "total": 15
+    },
+    "rejections": {
+      "passed": 8,
+      "total": 8
+    },
+    "deformations": {
+      "passed": 2,
+      "total": 2
+    },
+    "defect": {
+      "passed": 1,
+      "total": 1
+    },
+    "cross_topology": {
+      "passed": 1,
+      "total": 1
+    },
+    "B": {
+      "passed": 620,
+      "total": 620
+    }
+  },
+  "raw_evidence": {
+    "path": "work/stage2/equivalence-final/equivalence-results.json",
+    "sha256": "b7b2e1c50c693887a5cd328b5f93d97d20cb0d8d5741b21c7e5fa807c2e53a18"
+  },
+  "catalog": [
+    {
+      "bore_mm": 5,
+      "fixture": "agent-work/data/RET-001-retrieval-manifest/inputs/catalog-bore-005.json",
+      "passed": true,
+      "old_step_sha256": "54c039b066f5654318f21c22b5fcea6ce31800adcbdbfacc2619dd5d5dcadebf",
+      "new_step_sha256": "02dc1401824f9ef1458021b961a54676c0289fcee4f717aabc52e8b824f1a6a5",
+      "old_native_repeat": true,
+      "new_native_repeat": true,
+      "old_roundtrip": true,
+      "new_roundtrip": true,
+      "old_new_native_comparison": true,
+      "B_facts": 40
+    },
+    {
+      "bore_mm": 6,
+      "fixture": "agent-work/data/RET-001-retrieval-manifest/inputs/catalog-bore-006.json",
+      "passed": true,
+      "old_step_sha256": "0abd1c0c530bdee0c2d860fc48ea06bd51e05263543c0671bb2c08e5146026d1",
+      "new_step_sha256": "2849f3e5f6446aadd051d3fdb1754b0e21aa84c93e9faf27a05e18cd5f1e6704",
+      "old_native_repeat": true,
+      "new_native_repeat": true,
+      "old_roundtrip": true,
+      "new_roundtrip": true,
+      "old_new_native_comparison": true,
+      "B_facts": 40
+    },
+    {
+      "bore_mm": 8,
+      "fixture": "agent-work/data/RET-001-retrieval-manifest/inputs/catalog-bore-008.json",
+      "passed": true,
+      "old_step_sha256": "f24767d5eb84a7c78de69a03c3f083793483ba7246557f820a548a897ff3ef6a",
+      "new_step_sha256": "4b67e72d5a7907f64c5e353d20bc3b853563c373479624c626d620a606d0eecf",
+      "old_native_repeat": true,
+      "new_native_repeat": true,
+      "old_roundtrip": true,
+      "new_roundtrip": true,
+      "old_new_native_comparison": true,
+      "B_facts": 40
+    },
+    {
+      "bore_mm": 10,
+      "fixture": "agent-work/data/RET-001-retrieval-manifest/inputs/catalog-bore-010.json",
+      "passed": true,
+      "old_step_sha256": "3ac480624bd34d8fa21f4d61a7d84d9c4166963cda7f0130709b06d7d386a37e",
+      "new_step_sha256": "ead845a07687875add56d2c211cdef8d3af99ce4c135b5a009b5cc9b62898cd4",
+      "old_native_repeat": true,
+      "new_native_repeat": true,
+      "old_roundtrip": true,
+      "new_roundtrip": true,
+      "old_new_native_comparison": true,
+      "B_facts": 40
+    },
+    {
+      "bore_mm": 12,
+      "fixture": "agent-work/data/RET-001-retrieval-manifest/inputs/catalog-bore-012.json",
+      "passed": true,
+      "old_step_sha256": "1484873df38aaaa344639b8c0570b1f85d11a601d755f535630f3edc44060e3c",
+      "new_step_sha256": "970062ad0395e4076ba20cbaa657397c4fbe8705c9f0df536f2137d7bf807e7b",
+      "old_native_repeat": true,
+      "new_native_repeat": true,
+      "old_roundtrip": true,
+      "new_roundtrip": true,
+      "old_new_native_comparison": true,
+      "B_facts": 40
+    },
+    {
+      "bore_mm": 16,
+      "fixture": "agent-work/data/RET-001-retrieval-manifest/inputs/catalog-bore-016.json",
+      "passed": true,
+      "old_step_sha256": "5a038c9bfc07892aa55f14131378efc857feea5453a613a565659a658c6184c1",
+      "new_step_sha256": "49deee97453dd852b4413c780e5cbcf30dc82e48d5548f41320285ba0542eb77",
+      "old_native_repeat": true,
+      "new_native_repeat": true,
+      "old_roundtrip": true,
+      "new_roundtrip": true,
+      "old_new_native_comparison": true,
+      "B_facts": 40
+    },
+    {
+      "bore_mm": 20,
+      "fixture": "agent-work/data/RET-001-retrieval-manifest/inputs/catalog-bore-020.json",
+      "passed": true,
+      "old_step_sha256": "155bb0e0dacdb105fc1e5831beec5904d860719a210c4e462a53150688f4bab7",
+      "new_step_sha256": "8e2c00a2bfc1453afe0125efbb9b0d511a69ac1cffff68c818b0c889d4e858bd",
+      "old_native_repeat": true,
+      "new_native_repeat": true,
+      "old_roundtrip": true,
+      "new_roundtrip": true,
+      "old_new_native_comparison": true,
+      "B_facts": 40
+    },
+    {
+      "bore_mm": 24,
+      "fixture": "agent-work/data/RET-001-retrieval-manifest/inputs/catalog-bore-024.json",
+      "passed": true,
+      "old_step_sha256": "5500af643117ad12c6d4c59d54cc4f5cc7ccee5c0cf38a254cea5e2f95ab8b18",
+      "new_step_sha256": "76ddfa46b8756ccefeb222ee36a184d05b2bae7937a3507cadfc7cf18d716516",
+      "old_native_repeat": true,
+      "new_native_repeat": true,
+      "old_roundtrip": true,
+      "new_roundtrip": true,
+      "old_new_native_comparison": true,
+      "B_facts": 40
+    },
+    {
+      "bore_mm": 30,
+      "fixture": "agent-work/data/RET-001-retrieval-manifest/inputs/catalog-bore-030.json",
+      "passed": true,
+      "old_step_sha256": "742e3890aac7442c28df150cf1c2fe42b714d77ddda8625cd10fba4d347f5abb",
+      "new_step_sha256": "9c7912d6d9dfd7497a76c46b05fae4d1cb3dff67617e5d3b5dcc61dd59789e0d",
+      "old_native_repeat": true,
+      "new_native_repeat": true,
+      "old_roundtrip": true,
+      "new_roundtrip": true,
+      "old_new_native_comparison": true,
+      "B_facts": 40
+    },
+    {
+      "bore_mm": 35,
+      "fixture": "agent-work/data/RET-001-retrieval-manifest/inputs/catalog-bore-035.json",
+      "passed": true,
+      "old_step_sha256": "5af31b310459dac210cadad2f033fd60fccf6171e542df8c247c9fa34d843a32",
+      "new_step_sha256": "d27cffcb3d6d4d9794f693c9042225e8c327665a220871c7eac8238a344bbd5c",
+      "old_native_repeat": true,
+      "new_native_repeat": true,
+      "old_roundtrip": true,
+      "new_roundtrip": true,
+      "old_new_native_comparison": true,
+      "B_facts": 40
+    },
+    {
+      "bore_mm": 40,
+      "fixture": "agent-work/data/RET-001-retrieval-manifest/inputs/catalog-bore-040.json",
+      "passed": true,
+      "old_step_sha256": "54d05b84bff70ab924d8d33237436ec9878518f46097de391c763bd0736152e5",
+      "new_step_sha256": "01638eb345b0fe82549cc53e8d05b7a565787137c54a61ce4d5580414469c986",
+      "old_native_repeat": true,
+      "new_native_repeat": true,
+      "old_roundtrip": true,
+      "new_roundtrip": true,
+      "old_new_native_comparison": true,
+      "B_facts": 40
+    },
+    {
+      "bore_mm": 50,
+      "fixture": "agent-work/data/RET-001-retrieval-manifest/inputs/catalog-bore-050.json",
+      "passed": true,
+      "old_step_sha256": "480d115dcf74259dd9d0da513225ab899d27de4271e9486cf6495066221214bd",
+      "new_step_sha256": "230b3275548f2007c8531eab94a03ebc9c1c95d514fdea6e2c1bd8b60dc3b1d8",
+      "old_native_repeat": true,
+      "new_native_repeat": true,
+      "old_roundtrip": true,
+      "new_roundtrip": true,
+      "old_new_native_comparison": true,
+      "B_facts": 40
+    },
+    {
+      "bore_mm": 60,
+      "fixture": "agent-work/data/RET-001-retrieval-manifest/inputs/catalog-bore-060.json",
+      "passed": true,
+      "old_step_sha256": "be781fa4b48daeabaa1763aaa8fccb1c071d0990931849822505d4b6d9f22b67",
+      "new_step_sha256": "ccc4a1f7f39505b035ea726a2e44ebe69906dbf5a932e01144eeaee37cb6a5a9",
+      "old_native_repeat": true,
+      "new_native_repeat": true,
+      "old_roundtrip": true,
+      "new_roundtrip": true,
+      "old_new_native_comparison": true,
+      "B_facts": 40
+    },
+    {
+      "bore_mm": 70,
+      "fixture": "agent-work/data/RET-001-retrieval-manifest/inputs/catalog-bore-070.json",
+      "passed": true,
+      "old_step_sha256": "0b2260dac12f565713e10f4d642a975cd257f13ff92563cb2a474dd58d3763f6",
+      "new_step_sha256": "e9ba28be73f842efcabc18740660509d24ac35cdf40605169e7f87aab682bb13",
+      "old_native_repeat": true,
+      "new_native_repeat": true,
+      "old_roundtrip": true,
+      "new_roundtrip": true,
+      "old_new_native_comparison": true,
+      "B_facts": 40
+    },
+    {
+      "bore_mm": 80,
+      "fixture": "agent-work/data/RET-001-retrieval-manifest/inputs/catalog-bore-080.json",
+      "passed": true,
+      "old_step_sha256": "96a5ee4f8b045671955d7f38ada48c4848f7ca290678d4b78530d6015e6db305",
+      "new_step_sha256": "b3b7bd90f03025d1db635c0c514e6993ad6d2c1c81d5aeb4b41c359a58993774",
+      "old_native_repeat": true,
+      "new_native_repeat": true,
+      "old_roundtrip": true,
+      "new_roundtrip": true,
+      "old_new_native_comparison": true,
+      "B_facts": 60
+    }
+  ],
+  "rejections": [
+    {
+      "case": "missing-bore",
+      "input": {
+        "schema_version": "set_screw_shaft_collar.v0",
+        "family_id": "set_screw_shaft_collar",
+        "parameters": {}
+      },
+      "expected_codes": [
+        "MISSING_REQUIRED"
+      ],
+      "passed": true,
+      "old_cad_calls": 0,
+      "new_cad_calls": 0,
+      "no_artifacts": true
+    },
+    {
+      "case": "illegal-catalog",
+      "input": {
+        "schema_version": "set_screw_shaft_collar.v0",
+        "family_id": "set_screw_shaft_collar",
+        "parameters": {
+          "bore_d": 71
+        }
+      },
+      "expected_codes": [
+        "CATALOG_CHOICE"
+      ],
+      "passed": true,
+      "old_cad_calls": 0,
+      "new_cad_calls": 0,
+      "no_artifacts": true
+    },
+    {
+      "case": "extra-second-screw-at-70",
+      "input": {
+        "schema_version": "set_screw_shaft_collar.v0",
+        "family_id": "set_screw_shaft_collar",
+        "parameters": {
+          "bore_d": 70,
+          "second_screw": 1
+        }
+      },
+      "expected_codes": [
+        "SECOND_SCREW_CONSTRAINT"
+      ],
+      "passed": true,
+      "old_cad_calls": 0,
+      "new_cad_calls": 0,
+      "no_artifacts": true
+    },
+    {
+      "case": "missing-second-screw-at-80",
+      "input": {
+        "schema_version": "set_screw_shaft_collar.v0",
+        "family_id": "set_screw_shaft_collar",
+        "parameters": {
+          "bore_d": 80,
+          "second_screw": 0
+        }
+      },
+      "expected_codes": [
+        "SECOND_SCREW_CONSTRAINT"
+      ],
+      "passed": true,
+      "old_cad_calls": 0,
+      "new_cad_calls": 0,
+      "no_artifacts": true
+    },
+    {
+      "case": "explicit-catalog-conflict",
+      "input": {
+        "schema_version": "set_screw_shaft_collar.v0",
+        "family_id": "set_screw_shaft_collar",
+        "parameters": {
+          "bore_d": 20,
+          "screw_len": 9
+        }
+      },
+      "expected_codes": [
+        "CATALOG_MISMATCH"
+      ],
+      "passed": true,
+      "old_cad_calls": 0,
+      "new_cad_calls": 0,
+      "no_artifacts": true
+    },
+    {
+      "case": "outer-diameter-too-small",
+      "input": {
+        "schema_version": "set_screw_shaft_collar.v0",
+        "family_id": "set_screw_shaft_collar",
+        "parameters": {
+          "bore_d": 20,
+          "outer_d": 19
+        }
+      },
+      "expected_codes": [
+        "CATALOG_MISMATCH",
+        "OUTER_DIAMETER_NOT_GREATER",
+        "WALL_THICKNESS_TOO_SMALL"
+      ],
+      "passed": true,
+      "old_cad_calls": 0,
+      "new_cad_calls": 0,
+      "no_artifacts": true
+    },
+    {
+      "case": "thin-wall",
+      "input": {
+        "schema_version": "set_screw_shaft_collar.v0",
+        "family_id": "set_screw_shaft_collar",
+        "parameters": {
+          "bore_d": 20,
+          "outer_d": 24
+        }
+      },
+      "expected_codes": [
+        "CATALOG_MISMATCH",
+        "WALL_THICKNESS_TOO_SMALL"
+      ],
+      "passed": true,
+      "old_cad_calls": 0,
+      "new_cad_calls": 0,
+      "no_artifacts": true
+    },
+    {
+      "case": "width-too-small",
+      "input": {
+        "schema_version": "set_screw_shaft_collar.v0",
+        "family_id": "set_screw_shaft_collar",
+        "parameters": {
+          "bore_d": 20,
+          "width": 8
+        }
+      },
+      "expected_codes": [
+        "CATALOG_MISMATCH",
+        "WIDTH_SUPPORT_TOO_SMALL"
+      ],
+      "passed": true,
+      "old_cad_calls": 0,
+      "new_cad_calls": 0,
+      "no_artifacts": true
+    }
+  ],
+  "deformations": [
+    {
+      "source_bore_mm": 24,
+      "target_bore_mm": 30,
+      "changed_payload_parameter": "bore_d",
+      "passed": true
+    },
+    {
+      "source_bore_mm": 70,
+      "target_bore_mm": 80,
+      "changed_payload_parameter": "bore_d",
+      "passed": true
+    }
+  ],
+  "defect": [
+    {
+      "case": "shifted-primary-angle",
+      "changed_nodes": [
+        "primary-angle"
+      ],
+      "patch": {
+        "node_id": "primary-angle",
+        "parameter": "angle",
+        "value": 20,
+        "unit": "deg"
+      },
+      "passed": true,
+      "A": true,
+      "B": {
+        "native": [
+          {
+            "requirement_id": "primary_angle",
+            "source_ref": "agent-work/typed-cad-ir/IR-001-v0/mapping.md",
+            "expected": 0,
+            "observed": 20.0,
+            "unit": "deg",
+            "tolerance": 0.00001,
+            "check_id": "radial-axis-angle",
+            "method_version": "shaft-collar-brep.v1",
+            "passed": false,
+            "node_ids": [
+              "primary-angle"
+            ],
+            "dependency_ids": [
+              "hole-tool",
+              "hole-tool-profile",
+              "primary-offset",
+              "primary-radial"
+            ]
+          }
+        ],
+        "readback": [
+          {
+            "requirement_id": "primary_angle",
+            "source_ref": "agent-work/typed-cad-ir/IR-001-v0/mapping.md",
+            "expected": 0,
+            "observed": 20.0,
+            "unit": "deg",
+            "tolerance": 0.00001,
+            "check_id": "radial-axis-angle",
+            "method_version": "shaft-collar-brep.v1",
+            "passed": false,
+            "node_ids": [
+              "primary-angle"
+            ],
+            "dependency_ids": [
+              "hole-tool",
+              "hole-tool-profile",
+              "primary-offset",
+              "primary-radial"
+            ]
+          }
+        ]
+      },
+      "repair_recheck": true
+    }
+  ],
+  "cross_topology": [
+    {
+      "passed": true,
+      "graph_family_id": "probe.combined-holes",
+      "expected_holes": [
+        {
+          "offset": [
+            -4,
+            2
+          ],
+          "depth": 3
+        },
+        {
+          "offset": [
+            3,
+            -2
+          ],
+          "through": true
+        }
+      ],
+      "observations": {
+        "native": {
+          "pass": true,
+          "dimensions": [
+            16.0,
+            12.0,
+            8.0
+          ],
+          "holes": [
+            {
+              "x": -4.0,
+              "y": 2.0,
+              "diameter": 2.0,
+              "depth": 3.0,
+              "through": false
+            },
+            {
+              "x": 3.0,
+              "y": -2.0,
+              "diameter": 2.0,
+              "depth": 8.0,
+              "through": true
+            }
+          ]
+        },
+        "readback": {
+          "pass": true,
+          "dimensions": [
+            16.0,
+            12.0,
+            8.0
+          ],
+          "holes": [
+            {
+              "x": -4.0,
+              "y": 2.0,
+              "diameter": 2.0,
+              "depth": 3.0,
+              "through": false
+            },
+            {
+              "x": 3.0,
+              "y": -2.0,
+              "diameter": 2.0,
+              "depth": 8.0,
+              "through": true
+            }
+          ]
+        }
+      },
+      "step_sha256": "760ca7b16a905018fd4a713543109467a1de2ac9def7a27e2c7c48b3887a83f8"
+    }
+  ]
+}
