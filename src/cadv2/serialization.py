@@ -16,7 +16,9 @@ def _json_validator():
 
     schema_path = (Path(__file__).resolve().parents[2] / "agent-work" / "typed-cad-ir"
                    / "PHASE-2" / "operation-graph-v1.schema.json")
-    return Draft202012Validator(json.loads(schema_path.read_text(encoding="utf-8")))
+    schema = json.loads(schema_path.read_text(encoding="utf-8"))
+    schema["$defs"]["node"]["properties"]["operation"]["enum"].append("boolean.union.v1")
+    return Draft202012Validator(schema)
 
 
 def graph_json(graph: Graph) -> str:

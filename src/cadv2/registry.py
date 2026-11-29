@@ -47,3 +47,15 @@ OPERATIONS = MappingProxyType({
     }, "solid"),
     "boolean.cut.v1": _spec({"base": "solid", "tool": "solid"}, {}, "solid"),
 })
+
+# Phase 3 operations are kept in a separate registry so the frozen phase 2
+# v1 schema and compatibility assertions remain unchanged.
+PHASE3_OPERATIONS = MappingProxyType({
+    "boolean.union.v1": _spec({"left": "solid", "right": "solid"}, {}, "solid"),
+})
+
+
+def operation_spec(name):
+    if name in OPERATIONS:
+        return OPERATIONS[name]
+    return PHASE3_OPERATIONS[name]

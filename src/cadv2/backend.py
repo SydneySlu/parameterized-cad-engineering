@@ -52,6 +52,10 @@ def _cut(cq, inputs):
     return cq.Workplane(obj=inputs["base"]).cut(inputs["tool"]).val()
 
 
+def _union(cq, inputs):
+    return cq.Workplane(obj=inputs["left"]).union(inputs["right"]).val()
+
+
 KERNELS = MappingProxyType({
     "profile.polygon.v1": _polygon,
     "profile.circle.v1": _circle,
@@ -60,3 +64,14 @@ KERNELS = MappingProxyType({
     "shape.transform.v1": _transform,
     "boolean.cut.v1": _cut,
 })
+
+
+PHASE3_KERNELS = MappingProxyType({
+    "boolean.union.v1": _union,
+})
+
+
+def kernel_for(name):
+    if name in KERNELS:
+        return KERNELS[name]
+    return PHASE3_KERNELS[name]

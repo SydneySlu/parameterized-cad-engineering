@@ -1,0 +1,63 @@
+"""Small graph-building helpers shared by phase 3 domain packs."""
+
+from __future__ import annotations
+
+from ..model import Binding, Feature, Graph, Node, Quantity, Ref, Requirement
+
+
+def polygon_profile(node_id, points, plane="XY"):
+    return Node(node_id, "profile.polygon.v1", parameters={
+        "points": Quantity(tuple(tuple(point) for point in points), "mm"),
+        "plane": Quantity(plane, "1"),
+    })
+
+
+def circle_profile(node_id, radius, plane="XY"):
+    return Node(node_id, "profile.circle.v1", parameters={
+        "radius": Quantity(float(radius), "mm"),
+        "plane": Quantity(plane, "1"),
+    })
+
+
+def extrude(node_id, profile_id, distance):
+    return Node(node_id, "solid.extrude.v1", {"profile": Ref(profile_id)}, {
+        "distance": Quantity(float(distance), "mm"),
+    })
+
+
+def transform(node_id, source_id, *, translation=(0, 0, 0), angle=0, axis=(0, 0, 1)):
+    return Node(node_id, "shape.transform.v1", {"shape": Ref(source_id)}, {
+        "translation": Quantity(tuple(translation), "mm"),
+        "angle": Quantity(float(angle), "deg"),
+        "axis": Quantity(tuple(axis), "1"),
+    })
+
+
+def cut(node_id, base_id, tool_id):
+    return Node(node_id, "boolean.cut.v1", {
+        "base": Ref(base_id), "tool": Ref(tool_id),
+    })
+
+
+def union(node_id, left_id, right_id):
+    return Node(node_id, "boolean.union.v1", {
+        "left": Ref(left_id), "right": Ref(right_id),
+    })
+
+
+def requirement_bindings(requirements, result_id):
+    return tuple(Binding(item.id, result_id, "port:result", "realizes", item.check_id, "locked")
+                 for item in requirements)
+
+
+def graph(family_id, nodes, result_id, requirements=(), provenance=None):
+    requirements = tuple(requirements)
+    return Graph(
+        family_id,
+        tuple(nodes),
+        Ref(result_id),
+        requirements,
+        requirement_bindings(requirements, result_id),
+        (Feature("body", "part", Ref(result_id)),),
+        provenance or {},
+    )

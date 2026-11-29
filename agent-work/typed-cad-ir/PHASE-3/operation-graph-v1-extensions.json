@@ -1,0 +1,7 @@
+{
+  "base_version": "cadv2.operation-graph.v1",
+  "operations": ["boolean.union.v1"],
+  "notes": {
+    "boolean.union.v1": "Fuse two solid operands.",
+  }
+}

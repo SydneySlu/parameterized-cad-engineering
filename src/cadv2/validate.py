@@ -10,7 +10,7 @@ import math
 import re
 
 from .model import Binding, ContractError, Feature, Graph, Node, Quantity, Ref, Requirement, ValidatedGraph, VERSION
-from .registry import OPERATIONS
+from .registry import OPERATIONS, PHASE3_OPERATIONS, operation_spec
 
 _IDENTIFIER = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9_.-]*")
 _UNITS = {"mm", "deg", "1"}
@@ -50,7 +50,7 @@ _VALUE_TYPES = {
 
 
 def operation_parameters(node: Node) -> dict:
-    spec = OPERATIONS[node.operation]
+    spec = operation_spec(node.operation)
     return {
         name: node.parameters.get(name, parameter.default).value
         for name, parameter in spec.parameters.items()
@@ -58,7 +58,7 @@ def operation_parameters(node: Node) -> dict:
 
 
 def _check_parameters(node):
-    spec = OPERATIONS[node.operation]
+    spec = operation_spec(node.operation)
     _require(set(node.parameters) <= spec.parameters.keys(), "UNKNOWN_PARAMETER", "Unregistered operation parameter.", node.id)
     for name, parameter in spec.parameters.items():
         quantity = node.parameters.get(name, parameter.default)
@@ -68,13 +68,11 @@ def _check_parameters(node):
     if node.operation == "solid.revolve.v1":
         values = operation_parameters(node)
         _require(tuple(values["axis_start"]) != tuple(values["axis_end"]), "INVALID_PARAMETER", "Revolve needs a nonzero axis.", node.id)
-
-
 def _output_type(reference, nodes, owner=None):
     _require(isinstance(reference, Ref) and _identifier(reference.node_id) and reference.node_id in nodes,
              "UNKNOWN_REFERENCE", "Output reference must name a graph node.", owner)
     _require(reference.port == "result", "UNKNOWN_PORT", "Unregistered output port.", owner)
-    return OPERATIONS[nodes[reference.node_id].operation].output
+    return operation_spec(nodes[reference.node_id].operation).output
 
 
 def validate_graph(graph: Graph) -> ValidatedGraph:
@@ -89,7 +87,7 @@ def validate_graph(graph: Graph) -> ValidatedGraph:
     for node in graph.nodes:
         _require(isinstance(node, Node) and _identifier(node.id) and node.id not in nodes,
                  "DUPLICATE_OR_INVALID_NODE", "Expected unique valid node IDs.")
-        _require(_identifier(node.operation) and node.operation in OPERATIONS,
+        _require(_identifier(node.operation) and node.operation in (set(OPERATIONS) | set(PHASE3_OPERATIONS)),
                  "UNKNOWN_OPERATION", "Operation is outside the versioned allowlist.", node.id)
         _require(isinstance(node.inputs, Mapping) and isinstance(node.parameters, Mapping),
                  "INVALID_NODE", "Node ports and parameters must be named maps.", node.id)
@@ -99,7 +97,7 @@ def validate_graph(graph: Graph) -> ValidatedGraph:
     sorter = TopologicalSorter()
     dependencies = {}
     for node in nodes.values():
-        expected = OPERATIONS[node.operation].inputs
+        expected = operation_spec(node.operation).inputs
         _require(node.inputs.keys() == expected.keys(), "INPUT_PORTS", "Input ports must match operation spec.", node.id)
         for name, reference in node.inputs.items():
             _require(_output_type(reference, nodes, node.id) == expected[name],
