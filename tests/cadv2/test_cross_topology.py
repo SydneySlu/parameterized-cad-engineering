@@ -1,7 +1,6 @@
 """Construct distinct block and collar topologies with one core executor."""
 
 from dataclasses import replace
-from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase
 
@@ -44,8 +43,9 @@ def run_combined_holes(output):
 
 class CrossTopologyTests(TestCase):
     def test_combined_offset_blind_and_through_holes_with_renamed_shuffled_graph(self):
-        work_root = Path("work/stage2")
-        work_root.mkdir(parents=True, exist_ok=True)
-        with TemporaryDirectory(prefix="cross-topology-", dir=work_root) as temporary:
+        # Keep test artifacts outside the ignored run-output tree. The test
+        # only needs an ephemeral executor destination and must never create
+        # directories under work/stage2 during normal unit-test execution.
+        with TemporaryDirectory(prefix="cadv2-cross-topology-") as temporary:
             result = run_combined_holes(temporary)
             self.assertTrue(result["passed"], result)

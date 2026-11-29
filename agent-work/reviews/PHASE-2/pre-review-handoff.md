@@ -2,7 +2,7 @@
 
 日期 2026-11-29。统筹 Agent A。任务 `RESEARCH-PHASE-2`，状态 `review`。基线 `eaf077aa2347a74034b063f625780a457de19efe`，候选分支 `codex/phase-2-shared-contract-and-probe`。本回执随候选提交交给负责人。独立复核由负责人派发，复核回执返回后再归档并出具《阶段 2 初验报告》。
 
-实现与验证证据提交为 `530ede5`。候选分支的下一提交仅纳入本交接回执。
+首轮独立审查将候选 `59ab3e2` 判为 `BLOCK`，具体结论原样归档于 `independent-review-first-block.md`。按定向修订指令已在当前候选分支修复三个契约阻塞、单测临时目录卫生、契约规范文本，并记录负责人拍板的五族池。改动待提交。
 
 ## 执行自检
 
@@ -12,13 +12,15 @@
 | 闸门 1 | GOPR 固定快照 6/6 文件双哈希通过，MIT 原文已核对。冻结环境依赖预检 4 项冲突，切换本地契约。离线规格映射与本地契约分别通过 3 个正例和 3 个拒绝例。 |
 | BenchCAD | 固定快照 217/217 文件核验。8/8 候选有终态，CLI 8/8，规则冲突 8/8 前置拒绝，16/16 合法输入的构造及 STEP 回读为有效单实体，7/8 通过该族全部定点几何核查。 |
 | v1 与几何 | 契约专项 7/7，实际跨拓扑 1/1。新旧轴环目录 15/15，拒绝 8/8，B 层 620/620，C 层 2/2，偏移反例及定位 1/1。20° 偏移通过 A 层，B 层定位到 `primary-angle`。修正后原始需求全部通过。 |
+| 定向修订 | 可达性拒绝 1/1、deny-overrides 拒绝 1/1、共享截面双消费者构造 1/1。跨拓扑与共享截面单测均使用系统临时目录。 |
 
-本地终选建议为新架构轴环加导轨、叉头、扬声器座、尾件四个整件。第 5 个新族可选锁销的 `shaft` 命名切片。轴承 `outer_ring` 为储备切片。电缆接头保留尺寸偏差结果，Minifix 的第三方来源待核。工业替补条件未触发。名单和切片范围待负责人确认。
+负责人正式拍板新架构轴环加 `slotted_din_rail`、`clevis_fork_head`、`speaker_pole_mount_socket` 和 `stop_bar_tailpiece`。锁销 `shaft` 与轴承 `outer_ring` 仅为书面储备。电缆接头保留尺寸偏差结果，Minifix 的第三方来源待核。工业替补条件未触发。
 
 ## 交付入口
 
 - `agent-work/data/PHASE-2/` 的 `source-license-matrix.md`、`family-decision-table.md`、`benchcad-results.json`、`audit_benchcad.py` 及执行 checkpoint。检查八族来源、适用许可、计划名额、终态和切片范围。原始运行材料在 `work/stage2/benchcad/audit-02/`。
 - `agent-work/typed-cad-ir/PHASE-2/` 的操作契约、JSON Schema、领域知识包规范、GOPR 兼容性报告和执行 checkpoint。核对 `src/cadv2/` 的共享注册表、执行器、双向绑定和参数补丁边界。旧 Schema 适配位于 `src/cadv2/packs/shaft_collar/`。
+- 首轮复核、批准的启动单与红线 PASS 回执位于 `agent-work/reviews/PHASE-2/`。复核者请对比首轮 BLOCK 中三条最小反例及本次对应测试。
 - `agent-work/cad-validation/PHASE-2/` 的双轨报告及结构化摘要、`tests/cadv2/` 的真值、测量和复跑入口。原始轴环及跨拓扑结果位于 `work/stage2/equivalence-final/`，GOPR 回执在 `work/stage2/gopr-final/`。检查真实正反例结果、STEP 与运行记录绑定、B/C 输入和期望的独立性。
 - `agent-work/reviews/PHASE-2/verify_ret001.py` 运行冻结校验器并重定向其报告。直接运行历史校验器时产生的三项生成差异已恢复为基线版本。
 
@@ -47,6 +49,11 @@ git diff --check eaf077a HEAD
 "$CAD_PY" agent-work/data/PHASE-2/audit_benchcad.py --out work/stage2/benchcad/review-01
 "$CAD_PY" -m unittest discover -s tests/cadv2 -v
 "$CAD_PY" -m tests.cadv2.run_equivalence --out work/stage2/equivalence-review
+git diff --check eaf077a HEAD
 ```
 
 建议先抽查轴环 `catalog-bore-020` 与非法第二螺钉，再抽查 `catalog-bore-080`、植入偏移、一个装配切片和电缆接头尺寸偏差。实际结果只覆盖上表的固定样本与有限规格子集。环形近似证据不覆盖真实螺旋牙或制造公差，源数据许可状态不外推给自产 STEP。
+
+## 二次独立复核交接点
+
+定向修订全量复跑后，新增一个独立候选 commit，并以该精确 commit 交回负责人派发二次只读复核。复核返回前，不出具最终阶段初验报告，不宣称共享契约 v1 冻结。复核重点为 `UNREACHABLE_BINDING`、`PATCH_LOCKED_TARGET`、同一 `profile.circle.v1` 送入两个 `solid.extrude.v1` 并将两个结果都送入 `boolean.cut.v1`，以及只读工作区中的完整测试发现。

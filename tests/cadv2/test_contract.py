@@ -2,7 +2,9 @@
 
 from dataclasses import replace
 import json
+import math
 from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
@@ -33,9 +35,10 @@ def fixture() -> Graph:
 
 class ContractTests(unittest.TestCase):
     def assert_rejected_before_build(self, graph, code):
-        with patch("cadv2.executor._build") as build:
-            with self.assertRaises(ContractError) as error:
-                execute(graph, output_dir="work/stage2/contract-rejected")
+        with TemporaryDirectory(prefix="cadv2-contract-rejected-") as output:
+            with patch("cadv2.executor._build") as build:
+                with self.assertRaises(ContractError) as error:
+                    execute(graph, output_dir=output)
         self.assertEqual(error.exception.code, code)
         build.assert_not_called()
 
@@ -80,6 +83,20 @@ class ContractTests(unittest.TestCase):
         cyclic = replace(placed, inputs={"shape": Ref(placed.id)})
         self.assert_rejected_before_build(replace(graph, nodes=(cyclic, body, profile)), "DEPENDENCY_CYCLE")
 
+    def test_realizing_binding_must_be_upstream_of_result(self):
+        graph = fixture()
+        orphan = Node("orphan", "profile.circle.v1", parameters={"radius": Quantity(1, "mm")})
+        orphan_req = Requirement("orphan_measure", "fixture.orphan", 1, "mm", 0.01, "measure.orphan.v1")
+        orphan_binding = Binding(orphan_req.id, orphan.id, "parameter:radius", "realizes",
+                                 orphan_req.check_id, "editable")
+        graph = replace(
+            graph,
+            nodes=graph.nodes + (orphan,),
+            requirements=graph.requirements + (orphan_req,),
+            bindings=graph.bindings + (orphan_binding,),
+        )
+        self.assert_rejected_before_build(graph, "UNREACHABLE_BINDING")
+
     def test_absent_duplicate_and_inconsistent_bindings_fail_closed(self):
         graph = fixture()
         first, second, third = graph.bindings
@@ -112,6 +129,37 @@ class ContractTests(unittest.TestCase):
             with self.subTest(code=code), self.assertRaises(ContractError) as error:
                 apply_patch(graph, "length", updates)
             self.assertEqual(error.exception.code, code)
+
+    def test_locked_binding_overrides_editable_binding_for_same_target(self):
+        graph = fixture()
+        locked_req = Requirement("length_lock", "fixture.length_lock", 10, "mm", 0.01, "measure.length.v1")
+        locked = Binding(locked_req.id, "section-body", "parameter:distance", "realizes",
+                         locked_req.check_id, "locked")
+        graph = replace(
+            graph,
+            requirements=graph.requirements + (locked_req,),
+            bindings=graph.bindings + (locked,),
+        )
+        with self.assertRaises(ContractError) as error:
+            apply_patch(graph, "length", {("section-body", "distance"): Quantity(11, "mm")})
+        self.assertEqual(error.exception.code, "PATCH_LOCKED_TARGET")
+
+    def test_profile_can_feed_two_extrusions_without_consuming_pending_wires(self):
+        profile = Node("shared-profile", "profile.circle.v1",
+                       parameters={"radius": Quantity(2, "mm")})
+        first = Node("first-extrusion", "solid.extrude.v1",
+                     {"profile": Ref(profile.id)}, {"distance": Quantity(7, "mm")})
+        second = Node("second-extrusion", "solid.extrude.v1",
+                      {"profile": Ref(profile.id)}, {"distance": Quantity(5, "mm")})
+        cut = Node("stock-minus-tool", "boolean.cut.v1",
+                   {"base": Ref(first.id), "tool": Ref(second.id)})
+        graph = Graph("shared-profile", (cut, second, profile, first), Ref(cut.id),
+                      provenance={"fixture": "shared-profile.v1"})
+        with TemporaryDirectory(prefix="cadv2-shared-profile-") as output:
+            result = execute(graph, output_dir=output)
+        self.assertEqual(result.native["solids"], 1)
+        self.assertAlmostEqual(result.native["volume_mm3"], math.pi * 2**2 * (7 - 5))
+        self.assertTrue(result.roundtrip["pass"])
 
     def test_frozen_rules_are_enforced_before_graph_generation(self):
         with self.assertRaises(RuleRejection) as error:

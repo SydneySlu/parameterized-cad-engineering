@@ -111,6 +111,14 @@ def validate_graph(graph: Graph) -> ValidatedGraph:
     except CycleError as exc:
         raise ContractError("DEPENDENCY_CYCLE", "Operation graph must be acyclic.") from exc
     _require(_output_type(graph.result, nodes) == "solid", "RESULT_TYPE", "Graph must return a solid port.")
+    reachable = set()
+    pending = [graph.result.node_id]
+    while pending:
+        node_id = pending.pop()
+        if node_id in reachable:
+            continue
+        reachable.add(node_id)
+        pending.extend(dependencies[node_id])
 
     features = {}
     for feature in graph.features:
@@ -152,6 +160,9 @@ def validate_graph(graph: Graph) -> ValidatedGraph:
                  and binding.role in ("realizes", "supports") and binding.mutability in ("locked", "editable")
                  and (binding.mutability == "locked" or (kind == "parameter" and binding.role == "realizes")),
                  "INVALID_BINDING", "Binding target, check, role or mutability is invalid.", node.id)
+        if binding.role == "realizes":
+            _require(binding.node_id in reachable, "UNREACHABLE_BINDING",
+                     "A realizing binding must target a node reachable upstream of graph.result.", node.id)
         keys.add(key)
         by_requirement[binding.requirement_id].append(binding)
         by_node[binding.node_id].append(binding)
@@ -169,11 +180,21 @@ def validate_graph(graph: Graph) -> ValidatedGraph:
 
 def apply_patch(graph: Graph, requirement_id: str, updates: dict[tuple[str, str], Quantity]) -> Graph:
     _require(_identifier(requirement_id), "PATCH_OUT_OF_SCOPE", "Patch must name a requirement.")
-    bindings = validate_graph(graph).by_requirement.get(requirement_id, ())
+    checked = validate_graph(graph)
+    bindings = checked.by_requirement.get(requirement_id, ())
     allowed = {(item.node_id, item.target_ref.removeprefix("parameter:"))
                for item in bindings if item.mutability == "editable"}
+    locked = {
+        (item.node_id, item.target_ref)
+        for items in checked.by_requirement.values()
+        for item in items
+        if item.mutability == "locked"
+    }
     _require(isinstance(updates, dict) and bool(updates) and updates.keys() <= allowed, "PATCH_OUT_OF_SCOPE",
              "Only explicitly writable parameters for the failed requirement may change.")
+    for node_id, parameter in updates:
+        _require((node_id, f"parameter:{parameter}") not in locked, "PATCH_LOCKED_TARGET",
+                 "A locked binding overrides an editable binding for the same target.", node_id)
     nodes = []
     for node in graph.nodes:
         edits = {field: value for (node_id, field), value in updates.items() if node_id == node.id}

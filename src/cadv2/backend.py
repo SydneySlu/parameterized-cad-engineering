@@ -1,22 +1,43 @@
 """CadQuery implementations of the declared shared operations."""
 
+from dataclasses import dataclass
 from types import MappingProxyType
 
 
+@dataclass(frozen=True)
+class ProfileGeometry:
+    kind: str
+    value: object
+    plane: str
+
+
 def _polygon(cq, inputs, *, points, plane):
-    return cq.Workplane(plane).polyline(points).close()
+    return ProfileGeometry("polygon", tuple(tuple(point) for point in points), plane)
 
 
 def _circle(cq, inputs, *, radius, plane):
-    return cq.Workplane(plane).circle(radius)
+    return ProfileGeometry("circle", radius, plane)
+
+
+def _profile_workplane(cq, profile):
+    if not isinstance(profile, ProfileGeometry):
+        raise TypeError("profile input is not a registered profile geometry")
+    workplane = cq.Workplane(profile.plane)
+    if profile.kind == "polygon":
+        return workplane.polyline(profile.value).close()
+    if profile.kind == "circle":
+        return workplane.circle(profile.value)
+    raise TypeError(f"unknown profile geometry {profile.kind!r}")
 
 
 def _extrude(cq, inputs, *, distance):
-    return inputs["profile"].extrude(distance).val()
+    return _profile_workplane(cq, inputs["profile"]).extrude(distance).val()
 
 
 def _revolve(cq, inputs, *, angle, axis_start, axis_end):
-    return inputs["profile"].revolve(angle, (*axis_start, 0), (*axis_end, 0)).val()
+    return _profile_workplane(cq, inputs["profile"]).revolve(
+        angle, (*axis_start, 0), (*axis_end, 0)
+    ).val()
 
 
 def _transform(cq, inputs, *, axis, pivot, angle, translation):

@@ -13,7 +13,17 @@
 | `metric_plastic_cable_gland` | M20 同行 relaxed→tightened，设定 C 37→34 mm，实测 36.093655→33.093655 mm，均短约 0.906345 mm，差值 −3 mm 成立。对边 25 mm 和轴向孔 Ø13 mm 保持。混用总长 36 mm 前置拒绝。 | 整件与 STEP 有效，**暂缓**。目录 C 与几何不符，保留两例失败，待上游定义或构造修正复核。 |
 | `minifix_cam_housing` | 安装行 7→3，实测深 13.5→14.5 mm，法兰高 0→1 mm。把安装高度改为 16 mm 前置拒绝。 | 整件与 STEP 有效，**许可待核**。安装目录与第三方参考衍生内部几何分开留证。 |
 
-建议先冻结 5 族，即新架构轴环加四个整件。负责人若选择 6 族，可纳入 `t_handle_ball_lock_pin/shaft` 的单件范围。已有四个符合本地实验用途的整件，未触发多孔安装板或 L 型支架的替补条件。最终名单及切片范围待负责人确认。
+## 负责人最终拍板
+
+本阶段及后续核心实验正式锁定 5 族，全部运行在 `cadv2` 新架构上：
+
+1. 新架构轴环；
+2. `slotted_din_rail`；
+3. `clevis_fork_head`；
+4. `speaker_pole_mount_socket`；
+5. `stop_bar_tailpiece`。
+
+`t_handle_ball_lock_pin/shaft` 与 `single_row_deep_groove_ball_bearing/outer_ring` 为书面储备，本轮不纳入。 `metric_plastic_cable_gland` 因实测总长短 0.906345 mm 暂缓，`minifix_cam_housing` 因第三方 SLDPRT 来源与授权未核实暂缓。固定快照 MIT 源码仅获准用于本地科研实验。自产 STEP、供应商参考和第三方原件继续标记 `license_scope_uncertain`，对外发布或共享前另行确权。工业单实体替补条件未触发。
 
 ## 复跑与统计
 

@@ -21,9 +21,9 @@
 
 ## Requirement Binding
 
-需求事实由调用方独立提供，记录 `id`、`source_ref`、`expected`、`unit`、`tolerance`、`check_id`。候选操作参数的值和事实预期允许不同，由 B 层独立判定。绑定唯一事实表记录 `requirement_id`、`node_id`、`target_ref`、`role`、`check_id`、`mutability`。目标可以是 `parameter:<name>`、`port:result` 或 `feature:<name>`，`check_id` 须与需求事实匹配。每项已列需求至少有一条 `realizes` 绑定，可追加 `supports` 绑定。校验派生 `by_requirement`、`by_node` 与直接 `dependencies`。缺项、悬空、重复、检查 ID 不同和角色错误均拒绝。
+需求事实由调用方独立提供，记录 `id`、`source_ref`、`expected`、`unit`、`tolerance`、`check_id`。候选操作参数的值和事实预期允许不同，由 B 层独立判定。绑定唯一事实表记录 `requirement_id`、`node_id`、`target_ref`、`role`、`check_id`、`mutability`。目标可以是 `parameter:<name>`、`port:result` 或 `feature:<name>`，`check_id` 须与需求事实匹配。每项已列需求至少有一条 `realizes` 绑定，可追加 `supports` 绑定。校验派生 `by_requirement`、`by_node` 与直接 `dependencies`。缺项、悬空、重复、检查 ID 不同和角色错误均拒绝。标记为 `realizes` 的节点还必须位于 `Graph.result` 的上游依赖闭包内，死分支不能宣称实现最终结果。
 
-允许写入的范围由每条需求的 `realizes + editable` 参数绑定决定。`apply_patch()` 接收审核通过的需求 ID 和 `(node_id, parameter)` 到新 Quantity 的映射，返回经重新校验的新图。其余字段、索引和节点保持锁定。调用方从依赖 DAG 定位受影响的闭包并重建，修后复查失败项以及所有原通过项。v1 提供确定性边界和验证入口，修复建议仍由后续阶段提供。
+允许写入的范围由每条需求的 `realizes + editable` 参数绑定决定。跨需求权限采用 deny-overrides：若同一 `(node_id, target_ref)` 在任一有效需求中为 `locked`，则另一个需求中的 `editable` 不能通过补丁写入，返回 `PATCH_LOCKED_TARGET`。`apply_patch()` 接收审核通过的需求 ID 和 `(node_id, parameter)` 到新 Quantity 的映射，返回经重新校验的新图。其余字段、索引和节点保持锁定。调用方从依赖 DAG 定位受影响的闭包并重建，修后复查失败项以及所有原通过项。v1 提供确定性边界和验证入口，修复建议仍由后续阶段提供。
 
 ## 执行和验证
 
