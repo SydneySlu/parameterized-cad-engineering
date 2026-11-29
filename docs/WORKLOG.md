@@ -3911,3 +3911,9 @@ commit=待提交
 
 - 唯一跳过为 `tests.integration.test_ret005_pool_runner.TestPoolRunnerAllowlistAndCount.test_pool_too_large_blocks_extraction`，原因为 `Need at least 6 manifest sample_ids`。测试只启用 3 个冻结的 `retrieval_source` ID，未满足 6 个样本的测试前置条件。合入前 275 项回归中的跳过来自同一用例。
 - 本地收口完成。RET-006 标记为 `done`，阶段 0 为 `review` 待负责人终验，阶段 1 为 `planned` 待负责人明确指令。未推送远端。
+
+### RESEARCH-PHASE-0 / Codex 中枢 / 负责人终验与阶段 1 放行 / 2026-11-29
+
+- 负责人正式验收阶段 0。本地收口提交为 `fc780f6`，RET-006 合并提交为 `1a9580d`。合入后固定 CAD 环境回归为 301 项、300 项通过、1 项既有跳过，证据见上一条。
+- 执行 `git show --stat ed7b881` 和 `git diff-tree --no-commit-id --name-status -r ed7b881`，确认只修改 `tests/integration/test_ret006_paired_runner.py`，增加 22 行、删除 9 行。变更限于 formal preflight 测试隔离，符合负责人追认条件。后续源码或测试代码改动须在改动前获批，随后才可提交。
+- 阶段 0 转为 `done`，阶段 1 转为 `in_progress`。负责人仅授权推送本阶段关闭提交所处的 `main`。远端一致性核实后，以该里程碑为阶段 1 唯一基线。冻结草案先以文本交负责人审定。
