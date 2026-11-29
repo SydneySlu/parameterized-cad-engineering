@@ -2,7 +2,7 @@
 
 日期 2026-11-29。统筹 Agent A。任务 `RESEARCH-PHASE-2`，状态 `review`。基线 `eaf077aa2347a74034b063f625780a457de19efe`，候选分支 `codex/phase-2-shared-contract-and-probe`。本回执随候选提交交给负责人。独立复核由负责人派发，复核回执返回后再归档并出具《阶段 2 初验报告》。
 
-首轮独立审查将候选 `59ab3e2` 判为 `BLOCK`，具体结论原样归档于 `independent-review-first-block.md`。按定向修订指令已在当前候选分支修复三个契约阻塞、单测临时目录卫生、契约规范文本，并记录负责人拍板的五族池。改动待提交。
+首轮独立审查将候选 `59ab3e2` 判为 `BLOCK`，具体结论原样归档于 `independent-review-first-block.md`。按定向修订指令已在当前候选分支修复三个契约阻塞、单测临时目录卫生、契约规范文本，并记录负责人拍板的五族池。修订实现提交为 `7f502ac`。
 
 ## 执行自检
 
@@ -56,4 +56,4 @@ git diff --check eaf077a HEAD
 
 ## 二次独立复核交接点
 
-定向修订全量复跑后，新增一个独立候选 commit，并以该精确 commit 交回负责人派发二次只读复核。复核返回前，不出具最终阶段初验报告，不宣称共享契约 v1 冻结。复核重点为 `UNREACHABLE_BINDING`、`PATCH_LOCKED_TARGET`、同一 `profile.circle.v1` 送入两个 `solid.extrude.v1` 并将两个结果都送入 `boolean.cut.v1`，以及只读工作区中的完整测试发现。
+定向修订全量复跑后，以候选 commit `7f502ac` 交回负责人派发二次只读复核。复核返回前，不出具最终阶段初验报告，不宣称共享契约 v1 冻结。复核重点为 `UNREACHABLE_BINDING`、`PATCH_LOCKED_TARGET`、同一 `profile.circle.v1` 送入两个 `solid.extrude.v1` 并将两个结果都送入 `boolean.cut.v1`，以及只读工作区中的完整测试发现。
