@@ -93,8 +93,15 @@ def build_graph(payload, *, requirements=()):
     nodes = [shank_profile, shank, sphere_profile, sphere, envelope_profile, envelope_body, envelope,
              crown, body, slot_profile, slot_tool, slot_placed, slot_cut,
              pin_profile, pin_tool, pin_placed, pin_cut, bore_profile, bore_tool, final]
+    binding_specs = {
+        "clevis.pin_hole_diameter": ("pin-profile", "parameter:radius", "realizes", "locked"),
+        "clevis.pin_hole_axis_height": ("pin-placed", "parameter:translation", "realizes", "locked"),
+        "clevis.fork_gap": ("fork-slot-profile", "parameter:points", "realizes", "locked"),
+        "clevis.head_width": ("head-envelope-profile", "parameter:points", "realizes", "locked"),
+        "clevis.total_length": ("sphere-profile", "parameter:points", "realizes", "locked"),
+    }
     return graph(FAMILY_ID, nodes, final.id, tuple(requirements), {
         "pack_version": PACK_VERSION,
         "source_commit": SOURCE_COMMIT,
         "source_ref": "work/benchcad-source/benchcad-2-035f467-raw/designs/clevis_fork_head",
-    })
+    }, binding_specs)

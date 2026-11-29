@@ -46,6 +46,28 @@ def _function_loc(path, function_names):
     return len(lines)
 
 
+def _class_loc(path, class_names):
+    tree = ast.parse(path.read_text(encoding="utf-8"))
+    lines = set()
+    for node in ast.walk(tree):
+        if isinstance(node, ast.ClassDef) and node.name in class_names:
+            for number in range(node.lineno, node.end_lineno + 1):
+                line = path.read_text(encoding="utf-8").splitlines()[number - 1]
+                if line.strip() and not line.lstrip().startswith("#"):
+                    lines.add(number)
+    return len(lines)
+
+
+def _module_loc_excluding_functions(path, function_names):
+    excluded = set()
+    tree = ast.parse(path.read_text(encoding="utf-8"))
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node.name in function_names:
+            excluded.update(range(node.lineno, node.end_lineno + 1))
+    return sum(1 for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1)
+               if number not in excluded and line.strip() and not line.lstrip().startswith("#"))
+
+
 def build_report():
     families = ("slotted_din_rail", "clevis_fork_head", "speaker_pole_mount_socket")
     legacy_functions = {
@@ -53,6 +75,8 @@ def build_report():
         "clevis_fork_head": ("build_clevis_ir", "build_clevis"),
         "speaker_pole_mount_socket": ("build_socket_ir", "build_socket"),
     }
+    ir_classes = {"slotted_din_rail": "RailIR", "clevis_fork_head": "ClevisIR",
+                  "speaker_pole_mount_socket": "SocketIR"}
     legacy_path = ROOT / "experiments/exp1_legacy/runner.py"
     new_tracks = {}
     legacy_tracks = {}
@@ -61,32 +85,42 @@ def build_report():
         new_tracks[family] = {**_bucket(f"src/cadv2/packs/{family}"),
                               "rule_loc": _function_loc(path, ("validate_parameters",)),
                               "rule_loc_included_in_family_total": True}
-        legacy_tracks[family] = {"effective_loc": _function_loc(legacy_path, legacy_functions[family]),
+        legacy_tracks[family] = {"effective_loc": _function_loc(legacy_path, legacy_functions[family])
+                                 + _class_loc(legacy_path, (ir_classes[family],)),
                                  "rule_loc": _function_loc(legacy_path, tuple(name for name in legacy_functions[family] if name.endswith("_ir"))),
                                  "rule_loc_included_in_family_total": True}
     shared = _bucket("src/cadv2", exclude=("packs", "tests"))
     shared["modified_files"] = sum(1 for change in shared["diff"].values()
                                    if change["added"] or change["deleted"])
+    primitive_accounting = [
+        {"operation": "boolean.union.v1", "trigger_families": families,
+         "net_implementation_loc": 4, "allocation": "union kernel, dispatch and registry"},
+        {"operation": "boolean.intersect.v1", "trigger_families": ["clevis_fork_head"],
+         "net_implementation_loc": 4, "allocation": "intersection kernel, dispatch and registry"},
+        {"operation": "profile.arc_polygon.v1",
+         "trigger_families": ["clevis_fork_head", "speaker_pole_mount_socket"],
+         "net_implementation_loc": 24, "allocation": "immutable profile construction, backend, registry and validation"},
+        {"operation": "contract_and_registry_adaptation", "trigger_families": families,
+         "net_implementation_loc": 15, "allocation": "shared dispatch, operation lookup, schema extension and compatibility adapters"},
+    ]
+    shared_net = sum(change["net"] for change in shared["diff"].values())
+    primitive_net = sum(item["net_implementation_loc"] for item in primitive_accounting)
+    if shared_net != 47 or primitive_net != shared_net:
+        raise ValueError(f"shared core LOC allocation mismatch: diff={shared_net}, allocated={primitive_net}")
     return {
         "baseline": BASE,
         "rules": {"exclude_blank_and_comment": True, "exclude_tests": True,
                   "exclude_docs_and_json": True, "diff_base": BASE},
         "shared_core": shared,
+        "new_track_common": _bucket("src/cadv2/packs", exclude=families),
         "new_tracks": new_tracks,
         "legacy_tracks": legacy_tracks,
-        "legacy_shared_implementation": {"effective_loc": _function_loc(legacy_path, ("run_legacy_case",))},
+        "legacy_shared_implementation": {"effective_loc": _module_loc_excluding_functions(
+            legacy_path, tuple(name for values in legacy_functions.values() for name in values))},
         "tests": {"cadv2": _bucket("tests/cadv2"),
                   "legacy": {"file": "experiments/exp1_legacy/test_legacy_smoke.py",
                              "effective_loc": _effective(ROOT / "experiments/exp1_legacy/test_legacy_smoke.py")}},
-        "primitive_accounting": [
-            {"operation": "boolean.union.v1", "trigger_families": families,
-             "implementation_files": ["src/cadv2/backend.py", "src/cadv2/registry.py", "src/cadv2/packs/_simple.py"]},
-            {"operation": "boolean.intersect.v1", "trigger_families": ["clevis_fork_head"],
-             "implementation_files": ["src/cadv2/backend.py", "src/cadv2/registry.py", "src/cadv2/packs/_simple.py"]},
-            {"operation": "profile.arc_polygon.v1", "trigger_families": ["clevis_fork_head", "speaker_pole_mount_socket"],
-             "implementation_files": ["src/cadv2/backend.py", "src/cadv2/registry.py", "src/cadv2/packs/_simple.py", "src/cadv2/validate.py", "src/cadv2/serialization.py"]},
-            {"operation": "solid.loft.v1", "trigger_families": ["stop_bar_tailpiece"], "status": "deferred_until_gate2_release"},
-        ],
+        "primitive_accounting": primitive_accounting,
     }
 
 

@@ -1,63 +1,80 @@
-# 阶段 3A 闸门 2 回执与实验一对照报告
+# 阶段 3A 闸门 2 二轮独立复核交接回执
 
-状态：3A 返修已完成，二次报审闸门 2。未获明确放行前不进入 3B。
+状态：返修已完成，提交后交原独立只读复核会话二轮复验。闸门 2 仍拦截，未进入 3B。
 
-## 基线与范围
+## 基线与变更边界
 
-- 基线：`ddfa0937a73a8637f5aa1afe0e5d898a0ca38910`
+- 固定基线：`ddfa0937a73a8637f5aa1afe0e5d898a0ca38910`
+- 本轮父提交：`97fbc2e0be676e5a0fb854ca47a8a585c9f1cf74`
 - 候选分支：`codex/phase-3-exp1-and-family-onboarding`
-- 本候选限于实验一三族双轨、通用 `boolean.union.v1`、`boolean.intersect.v1`、`profile.arc_polygon.v1` 和阶段 3 归档。未实现 `solid.loft`，未编写 `stop_bar_tailpiece`。
-- 阶段 2 归档、冻结旧轴环模块、正式 `docs/`、前端和固定环境未修改。
+- 本轮仅修复阶段 3A 三族双轨实验、公共核心与三族知识包、实验度量和闸门归档。未实现 `solid.loft.v1`，未编写 `stop_bar_tailpiece`。
+- `main`、正式 `docs/`、`agent-work/*/PHASE-2/`、冻结轴环模块、前端、固定虚拟环境均无本轮差异。
+- 首轮工时保留 `untracked_in_round1`。返修阶段未启用可信计时记录，标记为 `not_instrumented`，没有事后估算。
+
+## BLOCK 缺陷闭环
+
+1. 几何测量器基于 STEP 回读 B-Rep 检查槽/孔贯通、叉头销孔、插座内腔深度、封底壁连续性和四安装孔同圆。`socket.cup_depth` 口径裁定为开口端面 `Z=2 mm` 至内底面 `Z=-74 mm`，即 `76 mm`，旧轨和新轨共同使用该测量器。五类反例测试均被拒绝：导轨盲槽、叉头单侧销孔堵塞、插座内底抬高、底面直径 2 mm 贯通孔、安装孔不同节圆。
+2. 新旧轨统一输出 `status` 与 `passed`。覆盖率按实测且通过的需求数除以冻结分母。冻结副本将 `rail.length` 期望由 100 改为 101 的实跑中，旧轨和新轨都为 `fail`，覆盖率均为 7/8，进程退出 1 且矩阵完整落盘。合法构造异常注入实跑同样写出六名额矩阵，异常名额为 `status=fail` 并记录阶段、异常类型和原因。冲突判据核对预期错误码、构造未启动且无 STEP；变形报告检查目标尺寸实际变化和非目标尺寸不变量。
+3. 旧轨专用 `RailIR`、`ClevisIR`、`SocketIR` 为不可变数据结构，构造器消费 IR 字段。新旧两轨规则拒绝码统一在自动矩阵中核验。LOC 自动账目纳入新轨公共辅助及旧轨公共实现，规则 LOC 单列且包含在族总额中，不重复相加。
+4. 扩展 manifest 可严格 JSON 解析，登记 `boolean.union.v1`、`boolean.intersect.v1`、`profile.arc_polygon.v1`，不登记 `solid.loft.v1`。三族冻结需求分别绑定到产生或切削对应特征的上游图节点和目标字段，目标节点可达 `Graph.result`；测试断言不同需求并非全部绑定到同一成品节点。
 
 ## 实验一结果
 
-六个预注册名额均保留并完成严格终态判定。每个族的旧轨和新轨均完成合法构造、单实体 STEP 回读、Oracle 包围盒/体积比对、规则冲突前置拒绝、参数变形目标与不变量核验，以及全部冻结需求逐 ID B-Rep/STEP 实测。
+合法构造、规则冲突、参数变形、STEP 回读、逐 ID 需求测量和 Oracle 核验共保留 6/6 个预注册名额，无剔除。每条轨道均满足本轮严格通过条件。
 
-| 族 | 冻结需求数 | 已测需求 | 需求覆盖率 | 阶段 2 操作复用率 | 含阶段 3 通用操作复用率 |
-|---|---:|---:|---:|---:|---:|
-| `slotted_din_rail_th35_7_5` | 8 | 8/8（旧/新） | 100% | 84.31% | 100% |
-| `clevis_fork_head` | 5 | 5/5（旧/新） | 100% | 85.00% | 100% |
-| `speaker_pole_mount_socket` | 7 | 7/7（旧/新） | 100% | 85.71% | 100% |
+| 零件族 | 需求覆盖率（旧/新） | Oracle 合法及变形 | 阶段 2 操作复用率（新轨） | 阶段 2+3 通用操作复用率（新轨） |
+|---|---:|---|---:|---:|
+| `slotted_din_rail_th35_7_5` | 8/8，100% | 两轨各 2 组通过，包围盒差 0，体积相对误差均小于 `2e-15` | 84.31% | 100% |
+| `clevis_fork_head` | 5/5，100% | 两轨各 2 组通过，包围盒轴差小于 `1e-12 mm`，体积相对误差小于 `1.21e-9` | 85.00% | 100% |
+| `speaker_pole_mount_socket` | 7/7，100% | 两轨各 2 组通过，包围盒差 0，体积相对误差小于 `6.1e-14` | 85.71% | 100% |
 
-每族复用率取合法新轨操作图。共享核心相对基线的有效实现增量由自动脚本按文件和原语拆分。新轨族实现 LOC、旧轨族实现 LOC、各族规则 LOC 和测试 LOC 均单列，规则 LOC 已包含在对应族总额中，不重复加总。`boolean.union.v1` 由三族触发，`boolean.intersect.v1` 由叉头触发，`profile.arc_polygon.v1` 由叉头与插座触发；`solid.loft.v1` 单列为 `stop_bar_tailpiece` 阶段 3B 延后成本。首轮 `c38d1c8` 未记录工时，本轮分项标注 `untracked_in_round1`/`not_recorded`，没有事后估算。机器结果位于忽略目录 `work/stage3/exp1-repair-run-final/exp1-results.json` 与 `work/stage3/phase3-loc-accounting-final.json`。
+Oracle 容差为各包围盒轴差不超过 `0.05 mm`、相对体积误差不超过 1%。每一族旧轨与新轨合法、变形两种条件均通过，合计 12/12 组。合法新轨体积分别为导轨 `4380.4702 mm³`、叉头 `1939.2375 mm³`、插座 `40442.3346 mm³`。面数作为诊断项保留在结果 JSON。
 
-由于几何核验没有覆盖全部冻结需求，本回执不将 3/3 组对照称为验收通过。未发生名额剔除，覆盖率分母为冻结清单 8、5、7 项；复用率和构造状态按各自实际口径单独报告。
+### LOC 分栏
 
-## 验证
+统计基线为 `ddfa0937a73a8637f5aa1afe0e5d898a0ca38910`，排除空行、纯注释行、测试、文档和 JSON/schema 静态数据。规则 LOC 包含在对应族总额中。
 
-- 固定解释器下旧轨 11 模块：301 项，300 通过、1 项既有 skip。skip 为参考池至少 6 个样本的前置条件未满足。
-- `tests.cad_compilation.test_handoff`：通过。
-- `agent-work/reviews/PHASE-3/verify_ret001.py --tracked-only`：15 行、660 项通过、0 失败。阶段 2 报告未改写。
+| 类别 | 有效实现 LOC |
+|---|---:|
+| 共享核心增量，5 个修改文件净增 | 47 |
+| 其中 `boolean.union.v1` | 4 |
+| 其中 `boolean.intersect.v1` | 4 |
+| 其中 `profile.arc_polygon.v1` | 24 |
+| 其中契约、注册与兼容适配 | 15 |
+| 新轨公共知识包辅助，含 `_simple.py` | 184 |
+| 新轨导轨，总额（规则 18） | 89 |
+| 新轨叉头，总额（规则 17） | 96 |
+| 新轨插座，总额（规则 14） | 78 |
+| 旧轨公共实现 | 92 |
+| 旧轨导轨，总额（规则 15） | 35 |
+| 旧轨叉头，总额（规则 9） | 42 |
+| 旧轨插座，总额（规则 9） | 32 |
+| CAD v2 测试 | 94 |
+| 旧轨测试 | 47 |
+
+原语 LOC 归属互斥，合计严格等于共享核心净增 47 LOC。可复算机器账目由 `agent-work/data/PHASE-3/loc_accounting.py` 输出并随实验结果留存。
+
+## 验证结果
+
+- 固定环境旧轨 11 模块：301 项，300 通过、1 项既有 skip。
+- `tests.cad_compilation.test_handoff`：通过，合法样件单实体构造及非法样件规则拒绝均通过。
+- `agent-work/reviews/PHASE-3/verify_ret001.py --tracked-only --out work/stage3/ret001-final-20261130.json`：15 行、660/660 通过，阶段 2 原报告未修改。
 - 轴环等价性：目录 15/15、规则拒绝 8/8、变形 2/2、缺陷定位 1/1、跨拓扑 1/1、B 层 620/620。
-- GOPR JSON 已解析断言：`gate=local_contract`，离线规格映射 6/6、本地契约 6/6。
-- `unittest discover -s tests/cadv2 -v`：17 项通过，含阶段 2 原有 13 项与圆弧截面 DAG 共享复用测试。
-- `unittest discover -s experiments/exp1_legacy -v`：3 项通过。
-- `run_exp1.py`：6 个逻辑名额均通过严格终态判据，20/20 冻结需求在旧/新两轨逐项实测，Oracle 体积相对误差均低于 1%，包围盒逐轴差值均不超过 0.05 mm。
-- `git diff --check ddfa093..HEAD`：通过。单元测试产物均使用 `tempfile.TemporaryDirectory()`。
+- GOPR：命令摘要 `gate=local_contract`；`gopr-results.json` JSON 解析断言 `pass=true`、离线规格映射 6/6、本地契约 6/6。
+- `unittest discover -s tests/cadv2 -v`：21/21 通过，含圆弧截面共享、特征绑定、五类几何反例、需求错配覆盖率及异常矩阵落盘。
+- `unittest discover -s experiments/exp1_legacy -v`：3/3 通过，覆盖三族合法构造、变形 STEP 回读与规则冲突。
+- `run_exp1.py`：6/6 名额通过，需求覆盖率 20/20，规则码、变形、单实体、STEP、Oracle 与新轨绑定均通过。
+- 需求错配反例：退出 1，导轨旧/新均 `fail` 且覆盖率 7/8，矩阵有完整 6 名额。
+- 构图异常反例：退出 1，异常名额 `fail` 并保留具体失败原因，矩阵有完整 6 名额。
+- `git diff --check ddfa093..HEAD` 在本轮最终提交前需以新 HEAD 重新执行。
 
-## 自检与闸门结论
+## 当前结论与交接
 
-- `HEAD` 起点和 `main` 锚定冻结基线。候选分支差异仅包含阶段 3 归档、`cadv2` 共享核心、三族知识包、隔离旧轨和测试。
-- `agent-work/*/PHASE-2/`、冻结旧轴环路径及 `solid.loft` / `stop_bar_tailpiece` 实现均未触碰。
-- 当前共享增量包含实际被调用的 `boolean.union.v1`、`boolean.intersect.v1` 和不可变 `ProfileGeometry` 的 `profile.arc_polygon.v1`。三项均通过全量 CAD v2 回归和共享截面复用测试。
-- 阶段 2 既有共享操作回归未见退化；`locked` 优先和不可变截面共享由 13 项既有契约测试覆盖。
-- **闸门 2 二次结论**：3/3 族双轨严格对照均通过，6/6 名额保留且无剔除，20/20 需求逐 ID 实测通过，Oracle 对齐通过，契约 v1 三大不变量与阶段 2 回归零退化。请求负责人审阅后决定是否放行 3B。本候选未进入 3B。
+本回执记录的验证通过不替代独立复核。提交后工作区应为干净状态，冻结路径无差异且无个人仓库绝对路径；交回原独立只读复核会话审查。负责人和中枢均未放行 3B，本候选继续停留在闸门 2。
 
 handoff_self_check:
-  changed=本提交中的阶段 3A 代码、测试、冻结实验材料和本回执
-  commands=回执验证列表均已实跑；失败或未完成项按上文注明
-  confirmed=阶段 2 回归、GOPR JSON 判据、轴环等价性和六名额双轨合法终态
-  unresolved=负责人对二次闸门 2 的放行决定
-  next_agent_focus=若放行则进入 3B，否则按复核意见继续 3A 修订
-
-## 二次报审命令摘要
-
-- 旧轨 11 模块：301 项，300 通过、1 个既有 skip。
-- `tests.cad_compilation.test_handoff`：通过。
-- `verify_ret001.py --tracked-only`：15 行、660 项通过、0 失败。
-- 轴环等价性：15/15、8/8、B 620/620、C 2/2、偏移 1/1、跨拓扑 1/1。
-- GOPR JSON：`gate=local_contract`，离线规格映射 6/6，本地契约 6/6。
-- `unittest discover -s tests/cadv2 -v`：17 项通过。
-- `unittest discover -s experiments/exp1_legacy -v`：3 项通过。
-- `run_exp1.py`：`planned_slots=6`、`families=3`、`passed=true`。
-- `git diff --check ddfa093..HEAD`：通过，受跟踪文件无个人仓库绝对路径命中。
+  changed=阶段 3A 双轨实验、共享核心、三族知识包、实验数据脚本、测试和本回执
+  commands=本回执验证清单；最终提交后的 diff 检查与路径扫描在提交前完成
+  confirmed=20 项需求逐项测量、12 组 Oracle、五类几何反例、错配/异常矩阵、LOC 互斥分摊和固定回归
+  unresolved=等待原独立只读复核会话二轮结论；返修工时无法追溯，标记 not_instrumented
+  next_agent_focus=核对测量器反例判别力、逐项需求字段映射、冲突错误码一致性与 LOC 分摊

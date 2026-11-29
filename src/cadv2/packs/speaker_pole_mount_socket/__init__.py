@@ -71,8 +71,17 @@ def build_graph(payload, *, requirements=()):
         final = f"mount-{index}-cut"
         nodes.extend((profile, tool, placed, cut(final, current, placed.id)))
         current = final
+    binding_specs = {
+        "socket.cup_depth": ("cup-profile", "parameter:points", "realizes", "locked"),
+        "socket.flange_od": ("flange-profile", "parameter:radius", "realizes", "locked"),
+        "socket.flange_thickness": ("flange-body", "parameter:distance", "realizes", "locked"),
+        "socket.mount_hole_diameter": ("mount-0-profile", "parameter:radius", "realizes", "locked"),
+        "socket.mount_hole_count": ("mount-3-cut", "port:result", "realizes", "locked"),
+        "socket.mount_hole_bcd": ("mount-0-placed", "parameter:translation", "realizes", "locked"),
+        "socket.closed_bottom": ("cavity-placed", "parameter:translation", "realizes", "locked"),
+    }
     return graph(FAMILY_ID, nodes, current, tuple(requirements), {
         "pack_version": PACK_VERSION,
         "source_commit": SOURCE_COMMIT,
         "source_ref": "work/benchcad-source/benchcad-2-035f467-raw/designs/speaker_pole_mount_socket",
-    })
+    }, binding_specs)

@@ -64,19 +64,24 @@ def revolve(node_id, profile_id):
     return Node(node_id, "solid.revolve.v1", {"profile": Ref(profile_id)})
 
 
-def requirement_bindings(requirements, result_id):
-    return tuple(Binding(item.id, result_id, "port:result", "realizes", item.check_id, "locked")
-                 for item in requirements)
+def requirement_bindings(requirements, result_id, binding_specs=None):
+    specs = binding_specs or {}
+    bindings = []
+    for item in requirements:
+        node_id, target_ref, role, mutability = specs.get(
+            item.id, (result_id, "port:result", "realizes", "locked"))
+        bindings.append(Binding(item.id, node_id, target_ref, role, item.check_id, mutability))
+    return tuple(bindings)
 
 
-def graph(family_id, nodes, result_id, requirements=(), provenance=None):
+def graph(family_id, nodes, result_id, requirements=(), provenance=None, binding_specs=None):
     requirements = tuple(requirements)
     return Graph(
         family_id,
         tuple(nodes),
         Ref(result_id),
         requirements,
-        requirement_bindings(requirements, result_id),
+        requirement_bindings(requirements, result_id, binding_specs),
         (Feature("body", "part", Ref(result_id)),),
         provenance or {},
     )

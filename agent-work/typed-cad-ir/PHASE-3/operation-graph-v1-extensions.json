@@ -1,7 +1,9 @@
 {
   "base_version": "cadv2.operation-graph.v1",
-  "operations": ["boolean.union.v1"],
+  "operations": ["boolean.union.v1", "boolean.intersect.v1", "profile.arc_polygon.v1"],
   "notes": {
     "boolean.union.v1": "Fuse two solid operands.",
+    "boolean.intersect.v1": "Intersect two solid operands.",
+    "profile.arc_polygon.v1": "Create an immutable polygon profile with one circular arc segment."
   }
 }

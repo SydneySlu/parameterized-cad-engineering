@@ -23,6 +23,8 @@ class LegacySmokeTests(unittest.TestCase):
             with self.subTest(family=family), TemporaryDirectory() as output:
                 result = run_legacy_case(family, payload, Path(output))
                 self.assertEqual(result["status"], "rejected", result)
+                self.assertFalse(result["passed"], result)
+                self.assertTrue(result["rejected"], result)
                 self.assertFalse(result["build_attempted"], result)
                 self.assertFalse(result["step_written"], result)
                 self.assertFalse(Path(output, "part.step").exists())

@@ -28,6 +28,8 @@ def validate_parameters(payload):
         raise RuleRejection([{"code": "CATALOG_MISMATCH", "field": "model_index"}])
     if payload["slot_width"] >= payload["profile_inner_width"]:
         raise RuleRejection([{"code": "SLOT_WIDTH_EXCEEDS_WEB", "field": "slot_width"}])
+    if payload["slot_pitch"] <= payload["slot_length"]:
+        raise RuleRejection([{"code": "SLOT_PITCH_CONFLICT", "field": "slot_pitch"}])
     if payload["rail_thickness"] * 2 >= payload["rail_height"]:
         raise RuleRejection([{"code": "THICKNESS_EXCEEDS_HEIGHT", "field": "rail_thickness"}])
     return dict(payload)
@@ -81,8 +83,18 @@ def build_graph(payload, *, requirements=()):
                       bridge_profile, bridge_tool, bridge, first_union, slot_tool,
                       cut(final, current, slot_tool.id)))
         current = final
+    binding_specs = {
+        "rail.length": ("rail-body", "parameter:distance", "realizes", "locked"),
+        "rail.width": ("rail-profile", "parameter:points", "realizes", "locked"),
+        "rail.height": ("rail-profile", "parameter:points", "realizes", "locked"),
+        "rail.thickness": ("rail-profile", "parameter:points", "realizes", "locked"),
+        "rail.slot_width": ("slot-0-profile", "parameter:radius", "realizes", "locked"),
+        "rail.slot_length": ("slot-0-bridge-profile", "parameter:points", "realizes", "locked"),
+        "rail.slot_count": (f"rail-cut-{count - 1}", "port:result", "realizes", "locked"),
+        "rail.slot_pitch": ("slot-0-first", "parameter:translation", "realizes", "locked"),
+    }
     return graph(FAMILY_ID, nodes, current, _reqs(requirements), {
         "pack_version": PACK_VERSION,
         "source_commit": SOURCE_COMMIT,
         "source_ref": "work/benchcad-source/benchcad-2-035f467-raw/designs/slotted_din_rail",
-    })
+    }, binding_specs)
