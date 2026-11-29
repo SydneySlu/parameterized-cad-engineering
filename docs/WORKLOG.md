@@ -3917,3 +3917,24 @@ commit=待提交
 - 负责人正式验收阶段 0。本地收口提交为 `fc780f6`，RET-006 合并提交为 `1a9580d`。合入后固定 CAD 环境回归为 301 项、300 项通过、1 项既有跳过，证据见上一条。
 - 执行 `git show --stat ed7b881` 和 `git diff-tree --no-commit-id --name-status -r ed7b881`，确认只修改 `tests/integration/test_ret006_paired_runner.py`，增加 22 行、删除 9 行。变更限于 formal preflight 测试隔离，符合负责人追认条件。后续源码或测试代码改动须在改动前获批，随后才可提交。
 - 阶段 0 转为 `done`，阶段 1 转为 `in_progress`。负责人仅授权推送本阶段关闭提交所处的 `main`。远端一致性核实后，以该里程碑为阶段 1 唯一基线。冻结草案先以文本交负责人审定。
+
+### RESEARCH-PHASE-1 / Codex 中枢 / 基线冻结单修订落库与阶段收口 / 2026-11-29
+
+- 基线与状态：唯一基线为 `303709223d75cb3546ebd0dd7c109bb94aa10eb8`。负责人批准冻结单后，阶段 1 标记为 `done`，阶段 2 由统筹 Agent A 负责并保持 `planned`。阶段 2 须先有负责人确认的启动单并通过中枢四条红线快检。
+- 四项修订：冻结单明确阶段 2–5 只使用固定来源且已审核的 CadQuery 脚本；阶段 6 的统筹 Agent D 可按启动单按需前置补齐最小权限隔离沙箱，用于强模型直出脚本，脚本主要用于 A/B 几何实测，C 层继续依托结构化表示。候选池说明本地固定快照有 13 个族目录、轴环外 12 个，其中 8 个列入待核查候选、4 个未列入，且 13 个目录均有 `family.json`、`part.py`、`spec.py`；该文件完整性不构成许可或实验可用性结论，并记录单实体不足时的替补条款。实验三以全部计划修复 run 为无关步骤改动率分母，同时记录范围外变更节点数 / 全部锁定操作节点数。冻结单和同步文档使用仓库相对路径。
+- 快照核验：`work/benchcad-source/benchcad-2-035f467-raw/SNAPSHOT-MANIFEST.json` 声明固定 commit `035f467142888edfd0bd7cd73906f9b155c8f43c`，上游 tree blobs 217、下载 217、缺失 0。本机枚举 `designs/` 得到 13 个族目录，39 份关键文件的 SHA-256 均与清单匹配。该 raw 快照保持 `reproducibility_partial`。
+- 固定环境回归：Python 3.11.18、CadQuery 2.3.0、OCP 7.9.3.0。运行以下 11 个既有模块，301 项中 300 项通过、1 项跳过；skip 是参考池过大用例的样本数前置条件，当前测试只选择 3 个 retrieval_source ID，而该用例要求至少 6 个，不是依赖或隐藏环境故障。
+
+  ```sh
+  PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src:. work/benchcad-output/venv/bin/python -m unittest \
+    tests.schema.test_set_screw_shaft_collar \
+    tests.typed_cad_ir.test_axis_mapping tests.typed_cad_ir.test_schema_contract \
+    tests.cad_compilation.test_handoff tests.cad_compilation.test_compiler \
+    tests.integration.test_pipeline tests.integration.test_schema_to_ir \
+    tests.retrieval.test_ret005_pool tests.integration.test_ret005_pool_runner \
+    tests.demo.test_ret005_pool_server tests.integration.test_ret006_paired_runner -q
+  ```
+
+- 另实跑 `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src:. work/benchcad-output/venv/bin/python -m tests.cad_compilation.test_handoff`，合法目录行构造单实体，非法第二螺钉由规则阻断。固定 BenchCAD 快照的 `bench2.anchor.measure_family()` 派生受审轴环脚本并导出、回读 STEP。对 RET-001 既有 `catalog-bore-020` STEP 核对 SHA-256 并独立运行 `bench2.anchor.measure()`，两次均得到单实体、`32 × 32 × 14 mm` 包围盒和 `6712.645 mm³` 体积。缺失文件按预期拒绝。
+- 路径检查：本轮新增或同步的冻结单、状态、计划、方向书、决策和工作日志中未发现本机绝对路径。
+- 下一步：将本地 `main` 的阶段 1 收口提交交负责人验收；随后由统筹 Agent A 起草阶段 2 启动单。本轮未修改 `src/`、`tests/`，未接入新族、未调用真实模型，未 push。
