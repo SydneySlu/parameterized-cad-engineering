@@ -2,7 +2,23 @@
 
 from __future__ import annotations
 
+from math import isfinite
+
 from ..model import Binding, Feature, Graph, Node, Quantity, Ref, Requirement
+
+
+def finite_number(value):
+    return type(value) in (int, float) and (type(value) is int or isfinite(value))
+
+
+def validate_dimensions(payload, fields, reject):
+    missing = [field for field in fields if field not in payload]
+    if missing:
+        raise reject([{"code": "MISSING_REQUIRED", "fields": missing}])
+    invalid = [field for field in fields
+               if not finite_number(payload[field]) or payload[field] <= 0]
+    if invalid:
+        raise reject([{"code": "INVALID_PARAMETER", "fields": invalid}])
 
 
 def polygon_profile(node_id, points, plane="XY"):
@@ -68,9 +84,11 @@ def requirement_bindings(requirements, result_id, binding_specs=None):
     specs = binding_specs or {}
     bindings = []
     for item in requirements:
-        node_id, target_ref, role, mutability = specs.get(
+        spec = specs.get(
             item.id, (result_id, "port:result", "realizes", "locked"))
-        bindings.append(Binding(item.id, node_id, target_ref, role, item.check_id, mutability))
+        targets = spec if spec and isinstance(spec[0], tuple) else (spec,)
+        for node_id, target_ref, role, mutability in targets:
+            bindings.append(Binding(item.id, node_id, target_ref, role, item.check_id, mutability))
     return tuple(bindings)
 
 

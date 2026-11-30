@@ -4,7 +4,10 @@ from __future__ import annotations
 
 import math
 
-from .._simple import arc_polygon_profile, circle_profile, cut, extrude, graph, intersect, polygon_profile, revolve, transform, union
+from .._simple import (
+    arc_polygon_profile, circle_profile, cut, extrude, finite_number, graph, intersect,
+    polygon_profile, revolve, transform, union, validate_dimensions,
+)
 
 FAMILY_ID = "clevis_fork_head"
 PACK_VERSION = "clevis-fork-head.v1"
@@ -18,21 +21,18 @@ class RuleRejection(ValueError):
 
 
 def validate_parameters(payload):
-    required = ("d1", "is_long", "l1", "d2", "a", "b", "d3", "l2", "l3", "l4")
-    missing = [name for name in required if name not in payload]
-    if missing:
-        raise RuleRejection([{"code": "MISSING_REQUIRED", "fields": missing}])
-    expected = {"d1": 6.0, "d2": 6.0, "a": 12.0, "b": 6.0, "d3": 10.0, "l4": 9.0}
+    dimensions = ("d1", "l1", "d2", "a", "b", "d3", "l2", "l3", "l4")
+    validate_dimensions(payload, dimensions, RuleRejection)
+    if "is_long" not in payload:
+        raise RuleRejection([{"code": "MISSING_REQUIRED", "fields": ["is_long"]}])
     variant = payload["is_long"]
-    if type(variant) not in (int, float) or variant not in (0, 1):
+    if not finite_number(variant) or variant not in (0, 1):
         raise RuleRejection([{"code": "CATALOG_MISMATCH", "field": "is_long"}])
     variant = int(variant)
-    expected.update({"l1": (12.0, 24.0)[variant], "l2": (24.0, 36.0)[variant],
-                     "l3": (31.0, 43.0)[variant]})
-    if any(abs(float(payload[key]) - value) > 1e-9 for key, value in expected.items()):
+    expected = {"d1": 6, "d2": 6, "a": 12, "b": 6, "d3": 10, "l4": 9,
+                "l1": (12, 24)[variant], "l2": (24, 36)[variant], "l3": (31, 43)[variant]}
+    if any(payload[key] != value for key, value in expected.items()):
         raise RuleRejection([{"code": "CATALOG_MISMATCH", "field": "selected_row"}])
-    if not payload["l3"] - payload["l2"] > payload["d1"] / 2:
-        raise RuleRejection([{"code": "INVALID_HEAD_CLEARANCE", "field": "l3"}])
     return dict(payload)
 
 

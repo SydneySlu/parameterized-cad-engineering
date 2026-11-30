@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
-from .._simple import arc_polygon_profile, circle_profile, cut, extrude, graph, revolve, transform, union
+from .._simple import (
+    arc_polygon_profile, circle_profile, cut, extrude, graph, revolve, transform, union,
+    validate_dimensions,
+)
 
 FAMILY_ID = "speaker_pole_mount_socket"
 PACK_VERSION = "speaker-pole-mount-socket.v1"
@@ -17,14 +20,13 @@ class RuleRejection(ValueError):
 
 def validate_parameters(payload):
     required = ("bore_d", "cup_outer_d", "flange_od", "flange_t", "depth", "hole_d", "hole_bcd", "bottom_radius")
-    missing = [name for name in required if name not in payload]
-    if missing:
-        raise RuleRejection([{"code": "MISSING_REQUIRED", "fields": missing}])
+    validate_dimensions(payload, required, RuleRejection)
     if abs(float(payload["hole_d"]) - 6.6) > 1e-9:
         raise RuleRejection([{"code": "CATALOG_MISMATCH", "field": "hole_d"}])
     p = dict(payload)
     inner = p["cup_outer_d"] - 2 * p["flange_t"]
-    if inner < p["bore_d"] + 2 or not p["cup_outer_d"] < p["hole_bcd"] < p["flange_od"]:
+    if (inner < p["bore_d"] + 2 or p["cup_outer_d"] >= 50.8
+            or not p["cup_outer_d"] < p["hole_bcd"] < p["flange_od"]):
         raise RuleRejection([{"code": "GEOMETRY_RULE", "field": "cup_stack"}])
     if p["depth"] <= 2 * p["flange_t"] or p["bottom_radius"] >= p["cup_outer_d"] / 4:
         raise RuleRejection([{"code": "GEOMETRY_RULE", "field": "cup_depth_or_radius"}])
@@ -64,6 +66,7 @@ def build_graph(payload, *, requirements=()):
              cut("cavity-cut", joined_root.id, cavity_placed.id)]
     current = "cavity-cut"
     hole_r = float(p.get("hole_bcd", 82.6)) / 2
+    mount_diameter_targets, mount_center_targets, mount_count_targets = [], [], []
     for index, (x, y) in enumerate(((hole_r, 0), (0, hole_r), (-hole_r, 0), (0, -hole_r))):
         profile = circle_profile(f"mount-{index}-profile", float(p.get("hole_d", 6.6)) / 2)
         tool = extrude(f"mount-{index}-tool", profile.id, flange_t + 2)
@@ -71,13 +74,20 @@ def build_graph(payload, *, requirements=()):
         final = f"mount-{index}-cut"
         nodes.extend((profile, tool, placed, cut(final, current, placed.id)))
         current = final
+        mount_diameter_targets.append((profile.id, "parameter:radius", "realizes", "locked"))
+        mount_center_targets.append((placed.id, "parameter:translation", "realizes", "locked"))
+        mount_count_targets.append((placed.id, "port:result", "realizes", "locked"))
     binding_specs = {
-        "socket.cup_depth": ("cup-profile", "parameter:points", "realizes", "locked"),
+        "socket.cup_depth": (
+            (flange_body.id, "parameter:distance", "realizes", "locked"),
+            (cavity_placed.id, "parameter:translation", "realizes", "locked"),
+            ("cavity-cut", "port:result", "supports", "locked"),
+        ),
         "socket.flange_od": ("flange-profile", "parameter:radius", "realizes", "locked"),
         "socket.flange_thickness": ("flange-body", "parameter:distance", "realizes", "locked"),
-        "socket.mount_hole_diameter": ("mount-0-profile", "parameter:radius", "realizes", "locked"),
-        "socket.mount_hole_count": ("mount-3-cut", "port:result", "realizes", "locked"),
-        "socket.mount_hole_bcd": ("mount-0-placed", "parameter:translation", "realizes", "locked"),
+        "socket.mount_hole_diameter": tuple(mount_diameter_targets),
+        "socket.mount_hole_count": tuple(mount_count_targets),
+        "socket.mount_hole_bcd": tuple(mount_center_targets),
         "socket.closed_bottom": ("cavity-placed", "parameter:translation", "realizes", "locked"),
     }
     return graph(FAMILY_ID, nodes, current, tuple(requirements), {

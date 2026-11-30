@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
-from .._simple import circle_profile, cut, extrude, graph, polygon_profile, transform, union
+from .._simple import (
+    circle_profile, cut, extrude, finite_number, graph, polygon_profile, transform, union,
+    validate_dimensions,
+)
 
 FAMILY_ID = "slotted_din_rail_th35_7_5"
 PACK_VERSION = "slotted-din-rail.v1"
@@ -16,15 +19,18 @@ class RuleRejection(ValueError):
 
 
 def validate_parameters(payload):
-    required = ("rail_length", "rail_width", "rail_height", "rail_thickness", "slot_width",
-                "slot_length", "slot_count", "profile_inner_width", "slot_pitch")
-    missing = [name for name in required if name not in payload]
-    if missing:
-        raise RuleRejection([{"code": "MISSING_REQUIRED", "fields": missing}])
-    rows = ((50.0, 2), (100.0, 4), (300.0, 12), (600.0, 24))
-    index = int(payload.get("model_index", -1))
-    if index < 0 or index >= len(rows) or abs(float(payload["rail_length"]) - rows[index][0]) > 1e-9 \
-            or int(payload["slot_count"]) != rows[index][1]:
+    dimensions = ("rail_length", "rail_width", "rail_height", "rail_thickness", "slot_width",
+                  "slot_length", "profile_inner_width", "slot_pitch")
+    validate_dimensions(payload, dimensions + ("slot_count",), RuleRejection)
+    side_relief = payload.get("side_relief", 0)
+    if not finite_number(side_relief) or side_relief != 0:
+        raise RuleRejection([{"code": "UNSUPPORTED_SIDE_RELIEF", "field": "side_relief"}])
+    if type(payload["slot_count"]) is not int:
+        raise RuleRejection([{"code": "CATALOG_MISMATCH", "field": "slot_count"}])
+    rows = ((50, 2), (100, 4), (300, 12), (600, 24))
+    index = payload.get("model_index")
+    if (not finite_number(index) or index not in range(len(rows))
+            or (payload["rail_length"], payload["slot_count"]) != rows[int(index)]):
         raise RuleRejection([{"code": "CATALOG_MISMATCH", "field": "model_index"}])
     if payload["slot_width"] >= payload["profile_inner_width"]:
         raise RuleRejection([{"code": "SLOT_WIDTH_EXCEEDS_WEB", "field": "slot_width"}])
@@ -32,11 +38,13 @@ def validate_parameters(payload):
         raise RuleRejection([{"code": "SLOT_PITCH_CONFLICT", "field": "slot_pitch"}])
     if payload["rail_thickness"] * 2 >= payload["rail_height"]:
         raise RuleRejection([{"code": "THICKNESS_EXCEEDS_HEIGHT", "field": "rail_thickness"}])
+    if (payload["rail_width"] <= payload["profile_inner_width"]
+            or abs((payload["rail_width"] - payload["profile_inner_width"]) / 2 - 4.0) > 1e-9
+            or abs(payload["rail_length"] - payload["slot_count"] * payload["slot_pitch"]) > 1e-9
+            or payload["slot_length"] <= payload["slot_width"]
+            or (payload["slot_count"] - 1) * payload["slot_pitch"] + payload["slot_length"] > payload["rail_length"]):
+        raise RuleRejection([{"code": "GEOMETRY_RULE", "field": "rail_profile_or_pattern"}])
     return dict(payload)
-
-
-def _reqs(requirements):
-    return tuple(requirements)
 
 
 def build_graph(payload, *, requirements=()):
@@ -57,6 +65,7 @@ def build_graph(payload, *, requirements=()):
     nodes = [profile, body, centered]
     current = centered.id
     count = int(p["slot_count"])
+    slot_width_targets, slot_length_targets, slot_count_targets, slot_pitch_targets = [], [], [], []
     first_center = -float(p["slot_pitch"]) * (count - 1) / 2
     for index in range(count):
         center = first_center + index * float(p["slot_pitch"])
@@ -83,17 +92,25 @@ def build_graph(payload, *, requirements=()):
                       bridge_profile, bridge_tool, bridge, first_union, slot_tool,
                       cut(final, current, slot_tool.id)))
         current = final
+        slot_width_targets.extend((node.id, "parameter:radius", "realizes", "locked")
+                                  for node in (slot_profile, second_profile))
+        slot_length_targets.extend((
+            (bridge_profile.id, "parameter:points", "realizes", "locked"),
+            (slot_tool.id, "port:result", "supports", "locked"),
+        ))
+        slot_count_targets.append((slot_tool.id, "port:result", "realizes", "locked"))
+        slot_pitch_targets.append((bridge.id, "parameter:translation", "realizes", "locked"))
     binding_specs = {
         "rail.length": ("rail-body", "parameter:distance", "realizes", "locked"),
         "rail.width": ("rail-profile", "parameter:points", "realizes", "locked"),
         "rail.height": ("rail-profile", "parameter:points", "realizes", "locked"),
         "rail.thickness": ("rail-profile", "parameter:points", "realizes", "locked"),
-        "rail.slot_width": ("slot-0-profile", "parameter:radius", "realizes", "locked"),
-        "rail.slot_length": ("slot-0-bridge-profile", "parameter:points", "realizes", "locked"),
-        "rail.slot_count": (f"rail-cut-{count - 1}", "port:result", "realizes", "locked"),
-        "rail.slot_pitch": ("slot-0-first", "parameter:translation", "realizes", "locked"),
+        "rail.slot_width": tuple(slot_width_targets),
+        "rail.slot_length": tuple(slot_length_targets),
+        "rail.slot_count": tuple(slot_count_targets),
+        "rail.slot_pitch": tuple(slot_pitch_targets),
     }
-    return graph(FAMILY_ID, nodes, current, _reqs(requirements), {
+    return graph(FAMILY_ID, nodes, current, requirements, {
         "pack_version": PACK_VERSION,
         "source_commit": SOURCE_COMMIT,
         "source_ref": "work/benchcad-source/benchcad-2-035f467-raw/designs/slotted_din_rail",

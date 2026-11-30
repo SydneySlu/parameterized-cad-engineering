@@ -1,6 +1,13 @@
+import importlib.util
+import json
 from pathlib import Path
+import subprocess
+import sys
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
+
+import cadquery as cq
 
 from cadv2 import Requirement, execute, graph_json, parse_graph, validate_graph
 from cadv2.packs.clevis_fork_head import RuleRejection as ClevisRejection, build_graph as build_clevis
@@ -8,10 +15,6 @@ from cadv2.packs.slotted_din_rail import RuleRejection as RailRejection, build_g
 from cadv2.packs.speaker_pole_mount_socket import RuleRejection as SocketRejection, build_graph as build_socket
 from cadv2.packs._simple import arc_polygon_profile, graph, union, revolve
 from cadv2.registry import PHASE3_OPERATIONS
-import json
-from pathlib import Path
-import subprocess
-import sys
 
 
 RAIL = {"rail_length": 100, "rail_width": 35, "rail_height": 7.5, "rail_thickness": 1,
@@ -26,6 +29,14 @@ SOCKET = {"bore_d": 35, "cup_outer_d": 41, "flange_od": 118, "flange_t": 2,
 class Phase3FamilyTests(unittest.TestCase):
     def _requirements(self):
         return (Requirement("body", "phase3.body", True, "1", 0, "body.valid"),)
+
+    def _frozen_requirements(self, family):
+        document = json.loads(Path("agent-work/data/PHASE-3/requirements-v1.json").read_text())
+        definition = next(item for item in document["families"] if item["directory"] == family)
+        from cadv2 import Requirement
+        return tuple(Requirement(item["id"], f"phase3.{family}.{item['check']}",
+                                 item["expected"], item["unit"], item["tolerance"], item["check"])
+                     for item in definition["requirements"])
 
     def _execute(self, builder, payload):
         graph = builder(payload, requirements=self._requirements())
@@ -85,27 +96,81 @@ class Phase3FamilyTests(unittest.TestCase):
                 self.assertTrue(all(node_id in checked.order for node_id in targets))
                 self.assertGreaterEqual(len(set(targets)), 2)
 
+    def test_all_frozen_requirements_bind_to_feature_instances(self):
+        cases = ((build_rail, RAIL, "slotted_din_rail"),
+                 (build_clevis, CLEVIS, "clevis_fork_head"),
+                 (build_socket, SOCKET, "speaker_pole_mount_socket"))
+        def instances(patterns):
+            return {pattern.format(index) for index in range(4) for pattern in patterns}
+
+        expected_nodes = {
+            "rail.slot_width": instances(("slot-{}-profile", "slot-{}-second-profile")),
+            "rail.slot_length": instances(("slot-{}-bridge-profile", "slot-{}-union-b")),
+            "rail.slot_count": instances(("slot-{}-union-b",)),
+            "rail.slot_pitch": instances(("slot-{}-bridge",)),
+            "socket.mount_hole_diameter": instances(("mount-{}-profile",)),
+            "socket.mount_hole_count": instances(("mount-{}-placed",)),
+            "socket.mount_hole_bcd": instances(("mount-{}-placed",)),
+            "socket.cup_depth": {"flange-body", "cavity-placed", "cavity-cut"},
+        }
+        for builder, payload, family in cases:
+            requirements = self._frozen_requirements(family)
+            graph_value = builder(payload, requirements=requirements)
+            checked = validate_graph(graph_value)
+            for requirement_id, bindings in checked.by_requirement.items():
+                targets = {item.node_id for item in bindings}
+                if requirement_id in expected_nodes:
+                    self.assertEqual(targets, expected_nodes[requirement_id], requirement_id)
+                self.assertNotIn(graph_value.result.node_id, targets)
+                self.assertTrue(all(item.mutability == "locked" for item in bindings))
+            self.assertEqual(len(checked.by_requirement), len(requirements))
+
     def test_geometry_probes_reject_five_counterexamples(self):
-        import importlib.util
         spec = importlib.util.spec_from_file_location("phase3_exp1", "agent-work/data/PHASE-3/run_exp1.py")
         exp1 = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(exp1)
         from experiments.exp1_legacy.runner import build_rail, build_rail_ir, build_clevis, build_clevis_ir, build_socket, build_socket_ir
 
+        def readback(shape):
+            with TemporaryDirectory() as output:
+                step = Path(output) / "counterexample.step"
+                shape.exportStep(str(step))
+                return cq.importers.importStep(str(step)).val()
+
         rail = build_rail(build_rail_ir(RAIL))
-        rail_blind = rail.fuse(__import__("cadquery").Workplane("XY").box(6.3, 6.3, 1).translate((-37.5, 0, 0.5)).val())
+        rail_plug = cq.Workplane("XY").box(6.3, 6.3, 0.05).translate((-37.5, 0, 0.025)).val()
+        rail_blind = readback(rail.fuse(rail_plug))
         self.assertFalse(exp1._feature_checks("slotted_din_rail", RAIL, rail_blind)["passed"])
+        rail_coverage = exp1._check_requirements(
+            "slotted_din_rail", self._frozen_requirements("slotted_din_rail"), RAIL, rail_blind)
+        self.assertLess(rail_coverage["coverage"], 1.0)
+        self.assertTrue(any(not item["passed"] for key, item in rail_coverage["checks"].items()
+                            if key.startswith("rail.slot_")))
 
         clevis = build_clevis(build_clevis_ir(CLEVIS))
-        plug = __import__("cadquery").Solid.makeCylinder(3, 2, __import__("cadquery").Vector(0, 0, 24), __import__("cadquery").Vector(0, 1, 0))
-        self.assertFalse(exp1._feature_checks("clevis_fork_head", CLEVIS, clevis.fuse(plug))["passed"])
+        plug = cq.Solid.makeCylinder(3, 0.05, cq.Vector(0, 4.5, 24), cq.Vector(0, 1, 0))
+        blocked_clevis = readback(clevis.fuse(plug, tol=1e-6))
+        self.assertFalse(exp1._feature_checks("clevis_fork_head", CLEVIS, blocked_clevis)["passed"])
+        clevis_coverage = exp1._check_requirements(
+            "clevis_fork_head", self._frozen_requirements("clevis_fork_head"), CLEVIS, blocked_clevis)
+        self.assertLess(clevis_coverage["coverage"], 1.0)
+        self.assertFalse(clevis_coverage["checks"]["clevis.pin_hole_diameter"]["passed"])
 
         socket = build_socket(build_socket_ir(SOCKET))
-        cq = __import__("cadquery")
-        raised = socket.fuse(cq.Workplane("XY").workplane(offset=-74).circle(18.5).extrude(4).val())
+        raised = readback(socket.fuse(cq.Workplane("XY").workplane(offset=-74).circle(18.5).extrude(0.1).val()))
         self.assertFalse(exp1._feature_checks("speaker_pole_mount_socket", SOCKET, raised)["passed"])
-        bottom_hole = socket.cut(cq.Solid.makeCylinder(1, 4, cq.Vector(0, 0, -77), cq.Vector(0, 0, 1)))
-        self.assertFalse(exp1._feature_checks("speaker_pole_mount_socket", SOCKET, bottom_hole)["passed"])
+        socket_requirements = self._frozen_requirements("speaker_pole_mount_socket")
+        for x in (0, 5, 16):
+            with self.subTest(bottom_hole_x=x):
+                hole = cq.Solid.makeCylinder(1, 4, cq.Vector(x, 0, -77), cq.Vector(0, 0, 1))
+                pierced = readback(socket.cut(hole))
+                bottom_coverage = exp1._check_requirements(
+                    "speaker_pole_mount_socket", socket_requirements, SOCKET, pierced)
+                self.assertFalse(bottom_coverage["features"]["closed_bottom_continuous"])
+                self.assertFalse(bottom_coverage["checks"]["socket.closed_bottom"]["passed"])
+                self.assertEqual(bottom_coverage["passed_count"], 6)
+                self.assertAlmostEqual(bottom_coverage["features"]["bottom_missing_volume_mm3"],
+                                       6.2831853, places=5)
         off_circle = socket.cut(cq.Solid.makeCylinder(3.3, 4, cq.Vector(30, 0, -1), cq.Vector(0, 0, 1)))
         self.assertFalse(exp1._feature_checks("speaker_pole_mount_socket", SOCKET, off_circle)["passed"])
 
@@ -137,6 +202,50 @@ class Phase3FamilyTests(unittest.TestCase):
                 self.assertEqual(slot["coverage"]["total_count"], 8)
                 self.assertEqual(slot["coverage"]["coverage"], 7 / 8)
 
+            normal_output = directory / "normal-output"
+            normal = subprocess.run(
+                [sys.executable, str(runner), "--requirements", str(requirements_path),
+                 "--out", str(normal_output)], cwd=root, capture_output=True, text=True,
+                check=False)
+            self.assertEqual(normal.returncode, 0, normal.stdout + normal.stderr)
+            normal_matrix = json.loads((normal_output / "exp1-results.json").read_text())
+            for family_row in normal_matrix["results"]:
+                for track in ("legacy", "cadv2"):
+                    for slot in (family_row[track], family_row["deformation"][track]):
+                        step = normal_output / slot["step"]
+                        self.assertTrue(step.is_file(), step)
+                        self.assertTrue(cq.importers.importStep(str(step)).val().isValid())
+
+            signed_doc = json.loads(requirements_path.read_text())
+            socket = next(item for item in signed_doc["families"]
+                          if item["directory"] == "speaker_pole_mount_socket")
+            socket["deformation"]["overrides"]["depth"] = 57
+            socket["conflict_case"]["overrides"]["hole_d"] = 6.6
+            rail_variant = signed_doc["families"][0]
+            rail_variant["conflict_case"]["expected_error_code"] = "WRONG_CODE"
+            signed_doc["families"][1]["deformation"]["expect_change"]["clevis.total_length"] = 120
+            with_path = directory / "signed-delta.json"
+            with_path.write_text(json.dumps(signed_doc))
+            signed_output = directory / "signed-output"
+            signed = subprocess.run([sys.executable, str(runner), "--requirements", str(with_path),
+                                     "--out", str(signed_output)], cwd=root, capture_output=True,
+                                    text=True, check=False)
+            self.assertEqual(signed.returncode, 1, signed.stdout + signed.stderr)
+            signed_matrix = json.loads((signed_output / "exp1-results.json").read_text())
+            rail_row, clevis_row, socket_row = signed_matrix["results"]
+            for track in ("legacy", "cadv2"):
+                self.assertFalse(rail_row["conflict"][track]["passed"])
+                self.assertEqual(rail_row["conflict"][track]["expected_error_code"], "WRONG_CODE")
+                self.assertEqual(socket_row["conflict"][track]["status"], "accepted")
+                self.assertFalse(socket_row["conflict"][track]["passed"])
+                delta = socket_row["deformation"][track]["parameter_deformation"]
+                self.assertAlmostEqual(delta["target_deltas"]["socket.cup_depth"], -19)
+                self.assertEqual(delta["expected_target_deltas"]["socket.cup_depth"], 19)
+                self.assertFalse(delta["passed"])
+                report = clevis_row["deformation"][track]["parameter_deformation"]
+                self.assertEqual(report["expected_target_deltas"]["clevis.total_length"], 120)
+                self.assertFalse(report["passed"])
+
             failure_output = directory / "injected-output"
             injected = subprocess.run(
                 [sys.executable, str(runner), "--requirements", str(requirements_path),
@@ -147,7 +256,66 @@ class Phase3FamilyTests(unittest.TestCase):
             self.assertEqual(len(failure_matrix["results"]), 3)
             failed_slot = failure_matrix["results"][0]["cadv2"]
             self.assertEqual(failed_slot["status"], "fail")
-            self.assertEqual(failed_slot["failure"]["stage"], "legal")
+            self.assertEqual(failed_slot["failure"]["stage"], "build")
+            self.assertEqual(failed_slot["error_type"], "RuntimeError")
+            self.assertTrue(failed_slot["message"])
+            self.assertEqual((failed_slot["stage"], failed_slot["error_type"], failed_slot["message"]),
+                             ("build", "RuntimeError", failed_slot["failure"]["message"]))
+
+            spec = importlib.util.spec_from_file_location("phase3_exp1_legacy_failure", runner)
+            exp1 = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(exp1)
+            from experiments.exp1_legacy import runner as legacy
+            make_ir, _ = legacy.BUILDERS["slotted_din_rail"]
+            make_socket_ir, build_legacy_socket = legacy.BUILDERS["speaker_pole_mount_socket"]
+
+            def broken_constructor(ir):
+                raise RuntimeError("injected legacy constructor failure")
+
+            def pierced_socket(ir):
+                shape = build_legacy_socket(ir)
+                hole = cq.Solid.makeCylinder(1, ir.flange_t + 2, cq.Vector(5, 0, -ir.depth - 1))
+                return shape.cut(hole)
+
+            legacy_failure_output = directory / "legacy-injected-output"
+            with patch.dict(legacy.BUILDERS, {"slotted_din_rail": (make_ir, broken_constructor),
+                                             "speaker_pole_mount_socket": (make_socket_ir, pierced_socket)}), \
+                    patch.dict(sys.modules, {"loc_accounting": self._loc_module()}):
+                self.assertEqual(exp1.main(["--requirements", str(requirements_path),
+                                            "--out", str(legacy_failure_output)]), 1)
+            legacy_matrix = json.loads((legacy_failure_output / "exp1-results.json").read_text())
+            self.assertEqual(sum(len(row["slots"]) for row in legacy_matrix["results"]), 6)
+            legacy_failed = legacy_matrix["results"][0]["legacy"]
+            self.assertEqual((legacy_failed["status"], legacy_failed["passed"]), ("fail", False))
+            self.assertEqual(legacy_failed["failure"], {"stage": "build", "error_type": "RuntimeError",
+                                                       "message": "injected legacy constructor failure"})
+            pierced = legacy_matrix["results"][2]["legacy"]
+            self.assertEqual((pierced["status"], pierced["passed"]), ("fail", False))
+            self.assertTrue(pierced["oracle"]["passed"])
+            self.assertFalse(pierced["feature_checks"]["closed_bottom_continuous"])
+            self.assertEqual(pierced["coverage"]["coverage"], 6 / 7)
+
+    def _loc_module(self):
+        path = Path("agent-work/data/PHASE-3/loc_accounting.py")
+        spec = importlib.util.spec_from_file_location("phase3_loc_accounting", path)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        return module
+
+    def test_loc_accounting_partitions_legacy_code_and_excludes_frozen_pack(self):
+        report = self._loc_module().build_report()
+        legacy_sum = (report["legacy_fixture_loc"]
+                      + report["legacy_shared_implementation"]["effective_loc"]
+                      + sum(item["effective_loc"] for item in report["legacy_tracks"].values()))
+        self.assertEqual(legacy_sum, report["legacy_runner_file_loc"])
+        self.assertEqual(report["new_track_common"]["frozen_phase2_loc_excluded"], 121)
+        self.assertEqual(
+            report["new_track_common"]["phase3_increment_loc"],
+            sum(item["net"] for item in report["new_track_common"]["diff"].values()))
+        self.assertEqual(report["tests"]["cadv2"]["current_effective_loc"],
+                         sum(1 for path in Path("tests/cadv2").rglob("*.py")
+                             for line in path.read_text().splitlines()
+                             if line.strip() and not line.lstrip().startswith("#")))
 
 
 if __name__ == "__main__":

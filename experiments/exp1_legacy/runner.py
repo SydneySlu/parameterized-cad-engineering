@@ -1,7 +1,7 @@
 """Isolated legacy vertical CAD chains for the three experiment families."""
 
 from dataclasses import dataclass
-from pathlib import Path
+from math import isfinite
 
 import cadquery as cq
 from OCP.TopoDS import (TopoDS_Shape, TopoDS_Face, TopoDS_Edge, TopoDS_Vertex,
@@ -32,6 +32,20 @@ class LegacyRuleError(ValueError):
     def __init__(self, code, message):
         super().__init__(message)
         self.code = code
+
+
+def _finite_number(value):
+    return type(value) in (int, float) and (type(value) is int or isfinite(value))
+
+
+def _check_required_dimensions(payload, fields):
+    missing = [field for field in fields if field not in payload]
+    if missing:
+        raise LegacyRuleError("MISSING_REQUIRED", f"missing dimensions: {missing}")
+    invalid = [field for field in fields
+               if not _finite_number(payload[field]) or payload[field] <= 0]
+    if invalid:
+        raise LegacyRuleError("INVALID_PARAMETER", f"invalid dimensions: {invalid}")
 
 
 @dataclass(frozen=True)
@@ -75,9 +89,15 @@ class SocketIR:
 
 def build_rail_ir(payload):
     p = dict(payload)
+    _check_required_dimensions(p, ("rail_length", "rail_width", "rail_height", "rail_thickness",
+                                   "slot_width", "slot_length", "profile_inner_width", "slot_pitch", "slot_count"))
+    side_relief = p.get("side_relief", 0)
+    if not _finite_number(side_relief) or side_relief != 0:
+        raise LegacyRuleError("UNSUPPORTED_SIDE_RELIEF", "rail experiment uses the plain return profile")
     rows = ((50, 2), (100, 4), (300, 12), (600, 24))
-    index = int(p.get("model_index", -1))
-    if not 0 <= index < len(rows) or p["rail_length"] != rows[index][0] or p["slot_count"] != rows[index][1]:
+    index = p.get("model_index")
+    if (not _finite_number(index) or index not in range(len(rows))
+            or (p["rail_length"], p["slot_count"]) != rows[int(index)]):
         raise LegacyRuleError("CATALOG_MISMATCH", "rail catalog row mismatch")
     if p["slot_width"] >= p["profile_inner_width"]:
         raise LegacyRuleError("SLOT_WIDTH_EXCEEDS_WEB", "rail slot rules rejected")
@@ -85,6 +105,12 @@ def build_rail_ir(payload):
         raise LegacyRuleError("SLOT_PITCH_CONFLICT", "slot pitch must exceed slot length")
     if p["rail_thickness"] * 2 >= p["rail_height"]:
         raise LegacyRuleError("THICKNESS_EXCEEDS_HEIGHT", "rail wall thickness exceeds section height")
+    if (p["rail_width"] <= p["profile_inner_width"]
+            or abs((p["rail_width"] - p["profile_inner_width"]) / 2 - 4.0) > 1e-9
+            or abs(p["rail_length"] - p["slot_count"] * p["slot_pitch"]) > 1e-9
+            or p["slot_length"] <= p["slot_width"]
+            or (p["slot_count"] - 1) * p["slot_pitch"] + p["slot_length"] > p["rail_length"]):
+        raise LegacyRuleError("GEOMETRY_RULE", "rail profile or centered slot pattern rejected")
     return RailIR(float(p["rail_length"]), float(p["rail_width"]), float(p["rail_height"]),
                   float(p["rail_thickness"]), float(p["slot_width"]), float(p["slot_length"]),
                   int(p["slot_count"]), float(p["profile_inner_width"]), float(p["slot_pitch"]))
@@ -104,10 +130,16 @@ def build_rail(ir):
 
 def build_clevis_ir(payload):
     p = dict(payload)
-    if p["b"] != 6 or p["d1"] != 6 or p["is_long"] not in (0, 1):
+    _check_required_dimensions(p, ("d1", "l1", "d2", "a", "b", "d3", "l2", "l3", "l4"))
+    if "is_long" not in p:
+        raise LegacyRuleError("MISSING_REQUIRED", "missing is_long")
+    variant = p["is_long"]
+    if not _finite_number(variant) or variant not in (0, 1):
+        raise LegacyRuleError("CATALOG_MISMATCH", "clevis variant mismatch")
+    if (p["d1"], p["d2"], p["a"], p["b"], p["d3"], p["l4"]) != (6, 6, 12, 6, 10, 9):
         raise LegacyRuleError("CATALOG_MISMATCH", "clevis catalog row mismatch")
-    row = ((12, 24, 31, 9), (24, 36, 43, 9))[p["is_long"]]
-    if (p["l1"], p["l2"], p["l3"], p["l4"]) != row:
+    row = ((12, 24, 31), (24, 36, 43))[int(variant)]
+    if (p["l1"], p["l2"], p["l3"]) != row:
         raise LegacyRuleError("CATALOG_MISMATCH", "clevis dimensions mismatch")
     return ClevisIR(*(float(p[key]) if key != "is_long" else int(p[key])
                       for key in ("d1", "is_long", "l1", "d2", "a", "b", "d3", "l2", "l3", "l4")))
@@ -139,10 +171,13 @@ def build_clevis(ir):
 
 def build_socket_ir(payload):
     p = dict(payload)
-    if p["hole_d"] != 6.6 or not p["cup_outer_d"] < p["hole_bcd"] < p["flange_od"]:
+    _check_required_dimensions(p, ("bore_d", "cup_outer_d", "flange_od", "flange_t",
+                                   "depth", "hole_d", "hole_bcd", "bottom_radius"))
+    if abs(p["hole_d"] - 6.6) > 1e-9:
         raise LegacyRuleError("CATALOG_MISMATCH", "socket catalog row mismatch")
-    if p["cup_outer_d"] - 2 * p["flange_t"] < p["bore_d"] + 2:
-        raise LegacyRuleError("GEOMETRY_RULE", "socket wall clearance rejected")
+    if (p["cup_outer_d"] - 2 * p["flange_t"] < p["bore_d"] + 2
+            or p["cup_outer_d"] >= 50.8 or not p["cup_outer_d"] < p["hole_bcd"] < p["flange_od"]):
+        raise LegacyRuleError("GEOMETRY_RULE", "socket wall clearance or diameter ordering rejected")
     if p["depth"] <= 2 * p["flange_t"] or p["bottom_radius"] >= p["cup_outer_d"] / 4:
         raise LegacyRuleError("GEOMETRY_RULE", "socket depth or bottom radius rejected")
     return SocketIR(*(float(p[key]) for key in ("bore_d", "cup_outer_d", "flange_od", "flange_t", "depth", "hole_d", "hole_bcd", "bottom_radius")))
@@ -171,29 +206,39 @@ BUILDERS = {
 }
 
 
-def run_legacy_case(family, payload, output):
-    output.mkdir(parents=True, exist_ok=True)
+def run_legacy_case(family, payload, output, *, reject_only=False):
     ir_builder, constructor = BUILDERS[family]
+    result = {"family": family, "status": "fail", "passed": False, "rejected": False,
+              "build_attempted": False, "step_written": False}
+    stage = "rule_check"
+    step = output / "part.step"
     try:
-        ir = ir_builder(payload)
-    except Exception as exc:
-        return {"family": family, "status": "rejected", "passed": False,
-                "rejected": True, "build_attempted": False, "step_written": False,
-                "error": str(exc), "error_code": getattr(exc, "code", "RULE_REJECTED")}
-    try:
+        try:
+            ir = ir_builder(payload)
+        except LegacyRuleError as exc:
+            return dict(result, status="rejected", rejected=True, error_code=exc.code,
+                        failure={"stage": stage, "error_type": type(exc).__name__, "message": str(exc)})
+        if reject_only:
+            return dict(result, status="accepted")
+        stage = "build"
+        result["build_attempted"] = True
         shape = constructor(ir)
-        step = output / "part.step"
+        if not shape.isValid() or len(shape.Solids()) != 1:
+            raise ValueError("Legacy construction did not produce a valid single solid.")
+        stage = "step_export"
+        output.mkdir(parents=True, exist_ok=True)
         shape.exportStep(str(step))
+        result["step_written"] = step.is_file()
+        if not result["step_written"] or not step.stat().st_size:
+            raise ValueError("STEP export produced no data.")
+        stage = "step_readback"
         readback = cq.importers.importStep(str(step)).val()
-        passed = shape.isValid() and len(shape.Solids()) == 1 and readback.isValid() and len(readback.Solids()) == 1
-        return {"family": family, "status": "pass" if passed else "fail", "passed": passed,
-                "rejected": False,
-                "build_attempted": True, "step_written": step.exists(), "valid": readback.isValid(),
-                "solids": len(readback.Solids()),
-                "step": str(step), "volume_mm3": readback.Volume(),
-                "bbox_mm": (readback.BoundingBox().xlen, readback.BoundingBox().ylen,
-                            readback.BoundingBox().zlen)}
+        solids = len(readback.Solids())
+        if not readback.isValid() or solids != 1:
+            raise ValueError("STEP readback did not produce a valid single solid.")
+        box = readback.BoundingBox()
+        return dict(result, status="pass", passed=True, valid=True, solids=solids, step=str(step),
+                    volume_mm3=readback.Volume(), bbox_mm=(box.xlen, box.ylen, box.zlen))
     except Exception as exc:
-        return {"family": family, "status": "fail", "passed": False,
-                "rejected": False,
-                "build_attempted": True, "step_written": (output / "part.step").exists(), "error": str(exc)}
+        return dict(result, step_written=step.is_file(),
+                    failure={"stage": stage, "error_type": type(exc).__name__, "message": str(exc)})

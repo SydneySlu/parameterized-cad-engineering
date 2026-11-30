@@ -6,6 +6,10 @@ import cadquery as cq
 from runner import LEGACY_CASES, run_legacy_case
 
 
+RAIL_PAYLOAD = LEGACY_CASES["slotted_din_rail"]
+CLEVIS_PAYLOAD = LEGACY_CASES["clevis_fork_head"]
+
+
 class LegacySmokeTests(unittest.TestCase):
     def test_each_legacy_family_has_a_valid_single_solid(self):
         for family, payload in LEGACY_CASES.items():
@@ -28,6 +32,82 @@ class LegacySmokeTests(unittest.TestCase):
                 self.assertFalse(result["build_attempted"], result)
                 self.assertFalse(result["step_written"], result)
                 self.assertFalse(Path(output, "part.step").exists())
+
+    def test_constructor_consumes_each_compiled_ir_field(self):
+        from dataclasses import replace
+        from runner import (build_rail, build_rail_ir, build_clevis, build_clevis_ir,
+                            build_socket, build_socket_ir)
+
+        cases = (
+            (build_rail_ir(LEGACY_CASES["slotted_din_rail"]), build_rail,
+             "length", 101.0, "x"),
+            (build_clevis_ir(LEGACY_CASES["clevis_fork_head"]), build_clevis,
+             "a", 13.0, "x"),
+            (build_socket_ir(LEGACY_CASES["speaker_pole_mount_socket"]), build_socket,
+             "depth", 79.0, "z"),
+        )
+        for ir, constructor, field, value, axis in cases:
+            with self.subTest(field=field), TemporaryDirectory() as output:
+                original = constructor(ir)
+                altered = constructor(replace(ir, **{field: value}))
+                step = Path(output, "altered.step")
+                altered.exportStep(str(step))
+                readback = cq.importers.importStep(str(step)).val()
+                actual = getattr(readback.BoundingBox(), f"{axis}len")
+                expected = value + ir.flange_t if field == "depth" else value
+                self.assertNotAlmostEqual(getattr(original.BoundingBox(), f"{axis}len"), actual)
+                self.assertAlmostEqual(actual, expected, places=3)
+
+    def test_legacy_and_cadv2_rule_boundaries_match(self):
+        from runner import LegacyRuleError, build_rail_ir, build_clevis_ir, build_socket_ir
+        from cadv2.packs.slotted_din_rail import RuleRejection as RailRejection, validate_parameters as validate_rail
+        from cadv2.packs.clevis_fork_head import RuleRejection as ClevisRejection, validate_parameters as validate_clevis
+        from cadv2.packs.speaker_pole_mount_socket import RuleRejection as SocketRejection, validate_parameters as validate_socket
+
+        cases = (
+            (RAIL_PAYLOAD, build_rail_ir, validate_rail, RailRejection, (
+                ({}, None), ({"slot_count": 4.5}, "CATALOG_MISMATCH"),
+                ({"model_index": 1.5}, "CATALOG_MISMATCH"),
+                ({"slot_width": 27}, "SLOT_WIDTH_EXCEEDS_WEB"),
+                ({"slot_pitch": 18}, "SLOT_PITCH_CONFLICT"),
+                ({"rail_thickness": 3.75}, "THICKNESS_EXCEEDS_HEIGHT"),
+                ({"rail_width": 27}, "GEOMETRY_RULE"),
+                ({"side_relief": 1}, "UNSUPPORTED_SIDE_RELIEF"),
+            )),
+            (CLEVIS_PAYLOAD, build_clevis_ir, validate_clevis, ClevisRejection, (
+                ({"is_long": 0.0}, None), ({"is_long": 0.5}, "CATALOG_MISMATCH"),
+                ({"d2": 5}, "CATALOG_MISMATCH"), ({"b": 5}, "CATALOG_MISMATCH"),
+            )),
+            (LEGACY_CASES["speaker_pole_mount_socket"], build_socket_ir, validate_socket, SocketRejection, (
+                ({}, None), ({"hole_d": 6}, "CATALOG_MISMATCH"),
+                ({"hole_bcd": 120}, "GEOMETRY_RULE"), ({"depth": 4}, "GEOMETRY_RULE"),
+                ({"bottom_radius": 10.25}, "GEOMETRY_RULE"),
+                ({"cup_outer_d": 50.8}, "GEOMETRY_RULE"),
+            )),
+        )
+        for base, legacy_check, cadv2_check, rejection, variants in cases:
+            inputs = [({**base, **overrides}, expected) for overrides, expected in variants]
+            for field in base:
+                missing = "CATALOG_MISMATCH" if field == "model_index" else "MISSING_REQUIRED"
+                if field == "side_relief":
+                    missing = None
+                inputs.append(({key: value for key, value in base.items() if key != field}, missing))
+                inputs.append(({**base, field: str(base[field])}, None))
+            for payload, expected in inputs:
+                with self.subTest(family=legacy_check.__name__, payload=payload):
+                    outcomes = []
+                    for check, error in ((legacy_check, LegacyRuleError), (cadv2_check, rejection)):
+                        try:
+                            check(payload)
+                        except error as exc:
+                            outcomes.append(exc.code if isinstance(exc, LegacyRuleError) else exc.errors[0]["code"])
+                        else:
+                            outcomes.append(None)
+                    self.assertEqual(outcomes[0], outcomes[1])
+                    if expected is not None or all(type(value) is not str for value in payload.values()):
+                        self.assertEqual(outcomes[0], expected)
+                    else:
+                        self.assertIsNotNone(outcomes[0])
 
     def test_parameter_deformations_change_geometry_and_roundtrip(self):
         from runner import build_rail, build_rail_ir, build_clevis, build_clevis_ir, build_socket, build_socket_ir
