@@ -80,7 +80,8 @@ class Phase3FamilyTests(unittest.TestCase):
     def test_phase3_extension_manifest_is_strict_and_complete(self):
         manifest = json.loads(Path("agent-work/typed-cad-ir/PHASE-3/operation-graph-v1-extensions.json").read_text())
         self.assertEqual(set(manifest["operations"]), set(PHASE3_OPERATIONS))
-        self.assertNotIn("solid.loft.v1", manifest["operations"])
+        from cadv2.backend import PHASE3_KERNELS
+        self.assertEqual(set(manifest["operations"]), set(PHASE3_KERNELS))
 
     def test_feature_bindings_target_distinct_reachable_nodes(self):
         cases = ((build_rail, RAIL, ("rail.length", "rail.width")),

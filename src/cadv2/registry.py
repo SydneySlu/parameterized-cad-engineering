@@ -21,10 +21,11 @@ class Operation:
     inputs: Mapping[str, str]
     parameters: Mapping[str, Parameter]
     output: str
+    ordered_profiles: bool = False
 
 
-def _spec(inputs, parameters, output):
-    return Operation(MappingProxyType(inputs), MappingProxyType(parameters), output)
+def _spec(inputs, parameters, output, *, ordered_profiles=False):
+    return Operation(MappingProxyType(inputs), MappingProxyType(parameters), output, ordered_profiles)
 
 
 _profile_plane = Parameter("1", "plane", Quantity("XY", "1"))
@@ -59,6 +60,15 @@ PHASE3_OPERATIONS = MappingProxyType({
     }, "profile"),
     "boolean.union.v1": _spec({"left": "solid", "right": "solid"}, {}, "solid"),
     "boolean.intersect.v1": _spec({"left": "solid", "right": "solid"}, {}, "solid"),
+    "profile.multi_arc_polygon.v1": _spec({}, {
+        "points": Parameter("mm", "polygon"),
+        "segments": Parameter("mm", "arc_midpoints"),
+        "plane": _profile_plane,
+    }, "profile"),
+    "solid.loft.v1": _spec({}, {
+        "stations": Parameter("mm", "stations"),
+        "ruled": Parameter("1", "boolean", Quantity(False, "1")),
+    }, "solid", ordered_profiles=True),
 })
 
 

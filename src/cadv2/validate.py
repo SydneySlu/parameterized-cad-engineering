@@ -46,6 +46,10 @@ _VALUE_TYPES = {
     "vec3": lambda v: _vector(v, 3),
     "axis": lambda v: _vector(v, 3) and any(v),
     "plane": lambda v: isinstance(v, str) and v in {"XY", "XZ", "YZ"},
+    "arc_midpoints": lambda v: isinstance(v, (tuple, list)) and bool(v) and all(_vector(p, 3) for p in v),
+    "stations": lambda v: isinstance(v, (tuple, list)) and len(v) >= 2
+    and all(map(_number, v)) and all(a < b for a, b in zip(v, v[1:])),
+    "boolean": lambda v: type(v) is bool,
 }
 
 
@@ -73,6 +77,21 @@ def _check_parameters(node):
         points = node.parameters["points"].value
         _require(type(index) is int and 0 <= index < len(points) - 1,
                  "INVALID_PARAMETER", "Arc index must identify a polygon segment.", node.id)
+    if node.operation == "profile.multi_arc_polygon.v1":
+        values = operation_parameters(node)
+        indices = [segment[0] for segment in values["segments"]]
+        _require(len(set(indices)) == len(indices) and all(
+            type(i) is int and 0 <= i < len(values["points"]) for i in indices),
+            "INVALID_PARAMETER", "Arc indices must identify distinct polygon segments.", node.id)
+
+
+def _input_types(node, spec):
+    if spec.ordered_profiles:
+        stations = operation_parameters(node)["stations"]
+        return {f"section-{index}": "profile" for index in range(len(stations))}
+    return spec.inputs
+
+
 def _output_type(reference, nodes, owner=None):
     _require(isinstance(reference, Ref) and _identifier(reference.node_id) and reference.node_id in nodes,
              "UNKNOWN_REFERENCE", "Output reference must name a graph node.", owner)
@@ -102,11 +121,15 @@ def validate_graph(graph: Graph) -> ValidatedGraph:
     sorter = TopologicalSorter()
     dependencies = {}
     for node in nodes.values():
-        expected = operation_spec(node.operation).inputs
+        spec = operation_spec(node.operation)
+        expected = _input_types(node, spec)
         _require(node.inputs.keys() == expected.keys(), "INPUT_PORTS", "Input ports must match operation spec.", node.id)
         for name, reference in node.inputs.items():
             _require(_output_type(reference, nodes, node.id) == expected[name],
                      "PORT_TYPE_MISMATCH", f"Incompatible type at port {name}.", node.id)
+        if spec.ordered_profiles:
+            planes = {operation_parameters(nodes[ref.node_id])["plane"] for ref in node.inputs.values()}
+            _require(len(planes) == 1, "INVALID_PARAMETER", "Loft sections must have a common plane.", node.id)
         dependencies[node.id] = tuple(dict.fromkeys(node.inputs[name].node_id for name in expected))
         sorter.add(node.id, *dependencies[node.id])
     try:

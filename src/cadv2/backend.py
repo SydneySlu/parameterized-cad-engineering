@@ -24,6 +24,10 @@ def _arc_polygon(cq, inputs, *, points, arc_index, arc_midpoint, plane):
                                            int(arc_index), tuple(arc_midpoint)), plane)
 
 
+def _multi_arc_polygon(cq, inputs, *, points, segments, plane):
+    return ProfileGeometry("multi_arc_polygon", (tuple(map(tuple, points)), tuple(map(tuple, segments))), plane)
+
+
 def _profile_workplane(cq, profile):
     if not isinstance(profile, ProfileGeometry):
         raise TypeError("profile input is not a registered profile geometry")
@@ -34,14 +38,28 @@ def _profile_workplane(cq, profile):
         return workplane.circle(profile.value)
     if profile.kind == "arc_polygon":
         points, arc_index, midpoint = profile.value
-        result = workplane.moveTo(*points[0])
-        for index, point in enumerate(points[1:], start=1):
-            if index - 1 == arc_index:
-                result = result.threePointArc(midpoint, point)
-            else:
-                result = result.lineTo(*point)
-        return result.close()
-    raise TypeError(f"unknown profile geometry {profile.kind!r}")
+        arcs = {arc_index: midpoint}
+    elif profile.kind == "multi_arc_polygon":
+        points, segments = profile.value
+        arcs = {index: (x, y) for index, x, y in segments}
+    else:
+        raise TypeError(f"unknown profile geometry {profile.kind!r}")
+    result = workplane.moveTo(*points[0])
+    endpoints = (*points[1:], points[0]) if len(points) - 1 in arcs else points[1:]
+    for index, point in enumerate(endpoints):
+        if index in arcs:
+            result = result.threePointArc(arcs[index], point)
+        else:
+            result = result.lineTo(*point)
+    return result.close()
+
+
+def _loft(cq, inputs, *, stations, ruled):
+    wires = []
+    for index, station in enumerate(stations):
+        workplane = _profile_workplane(cq, inputs[f"section-{index}"])
+        wires.append(workplane.val().translate(workplane.plane.zDir * station))
+    return cq.Solid.makeLoft(wires, ruled).clean()
 
 
 def _extrude(cq, inputs, *, distance):
@@ -88,6 +106,8 @@ PHASE3_KERNELS = MappingProxyType({
     "profile.arc_polygon.v1": _arc_polygon,
     "boolean.union.v1": _union,
     "boolean.intersect.v1": _intersect,
+    "profile.multi_arc_polygon.v1": _multi_arc_polygon,
+    "solid.loft.v1": _loft,
 })
 
 

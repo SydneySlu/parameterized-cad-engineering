@@ -1,9 +1,11 @@
 {
   "base_version": "cadv2.operation-graph.v1",
-  "operations": ["boolean.union.v1", "boolean.intersect.v1", "profile.arc_polygon.v1"],
+  "operations": ["boolean.union.v1", "boolean.intersect.v1", "profile.arc_polygon.v1", "profile.multi_arc_polygon.v1", "solid.loft.v1"],
   "notes": {
     "boolean.union.v1": "Fuse two solid operands.",
     "boolean.intersect.v1": "Intersect two solid operands.",
-    "profile.arc_polygon.v1": "Create an immutable polygon profile with one circular arc segment."
+    "profile.arc_polygon.v1": "Create an immutable polygon profile with one circular arc segment.",
+    "profile.multi_arc_polygon.v1": "Closed immutable profile. Each segments entry is [zero-based edge index, midpoint x, midpoint y] in sketch coordinates. The closing edge may also be curved.",
+    "solid.loft.v1": "Solid through at least two parallel profiles on a common coordinate plane. Input ports section-0 through section-(n-1) correspond to strictly increasing signed stations along the plane normal in mm. Optional ruled selects straight interpolation and defaults to false."
   }
 }

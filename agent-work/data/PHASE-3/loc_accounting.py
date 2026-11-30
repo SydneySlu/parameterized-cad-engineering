@@ -6,6 +6,8 @@ import subprocess
 
 ROOT = Path(__file__).resolve().parents[3]
 BASE = "ddfa0937a73a8637f5aa1afe0e5d898a0ca38910"
+PHASE3A = "2dba2cf409e6855481940ccabd0e56fa4de26322"
+TAILPIECE = "stop_bar_tailpiece"
 
 
 def _effective_lines(source):
@@ -17,8 +19,9 @@ def _effective(path):
     return len(_effective_lines(path.read_text(encoding="utf-8")))
 
 
-def _changed(path):
-    result = subprocess.run(["git", "diff", "--unified=0", BASE, "--", str(path)],
+def _changed(path, base=BASE, end=None):
+    revisions = [base, end] if end else [base]
+    result = subprocess.run(["git", "diff", "--unified=0", *revisions, "--", str(path)],
                             cwd=ROOT, check=True, capture_output=True, text=True)
     added = deleted = 0
     for line in result.stdout.splitlines():
@@ -31,11 +34,18 @@ def _changed(path):
     return {"added": added, "deleted": deleted, "net": added - deleted}
 
 
-def _bucket(prefix, *, exclude=()):
+def _bucket(prefix, *, exclude=(), base=BASE, end=None):
     files = sorted(path for path in (ROOT / prefix).rglob("*.py")
                    if not any(part in exclude for part in path.relative_to(ROOT / prefix).parts))
     return {"files": len(files), "current_effective_loc": sum(_effective(path) for path in files),
-            "diff": {str(path.relative_to(ROOT)): _changed(path) for path in files}}
+            "diff": {str(path.relative_to(ROOT)): _changed(path, base, end) for path in files}}
+
+
+def _core_loc(*, base=BASE, end=None):
+    core = _bucket("src/cadv2", exclude=("packs", "tests"), base=base, end=end)["diff"]
+    diff = {path: change for path, change in core.items() if change["added"] or change["deleted"]}
+    return {"modified_files": len(diff), "diff": diff,
+            **{key: sum(change[key] for change in diff.values()) for key in ("added", "deleted", "net")}}
 
 
 def _definition_lines(source, names):
@@ -79,9 +89,8 @@ def build_report():
         legacy_tracks[family] = {"effective_loc": len(family_lines),
                                  "rule_loc": len(_definition_lines(legacy_source, (rules,))),
                                  "rule_loc_included_in_family_total": True}
-    shared = _bucket("src/cadv2", exclude=("packs", "tests"))
-    shared["modified_files"] = sum(1 for change in shared["diff"].values()
-                                   if change["added"] or change["deleted"])
+    shared = _core_loc(end=PHASE3A)
+    shared_3b = _core_loc(base=PHASE3A)
     primitive_accounting = [
         {"operation": "boolean.union.v1", "trigger_families": families,
          "net_implementation_loc": 4, "allocation": "union kernel, dispatch and registry"},
@@ -93,11 +102,11 @@ def build_report():
         {"operation": "contract_and_registry_adaptation", "trigger_families": families,
          "net_implementation_loc": 15, "allocation": "shared dispatch, operation lookup, schema extension and compatibility adapters"},
     ]
-    shared_net = sum(change["net"] for change in shared["diff"].values())
+    shared_net = shared["net"]
     primitive_net = sum(item["net_implementation_loc"] for item in primitive_accounting)
-    if shared_net != 47 or primitive_net != shared_net:
+    if shared["modified_files"] != 5 or shared_net != 47 or primitive_net != shared_net:
         raise ValueError(f"shared core LOC allocation mismatch: diff={shared_net}, allocated={primitive_net}")
-    common_diff = _bucket("src/cadv2/packs", exclude=families)["diff"]
+    common_diff = _bucket("src/cadv2/packs", exclude=(*families, TAILPIECE))["diff"]
     common_changes = {
         path: values for path, values in common_diff.items()
         if values["added"] or values["deleted"]
@@ -123,6 +132,20 @@ def build_report():
         "tests": {"cadv2": _bucket("tests/cadv2"),
                   "legacy": _bucket("experiments/exp1_legacy", exclude=("runner.py", "__init__.py"))},
         "primitive_accounting": primitive_accounting,
+        "phase3b": {
+            "baseline": PHASE3A,
+            "shared_core": shared_3b,
+            "operations": ["solid.loft.v1", "profile.multi_arc_polygon.v1"],
+            "trigger_family": TAILPIECE,
+            "pack": {
+                **_bucket(f"src/cadv2/packs/{TAILPIECE}", base=PHASE3A),
+                "rule_loc": len(_definition_lines(
+                    (ROOT / f"src/cadv2/packs/{TAILPIECE}/__init__.py").read_text(encoding="utf-8"),
+                    ("validate_parameters",))),
+                "rule_loc_included_in_family_total": True,
+            },
+            "tests": _bucket("tests/cadv2", base=PHASE3A),
+        },
     }
 
 
