@@ -1,0 +1,295 @@
+{
+  "version": "phase3.exp1.requirements.v1",
+  "baseline": "ddfa0937a73a8637f5aa1afe0e5d898a0ca38910",
+  "source_commit": "035f467142888edfd0bd7cd73906f9b155c8f43c",
+  "denominator": {
+    "logical_slots": 6,
+    "tracks": [
+      "legacy",
+      "cadv2"
+    ],
+    "families": [
+      "slotted_din_rail_th35_7_5",
+      "clevis_fork_head",
+      "speaker_pole_mount_socket"
+    ],
+    "retain_failed_timed_out_blocked_unverified_and_undelivered": true
+  },
+  "families": [
+    {
+      "directory": "slotted_din_rail",
+      "family_id": "slotted_din_rail_th35_7_5",
+      "source_spec": "work/benchcad-source/benchcad-2-035f467-raw/designs/slotted_din_rail/spec.py",
+      "legal_case": {
+        "rail_length": 100.0,
+        "rail_width": 35.0,
+        "rail_height": 7.5,
+        "rail_thickness": 1.0,
+        "slot_width": 6.3,
+        "slot_length": 18.0,
+        "slot_count": 4,
+        "profile_inner_width": 27.0,
+        "slot_pitch": 25.0,
+        "side_relief": 0,
+        "model_index": 1
+      },
+      "conflict_case": {
+        "overrides": {
+          "slot_width": 28.0
+        },
+        "expected_error_code": "SLOT_WIDTH_EXCEEDS_WEB"
+      },
+      "deformation": {
+        "overrides": {
+          "model_index": 0,
+          "rail_length": 50.0,
+          "slot_count": 2
+        },
+        "expect_change": {
+          "rail.length": -50.0,
+          "rail.slot_count": -2
+        },
+        "expect_hold": {
+          "rail.width": 35.0,
+          "rail.height": 7.5,
+          "rail.thickness": 1.0,
+          "rail.slot_width": 6.3,
+          "rail.slot_length": 18.0,
+          "rail.slot_pitch": 25.0
+        }
+      },
+      "requirements": [
+        {
+          "id": "rail.length",
+          "expected": 100.0,
+          "unit": "mm",
+          "tolerance": 0.001,
+          "check": "bbox-long-axis"
+        },
+        {
+          "id": "rail.width",
+          "expected": 35.0,
+          "unit": "mm",
+          "tolerance": 0.001,
+          "check": "bbox-profile-width"
+        },
+        {
+          "id": "rail.height",
+          "expected": 7.5,
+          "unit": "mm",
+          "tolerance": 0.001,
+          "check": "bbox-profile-height"
+        },
+        {
+          "id": "rail.thickness",
+          "expected": 1.0,
+          "unit": "mm",
+          "tolerance": 0.001,
+          "check": "sheet-wall-distance"
+        },
+        {
+          "id": "rail.slot_width",
+          "expected": 6.3,
+          "unit": "mm",
+          "tolerance": 0.001,
+          "check": "slot-profile-width"
+        },
+        {
+          "id": "rail.slot_length",
+          "expected": 18.0,
+          "unit": "mm",
+          "tolerance": 0.001,
+          "check": "slot-profile-length"
+        },
+        {
+          "id": "rail.slot_count",
+          "expected": 4,
+          "unit": "1",
+          "tolerance": 0.0,
+          "check": "through-slot-count"
+        },
+        {
+          "id": "rail.slot_pitch",
+          "expected": 25.0,
+          "unit": "mm",
+          "tolerance": 0.001,
+          "check": "slot-center-spacing"
+        }
+      ]
+    },
+    {
+      "directory": "clevis_fork_head",
+      "family_id": "clevis_fork_head",
+      "source_spec": "work/benchcad-source/benchcad-2-035f467-raw/designs/clevis_fork_head/spec.py",
+      "legal_case": {
+        "d1": 6.0,
+        "is_long": 0,
+        "l1": 12.0,
+        "d2": 6.0,
+        "a": 12.0,
+        "b": 6.0,
+        "d3": 10.0,
+        "l2": 24.0,
+        "l3": 31.0,
+        "l4": 9.0
+      },
+      "conflict_case": {
+        "overrides": {
+          "b": 5.0
+        },
+        "expected_error_code": "CATALOG_MISMATCH"
+      },
+      "deformation": {
+        "overrides": {
+          "is_long": 1,
+          "l1": 24.0,
+          "l2": 36.0,
+          "l3": 43.0
+        },
+        "expect_change": {
+          "clevis.pin_hole_axis_height": 12.0,
+          "clevis.total_length": 12.1347034251
+        },
+        "expect_hold": {
+          "clevis.pin_hole_diameter": 6.0,
+          "clevis.fork_gap": 6.0,
+          "clevis.head_width": 12.0
+        }
+      },
+      "requirements": [
+        {
+          "id": "clevis.pin_hole_diameter",
+          "expected": 6.0,
+          "unit": "mm",
+          "tolerance": 0.001,
+          "check": "transverse-cylinder-diameter"
+        },
+        {
+          "id": "clevis.pin_hole_axis_height",
+          "expected": 24.0,
+          "unit": "mm",
+          "tolerance": 0.001,
+          "check": "transverse-cylinder-axis"
+        },
+        {
+          "id": "clevis.fork_gap",
+          "expected": 6.0,
+          "unit": "mm",
+          "tolerance": 0.001,
+          "check": "parallel-fork-face-distance"
+        },
+        {
+          "id": "clevis.head_width",
+          "expected": 12.0,
+          "unit": "mm",
+          "tolerance": 0.001,
+          "check": "head-bbox-width"
+        },
+        {
+          "id": "clevis.total_length",
+          "expected": 30.6042320024,
+          "nominal": 31.0,
+          "unit": "mm",
+          "tolerance": 0.001,
+          "check": "catalog-overall-length-brep"
+        }
+      ]
+    },
+    {
+      "directory": "speaker_pole_mount_socket",
+      "family_id": "speaker_pole_mount_socket",
+      "source_spec": "work/benchcad-source/benchcad-2-035f467-raw/designs/speaker_pole_mount_socket/spec.py",
+      "legal_case": {
+        "bore_d": 35.0,
+        "cup_outer_d": 41.0,
+        "flange_od": 118.0,
+        "flange_t": 2.0,
+        "depth": 76.0,
+        "hole_d": 6.6,
+        "hole_bcd": 82.6,
+        "bottom_radius": 3.0
+      },
+      "conflict_case": {
+        "overrides": {
+          "hole_d": 6.0
+        },
+        "expected_error_code": "CATALOG_MISMATCH"
+      },
+      "deformation": {
+        "overrides": {
+          "depth": 95.0
+        },
+        "expect_change": {
+          "socket.cup_depth": 19.0
+        },
+        "expect_hold": {
+          "socket.flange_od": 118.0,
+          "socket.flange_thickness": 2.0,
+          "socket.mount_hole_diameter": 6.6,
+          "socket.mount_hole_count": 4,
+          "socket.mount_hole_bcd": 82.6,
+          "socket.closed_bottom": true
+        }
+      },
+      "requirements": [
+        {
+          "id": "socket.cup_depth",
+          "expected": 76.0,
+          "unit": "mm",
+          "tolerance": 0.001,
+          "check": "axial-cavity-depth"
+        },
+        {
+          "id": "socket.flange_od",
+          "expected": 118.0,
+          "unit": "mm",
+          "tolerance": 0.001,
+          "check": "flange-bbox-diameter"
+        },
+        {
+          "id": "socket.flange_thickness",
+          "expected": 2.0,
+          "unit": "mm",
+          "tolerance": 0.001,
+          "check": "flange-axial-thickness"
+        },
+        {
+          "id": "socket.mount_hole_diameter",
+          "expected": 6.6,
+          "unit": "mm",
+          "tolerance": 0.001,
+          "check": "mounting-cylinder-diameter"
+        },
+        {
+          "id": "socket.mount_hole_count",
+          "expected": 4,
+          "unit": "1",
+          "tolerance": 0.0,
+          "check": "mounting-cylinder-count"
+        },
+        {
+          "id": "socket.mount_hole_bcd",
+          "expected": 82.6,
+          "unit": "mm",
+          "tolerance": 0.001,
+          "check": "mounting-hole-center-circle"
+        },
+        {
+          "id": "socket.closed_bottom",
+          "expected": true,
+          "unit": "1",
+          "tolerance": 0.0,
+          "check": "bottom-face-continuity"
+        }
+      ]
+    }
+  ],
+  "measurement_tolerance_note": "Tolerances are frozen for this local experiment and are not manufacturing tolerances. Requirements derive from the pinned BenchCAD spec snapshot and phase 2 family audit.",
+  "freeze_correction": {
+    "date": "2026-11-30",
+    "field": "speaker_pole_mount_socket.deformation.expect_hold.flange_t",
+    "from": 3.0,
+    "to": 2.0,
+    "reason": "The frozen legal_case, pinned source row, and deformation input all specify 2.0 mm. This corrects the inconsistent hold expectation without changing a planned slot, input, requirement, or denominator."
+  }
+}

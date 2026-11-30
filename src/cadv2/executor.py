@@ -6,7 +6,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from typing import Any
 
-from .backend import KERNELS
+from .backend import kernel_for
 from .model import Graph
 from .serialization import graph_sha256
 from .validate import operation_parameters, validate_graph
@@ -39,7 +39,7 @@ def _build(cq, graph, order):
         node = nodes[node_id]
         inputs = {key: outputs[ref.node_id] for key, ref in node.inputs.items()}
         try:
-            outputs[node_id] = KERNELS[node.operation](cq, inputs, **operation_parameters(node))
+            outputs[node_id] = kernel_for(node.operation)(cq, inputs, **operation_parameters(node))
         except Exception as exc:
             raise ExecutionError("build", f"{node.operation} failed: {str(exc)[:250]}", node_id=node_id) from exc
     return outputs[graph.result.node_id]

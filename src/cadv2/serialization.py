@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 
 from .model import Binding, ContractError, Feature, Graph, Node, Quantity, Ref, Requirement
+from .registry import PHASE3_OPERATIONS
 from .validate import validate_graph
 
 
@@ -16,7 +17,15 @@ def _json_validator():
 
     schema_path = (Path(__file__).resolve().parents[2] / "agent-work" / "typed-cad-ir"
                    / "PHASE-2" / "operation-graph-v1.schema.json")
-    return Draft202012Validator(json.loads(schema_path.read_text(encoding="utf-8")))
+    schema = json.loads(schema_path.read_text(encoding="utf-8"))
+    schema["$defs"]["node"]["properties"]["operation"]["enum"].extend(PHASE3_OPERATIONS)
+    schema["$defs"]["quantity"]["properties"]["value"]["oneOf"].extend((
+        {"type": "boolean"},
+        {"type": "array", "minItems": 4, "items": {"type": "number"}},
+        {"type": "array", "minItems": 1,
+         "items": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "number"}}},
+    ))
+    return Draft202012Validator(schema)
 
 
 def graph_json(graph: Graph) -> str:

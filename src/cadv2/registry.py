@@ -21,10 +21,11 @@ class Operation:
     inputs: Mapping[str, str]
     parameters: Mapping[str, Parameter]
     output: str
+    ordered_profiles: bool = False
 
 
-def _spec(inputs, parameters, output):
-    return Operation(MappingProxyType(inputs), MappingProxyType(parameters), output)
+def _spec(inputs, parameters, output, *, ordered_profiles=False):
+    return Operation(MappingProxyType(inputs), MappingProxyType(parameters), output, ordered_profiles)
 
 
 _profile_plane = Parameter("1", "plane", Quantity("XY", "1"))
@@ -47,3 +48,31 @@ OPERATIONS = MappingProxyType({
     }, "solid"),
     "boolean.cut.v1": _spec({"base": "solid", "tool": "solid"}, {}, "solid"),
 })
+
+# Phase 3 operations are kept in a separate registry so the frozen phase 2
+# v1 schema and compatibility assertions remain unchanged.
+PHASE3_OPERATIONS = MappingProxyType({
+    "profile.arc_polygon.v1": _spec({}, {
+        "points": Parameter("mm", "polygon"),
+        "arc_index": Parameter("1", "number"),
+        "arc_midpoint": Parameter("mm", "vec2"),
+        "plane": _profile_plane,
+    }, "profile"),
+    "boolean.union.v1": _spec({"left": "solid", "right": "solid"}, {}, "solid"),
+    "boolean.intersect.v1": _spec({"left": "solid", "right": "solid"}, {}, "solid"),
+    "profile.multi_arc_polygon.v1": _spec({}, {
+        "points": Parameter("mm", "polygon"),
+        "segments": Parameter("mm", "arc_midpoints"),
+        "plane": _profile_plane,
+    }, "profile"),
+    "solid.loft.v1": _spec({}, {
+        "stations": Parameter("mm", "stations"),
+        "ruled": Parameter("1", "boolean", Quantity(False, "1")),
+    }, "solid", ordered_profiles=True),
+})
+
+
+def operation_spec(name):
+    if name in OPERATIONS:
+        return OPERATIONS[name]
+    return PHASE3_OPERATIONS[name]

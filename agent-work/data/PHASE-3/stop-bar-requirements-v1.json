@@ -1,0 +1,205 @@
+{
+  "version": "phase3.stop-bar.requirements.v1",
+  "source_commit": "035f467142888edfd0bd7cd73906f9b155c8f43c",
+  "source_spec": "work/benchcad-source/benchcad-2-035f467-raw/designs/stop_bar_tailpiece/spec.py",
+  "family_id": "stop_bar_tailpiece",
+  "step_license": "license_scope_uncertain",
+  "legal_case": {
+    "overall_l": 102,
+    "stud_span": 82,
+    "bar_w": 18,
+    "bar_h": 12.75,
+    "tab_t": 7,
+    "crown_r": 300,
+    "ramp_len": 9,
+    "string_pitch": 10.3,
+    "hole_d": 5.1,
+    "slot_w": 8,
+    "web_d": 3
+  },
+  "conflict_case": {
+    "overrides": {
+      "web_d": 4
+    },
+    "expected_error_code": "COUNTERBORE_STEP"
+  },
+  "deformation": {
+    "overrides": {
+      "string_pitch": 10.4
+    },
+    "expect_change": {
+      "stop_bar.string_pitch": 0.1
+    },
+    "expect_hold": {
+      "stop_bar.overall_length": 102,
+      "stop_bar.section_width": 18,
+      "stop_bar.crest_height": 12.75,
+      "stop_bar.crown_height": 12.20065937331,
+      "stop_bar.ramp_height": 9.220237620756,
+      "stop_bar.shoulder_height": 7.043295881563,
+      "stop_bar.section_contours": true,
+      "stop_bar.stud_span": 82,
+      "stop_bar.slot_width": 8,
+      "stop_bar.slots_through": true,
+      "stop_bar.string_count": 6,
+      "stop_bar.string_axis_elevation": true,
+      "stop_bar.entry_diameter": 5.1,
+      "stop_bar.entry_depth": 4.5,
+      "stop_bar.web_diameter": 3,
+      "stop_bar.strings_through": true
+    }
+  },
+  "oracle": {
+    "bbox_tolerance_mm": 0.05,
+    "relative_volume_tolerance": 0.01,
+    "section_x_mm": [
+      -36.5,
+      -32.5,
+      -18,
+      0,
+      18,
+      32.5,
+      36.5
+    ],
+    "section_area_tolerance_mm2": 0.02,
+    "probe_volume_tolerance_mm3": 0.00001
+  },
+  "requirements": [
+    {
+      "id": "stop_bar.overall_length",
+      "expected": 102,
+      "unit": "mm",
+      "tolerance": 0.001,
+      "check": "overall-length",
+      "method": "STEP X extent between the two ear tips"
+    },
+    {
+      "id": "stop_bar.section_width",
+      "expected": 18,
+      "unit": "mm",
+      "tolerance": 0.001,
+      "check": "section-width",
+      "method": "Width of the centre YZ section at X=0"
+    },
+    {
+      "id": "stop_bar.crest_height",
+      "expected": 12.75,
+      "unit": "mm",
+      "tolerance": 0.001,
+      "check": "crest-height",
+      "method": "Top of the centre YZ section above the base"
+    },
+    {
+      "id": "stop_bar.crown_height",
+      "expected": 12.20065937331,
+      "unit": "mm",
+      "tolerance": 0.002,
+      "check": "crown-height",
+      "method": "Crown height at both X=±18 mm"
+    },
+    {
+      "id": "stop_bar.ramp_height",
+      "expected": 9.220237620756,
+      "unit": "mm",
+      "tolerance": 0.002,
+      "check": "ramp-height",
+      "method": "Mid-ramp height at both X=±32.5 mm"
+    },
+    {
+      "id": "stop_bar.shoulder_height",
+      "expected": 7.043295881563,
+      "unit": "mm",
+      "tolerance": 0.002,
+      "check": "shoulder-height",
+      "method": "Near-ear shoulder height at both X=±36.5 mm"
+    },
+    {
+      "id": "stop_bar.section_contours",
+      "expected": true,
+      "unit": "1",
+      "tolerance": 0,
+      "check": "section-contours",
+      "method": "Bilateral YZ section occupied-area symmetric difference against Oracle at X=0, ±18, ±32.5, ±36.5 mm, each ≤0.02 mm²"
+    },
+    {
+      "id": "stop_bar.stud_span",
+      "expected": 82,
+      "unit": "mm",
+      "tolerance": 0.001,
+      "check": "stud-span",
+      "method": "Distance between the two vertical semicylindrical U-slot end axes"
+    },
+    {
+      "id": "stop_bar.slot_width",
+      "expected": 8,
+      "unit": "mm",
+      "tolerance": 0.001,
+      "check": "slot-width",
+      "method": "Opposed straight wall separation on both U slots, checked against the rounded ends"
+    },
+    {
+      "id": "stop_bar.slots_through",
+      "expected": true,
+      "unit": "1",
+      "tolerance": 0,
+      "check": "slots-through",
+      "method": "Both semicircular ends and straight open mouths are void through the entire body thickness by volume intersection"
+    },
+    {
+      "id": "stop_bar.string_count",
+      "expected": 6,
+      "unit": "1",
+      "tolerance": 0,
+      "check": "string-count",
+      "method": "Count of distinct Y-aligned web axes with both coaxial entries"
+    },
+    {
+      "id": "stop_bar.string_pitch",
+      "expected": 10.3,
+      "unit": "mm",
+      "tolerance": 0.001,
+      "check": "string-pitch",
+      "method": "All five adjacent spacings of sorted web axes and symmetric X placement"
+    },
+    {
+      "id": "stop_bar.string_axis_elevation",
+      "expected": true,
+      "unit": "1",
+      "tolerance": 0,
+      "check": "string-axis-elevation",
+      "method": "All six measured X/Z axes match the frozen crowned elevation relation within 0.001 mm"
+    },
+    {
+      "id": "stop_bar.entry_diameter",
+      "expected": 5.1,
+      "unit": "mm",
+      "tolerance": 0.001,
+      "check": "entry-diameter",
+      "method": "Diameters of all twelve counterbore cylinder walls"
+    },
+    {
+      "id": "stop_bar.entry_depth",
+      "expected": 4.5,
+      "unit": "mm",
+      "tolerance": 0.001,
+      "check": "entry-depth",
+      "method": "Both shoulders of each bore measured relative to the section front and rear planes"
+    },
+    {
+      "id": "stop_bar.web_diameter",
+      "expected": 3,
+      "unit": "mm",
+      "tolerance": 0.001,
+      "check": "web-diameter",
+      "method": "Diameters of all six web bore cylinder walls"
+    },
+    {
+      "id": "stop_bar.strings_through",
+      "expected": true,
+      "unit": "1",
+      "tolerance": 0,
+      "check": "strings-through",
+      "method": "Occupied volume in each full-length web and both counterbore probe cylinders is ≤0.00001 mm³"
+    }
+  ]
+}

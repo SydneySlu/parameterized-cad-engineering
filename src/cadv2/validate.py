@@ -10,7 +10,7 @@ import math
 import re
 
 from .model import Binding, ContractError, Feature, Graph, Node, Quantity, Ref, Requirement, ValidatedGraph, VERSION
-from .registry import OPERATIONS
+from .registry import OPERATIONS, PHASE3_OPERATIONS, operation_spec
 
 _IDENTIFIER = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9_.-]*")
 _UNITS = {"mm", "deg", "1"}
@@ -46,11 +46,15 @@ _VALUE_TYPES = {
     "vec3": lambda v: _vector(v, 3),
     "axis": lambda v: _vector(v, 3) and any(v),
     "plane": lambda v: isinstance(v, str) and v in {"XY", "XZ", "YZ"},
+    "arc_midpoints": lambda v: isinstance(v, (tuple, list)) and bool(v) and all(_vector(p, 3) for p in v),
+    "stations": lambda v: isinstance(v, (tuple, list)) and len(v) >= 2
+    and all(map(_number, v)) and all(a < b for a, b in zip(v, v[1:])),
+    "boolean": lambda v: type(v) is bool,
 }
 
 
 def operation_parameters(node: Node) -> dict:
-    spec = OPERATIONS[node.operation]
+    spec = operation_spec(node.operation)
     return {
         name: node.parameters.get(name, parameter.default).value
         for name, parameter in spec.parameters.items()
@@ -58,7 +62,7 @@ def operation_parameters(node: Node) -> dict:
 
 
 def _check_parameters(node):
-    spec = OPERATIONS[node.operation]
+    spec = operation_spec(node.operation)
     _require(set(node.parameters) <= spec.parameters.keys(), "UNKNOWN_PARAMETER", "Unregistered operation parameter.", node.id)
     for name, parameter in spec.parameters.items():
         quantity = node.parameters.get(name, parameter.default)
@@ -68,13 +72,31 @@ def _check_parameters(node):
     if node.operation == "solid.revolve.v1":
         values = operation_parameters(node)
         _require(tuple(values["axis_start"]) != tuple(values["axis_end"]), "INVALID_PARAMETER", "Revolve needs a nonzero axis.", node.id)
+    if node.operation == "profile.arc_polygon.v1":
+        index = node.parameters["arc_index"].value
+        points = node.parameters["points"].value
+        _require(type(index) is int and 0 <= index < len(points) - 1,
+                 "INVALID_PARAMETER", "Arc index must identify a polygon segment.", node.id)
+    if node.operation == "profile.multi_arc_polygon.v1":
+        values = operation_parameters(node)
+        indices = [segment[0] for segment in values["segments"]]
+        _require(len(set(indices)) == len(indices) and all(
+            type(i) is int and 0 <= i < len(values["points"]) for i in indices),
+            "INVALID_PARAMETER", "Arc indices must identify distinct polygon segments.", node.id)
+
+
+def _input_types(node, spec):
+    if spec.ordered_profiles:
+        stations = operation_parameters(node)["stations"]
+        return {f"section-{index}": "profile" for index in range(len(stations))}
+    return spec.inputs
 
 
 def _output_type(reference, nodes, owner=None):
     _require(isinstance(reference, Ref) and _identifier(reference.node_id) and reference.node_id in nodes,
              "UNKNOWN_REFERENCE", "Output reference must name a graph node.", owner)
     _require(reference.port == "result", "UNKNOWN_PORT", "Unregistered output port.", owner)
-    return OPERATIONS[nodes[reference.node_id].operation].output
+    return operation_spec(nodes[reference.node_id].operation).output
 
 
 def validate_graph(graph: Graph) -> ValidatedGraph:
@@ -89,7 +111,7 @@ def validate_graph(graph: Graph) -> ValidatedGraph:
     for node in graph.nodes:
         _require(isinstance(node, Node) and _identifier(node.id) and node.id not in nodes,
                  "DUPLICATE_OR_INVALID_NODE", "Expected unique valid node IDs.")
-        _require(_identifier(node.operation) and node.operation in OPERATIONS,
+        _require(_identifier(node.operation) and node.operation in (set(OPERATIONS) | set(PHASE3_OPERATIONS)),
                  "UNKNOWN_OPERATION", "Operation is outside the versioned allowlist.", node.id)
         _require(isinstance(node.inputs, Mapping) and isinstance(node.parameters, Mapping),
                  "INVALID_NODE", "Node ports and parameters must be named maps.", node.id)
@@ -99,11 +121,15 @@ def validate_graph(graph: Graph) -> ValidatedGraph:
     sorter = TopologicalSorter()
     dependencies = {}
     for node in nodes.values():
-        expected = OPERATIONS[node.operation].inputs
+        spec = operation_spec(node.operation)
+        expected = _input_types(node, spec)
         _require(node.inputs.keys() == expected.keys(), "INPUT_PORTS", "Input ports must match operation spec.", node.id)
         for name, reference in node.inputs.items():
             _require(_output_type(reference, nodes, node.id) == expected[name],
                      "PORT_TYPE_MISMATCH", f"Incompatible type at port {name}.", node.id)
+        if spec.ordered_profiles:
+            planes = {operation_parameters(nodes[ref.node_id])["plane"] for ref in node.inputs.values()}
+            _require(len(planes) == 1, "INVALID_PARAMETER", "Loft sections must have a common plane.", node.id)
         dependencies[node.id] = tuple(dict.fromkeys(node.inputs[name].node_id for name in expected))
         sorter.add(node.id, *dependencies[node.id])
     try:
