@@ -1,0 +1,3905 @@
+{
+  "asset_ledger_sha256": "9d885fd9ed1e95f1e8534f9f027bd65faf402e10ed588f750127b92e906e14c6",
+  "cross_round": {
+    "artifact": "work/stage4/exp2-official-r1-r3/cross-round-comparison-v1.json",
+    "discrete_compared": 1601,
+    "discrete_differences": [],
+    "discrete_matches": true,
+    "independent_run_ids": true,
+    "numeric_differences": [],
+    "numeric_spread_by_unit": {
+      "1": {
+        "compared": 338,
+        "max_spread": 0,
+        "threshold": 0
+      },
+      "area_mm2": {
+        "compared": 20,
+        "max_spread": 0,
+        "threshold": 0.001
+      },
+      "deg": {
+        "compared": 38,
+        "max_spread": 0,
+        "threshold": 2e-06
+      },
+      "mm": {
+        "compared": 1174,
+        "max_spread": 0,
+        "threshold": 2e-06
+      },
+      "obstruction_mm3": {
+        "compared": 140,
+        "max_spread": 0,
+        "threshold": 1e-06
+      }
+    },
+    "numeric_within_limits": true,
+    "sha256": "91f6357e6a7307fdf699f886512cd367386ce8216ec2f2e117becc1667e94bb0"
+  },
+  "denominators": {
+    "correct": 10,
+    "defects": 15,
+    "deformation_pairs": 25,
+    "nominal_catalog": 5,
+    "nominal_geometry": 240,
+    "per_round_slots": 80,
+    "rounds": 3,
+    "rules": 5
+  },
+  "execution_commit": "4011c6fe54fcb1cfa2e50cbd0f6650f250278edc",
+  "findings": [],
+  "inputs": {
+    "agent-work/data/PHASE-4/evaluator-labels-v1.json": "5c084e94a708bdf21432bb197da721ddcb4f2b9fc9b8baeb18b782239de82ad6",
+    "agent-work/data/PHASE-4/measurement-config-v1.json": "9b77fa07dfb731866d075b4c2e4c4af63ce905faa646335e6869992e0a16efa1",
+    "agent-work/data/PHASE-4/run-manifest-v1.json": "a4a6ec9ace40a9efb888a19d31b9799b2ba3aee5d19742052ee70b7ebaf483d7",
+    "agent-work/data/PHASE-4/telemetry-schema-v1.json": "f3a6cb99927eab6624b799b8c0b9ddf45c6155ee181d8700968d53562bd13bfa"
+  },
+  "official_terminal_counts": {
+    "fail": 75,
+    "pass": 150,
+    "rejected": 15
+  },
+  "rounds": [
+    {
+      "actions": {
+        "measurements": 100,
+        "native_builds": 100,
+        "reference_builds": 0,
+        "step_exports": 50,
+        "step_imports": 120
+      },
+      "event_schema": {
+        "errors": [],
+        "total": 1030,
+        "valid": 1030
+      },
+      "exit_codes": {
+        "run": 0,
+        "score": 0,
+        "verification": 0
+      },
+      "external": {
+        "cost": 0,
+        "http_requests": 0,
+        "input_tokens": 0,
+        "model_calls": 0,
+        "output_tokens": 0
+      },
+      "file_sha256": {
+        "work/stage4/exp2-official-r1-r3/round-1/observations/environment.json": "62081972efbb80ecf084dae92e70c351f37935a63ea2007c8b79050ade424773",
+        "work/stage4/exp2-official-r1-r3/round-1/observations/events.jsonl": "487dbc0095b81ede43bd3466dddaa7a3709be2df40e27a946ba82c6dc7f8003c",
+        "work/stage4/exp2-official-r1-r3/round-1/observations/observation-lock.json": "bb9305bc96db747958a6782b45e2447af499ab9e25ebbb80f6d1677e712d19ba",
+        "work/stage4/exp2-official-r1-r3/round-1/score/scores.json": "bb0162e844b9111909d139c99fdba40f3e152f0b6c566c6bd4cd5f4d829469b8",
+        "work/stage4/exp2-official-r1-r3/round-1/score/summary.json": "901f832d091aaae837cda495bd572b9edac3537327a63ea4c74b30fcb9b2dcc6"
+      },
+      "finished_with_evidence": 80,
+      "locked_artifacts": 132,
+      "metrics": {
+        "all": {
+          "catalog": [
+            [
+              "0300c4e0-1256-4667-a256-7359675f95dc",
+              "screw_length",
+              "pass"
+            ],
+            [
+              "5b1c8922-9e72-4942-ac36-0941f3f520cd",
+              "screw_length",
+              "pass"
+            ],
+            [
+              "7bc1192a-c3dc-45a7-a275-2a6cb3f53735",
+              "screw_length",
+              "pass"
+            ],
+            [
+              "81818691-bd40-4653-b4a0-77451cd337c2",
+              "screw_length",
+              "pass"
+            ],
+            [
+              "eacf77f8-5b51-42ae-94c2-7225fb2918d9",
+              "screw_length",
+              "pass"
+            ]
+          ],
+          "conditions": {
+            "A": {
+              "condition": "A",
+              "family_id": "all",
+              "physical_counts": {
+                "measurements": 0,
+                "native_builds": 50,
+                "reference_builds": 0,
+                "step_exports": 25,
+                "step_imports": 25
+              },
+              "planned": 25,
+              "terminal_counts": {
+                "blocked": 0,
+                "fail": 0,
+                "not_run": 0,
+                "pass": 25,
+                "rejected": 0,
+                "timeout": 0,
+                "unverifiable": 0
+              }
+            },
+            "AB": {
+              "condition": "AB",
+              "family_id": "all",
+              "physical_counts": {
+                "measurements": 50,
+                "native_builds": 0,
+                "reference_builds": 0,
+                "step_exports": 0,
+                "step_imports": 35
+              },
+              "planned": 25,
+              "terminal_counts": {
+                "blocked": 0,
+                "fail": 10,
+                "not_run": 0,
+                "pass": 15,
+                "rejected": 0,
+                "timeout": 0,
+                "unverifiable": 0
+              }
+            },
+            "ABC": {
+              "condition": "ABC",
+              "family_id": "all",
+              "physical_counts": {
+                "measurements": 50,
+                "native_builds": 50,
+                "reference_builds": 0,
+                "step_exports": 25,
+                "step_imports": 60
+              },
+              "planned": 25,
+              "terminal_counts": {
+                "blocked": 0,
+                "fail": 15,
+                "not_run": 0,
+                "pass": 10,
+                "rejected": 0,
+                "timeout": 0,
+                "unverifiable": 0
+              }
+            },
+            "RULE": {
+              "condition": "RULE",
+              "family_id": "all",
+              "physical_counts": {
+                "measurements": 0,
+                "native_builds": 0,
+                "reference_builds": 0,
+                "step_exports": 0,
+                "step_imports": 0
+              },
+              "planned": 5,
+              "terminal_counts": {
+                "blocked": 0,
+                "fail": 0,
+                "not_run": 0,
+                "pass": 0,
+                "rejected": 5,
+                "timeout": 0,
+                "unverifiable": 0
+              }
+            }
+          },
+          "correct": {
+            "denominator": 10,
+            "false_rejection_ids": {
+              "A": [],
+              "AB": [],
+              "ABC": []
+            },
+            "false_rejection_rates": {
+              "A": 0.0,
+              "AB": 0.0,
+              "ABC": 0.0
+            },
+            "unexpected": {
+              "A": [],
+              "AB": [],
+              "ABC": []
+            }
+          },
+          "defect_denominator": 15,
+          "deformation": {
+            "denominator": 25,
+            "observed": 25,
+            "unverifiable": [
+              [
+                "569a3920-7902-48ca-a9db-95385bba0af9",
+                "rail.slot_pitch"
+              ]
+            ]
+          },
+          "hit_counts": {
+            "A": 0,
+            "AB": 10,
+            "ABC": 15
+          },
+          "hits": {
+            "A": [],
+            "AB": [
+              "e0fdacce-239f-412a-aaf1-82f8756221dd",
+              "ab6bf7c6-e713-432e-97ca-9b49468d7143",
+              "4a1d9a00-25b0-4ddc-8b14-1c6fa379e69c",
+              "93bed0e8-7e83-4311-be66-7dee944a1acf",
+              "0e3f4c4a-491f-4f33-b2b0-2926a8bd5412",
+              "93130d52-5315-4c97-9e79-bd681e758140",
+              "74da5144-b528-4ed2-bf02-d2af3f633fe7",
+              "7bb07c95-df7b-4f90-9cfd-489d1b7e55ed",
+              "55331b9d-c235-410d-aa28-9c50f5145e65",
+              "c38066dc-f441-42d6-b1c5-aed1f7f5be28"
+            ],
+            "ABC": [
+              "e0fdacce-239f-412a-aaf1-82f8756221dd",
+              "ab6bf7c6-e713-432e-97ca-9b49468d7143",
+              "4a1d9a00-25b0-4ddc-8b14-1c6fa379e69c",
+              "93bed0e8-7e83-4311-be66-7dee944a1acf",
+              "0e3f4c4a-491f-4f33-b2b0-2926a8bd5412",
+              "93130d52-5315-4c97-9e79-bd681e758140",
+              "74da5144-b528-4ed2-bf02-d2af3f633fe7",
+              "7bb07c95-df7b-4f90-9cfd-489d1b7e55ed",
+              "55331b9d-c235-410d-aa28-9c50f5145e65",
+              "c38066dc-f441-42d6-b1c5-aed1f7f5be28",
+              "8a6a001b-dfa8-4628-ba2c-f7ebcd6945a9",
+              "11a9c4e4-16c3-4ec7-b8ac-ab21d7ff5f06",
+              "b40bcf92-ef7c-4f2a-be07-a0eb6594359e",
+              "f016afa1-1241-49bd-ab65-496399ffb6e7",
+              "806d9a69-ff54-47c5-a8f5-70d23519e21b"
+            ]
+          },
+          "increment_pp": {
+            "ABC_minus_AB": 33.333333333333336,
+            "AB_minus_A": 66.66666666666667
+          },
+          "increments": {
+            "ABC_minus_AB": 5,
+            "AB_minus_A": 10
+          },
+          "miss_counts": {
+            "A": 15,
+            "AB": 5,
+            "ABC": 0
+          },
+          "missed": {},
+          "native_step": {
+            "compared": 50,
+            "disagreements": []
+          },
+          "nominal_geometry": {
+            "checked": 240,
+            "denominator": 240,
+            "rate": 1.0,
+            "states": {
+              "fail": 13,
+              "pass": 227
+            }
+          },
+          "quota": {
+            "B": 10,
+            "C": 5,
+            "correct": 10,
+            "rule_rejection": 5
+          },
+          "rates": {
+            "A": {
+              "detection": 0.0,
+              "miss": 1.0
+            },
+            "AB": {
+              "detection": 0.6666666666666666,
+              "miss": 0.33333333333333337
+            },
+            "ABC": {
+              "detection": 1.0,
+              "miss": 0.0
+            }
+          },
+          "rule_actions_zero": true,
+          "rules": {
+            "matched": [
+              "1217ae3d-5135-46ef-b060-a12c2210ce21",
+              "4cd109b2-df0e-4cd7-abbc-6d6559461ee9",
+              "9ec73e9d-489f-4e5d-bb93-3abcce0d7d76",
+              "e5e12252-abfd-4199-abe9-333dee051f0a",
+              "f5f99a82-cce9-4f2a-bdce-384b0de068a8"
+            ],
+            "unmatched": []
+          }
+        },
+        "clevis_fork_head": {
+          "catalog": [],
+          "conditions": {
+            "A": {
+              "condition": "A",
+              "family_id": "clevis_fork_head",
+              "physical_counts": {
+                "measurements": 0,
+                "native_builds": 10,
+                "reference_builds": 0,
+                "step_exports": 5,
+                "step_imports": 5
+              },
+              "planned": 5,
+              "terminal_counts": {
+                "blocked": 0,
+                "fail": 0,
+                "not_run": 0,
+                "pass": 5,
+                "rejected": 0,
+                "timeout": 0,
+                "unverifiable": 0
+              }
+            },
+            "AB": {
+              "condition": "AB",
+              "family_id": "clevis_fork_head",
+              "physical_counts": {
+                "measurements": 10,
+                "native_builds": 0,
+                "reference_builds": 0,
+                "step_exports": 0,
+                "step_imports": 5
+              },
+              "planned": 5,
+              "terminal_counts": {
+                "blocked": 0,
+                "fail": 2,
+                "not_run": 0,
+                "pass": 3,
+                "rejected": 0,
+                "timeout": 0,
+                "unverifiable": 0
+              }
+            },
+            "ABC": {
+              "condition": "ABC",
+              "family_id": "clevis_fork_head",
+              "physical_counts": {
+                "measurements": 10,
+                "native_builds": 10,
+                "reference_builds": 0,
+                "step_exports": 5,
+                "step_imports": 10
+              },
+              "planned": 5,
+              "terminal_counts": {
+                "blocked": 0,
+                "fail": 3,
+                "not_run": 0,
+                "pass": 2,
+                "rejected": 0,
+                "timeout": 0,
+                "unverifiable": 0
+              }
+            },
+            "RULE": {
+              "condition": "RULE",
+              "family_id": "clevis_fork_head",
+              "physical_counts": {
+                "measurements": 0,
+                "native_builds": 0,
+                "reference_builds": 0,
+                "step_exports": 0,
+                "step_imports": 0
+              },
+              "planned": 1,
+              "terminal_counts": {
+                "blocked": 0,
+                "fail": 0,
+                "not_run": 0,
+                "pass": 0,
+                "rejected": 1,
+                "timeout": 0,
+                "unverifiable": 0
+              }
+            }
+          },
+          "correct": {
+            "denominator": 2,
+            "false_rejection_ids": {
+              "A": [],
+              "AB": [],
+              "ABC": []
+            },
+            "false_rejection_rates": {
+              "A": 0.0,
+              "AB": 0.0,
+              "ABC": 0.0
+            },
+            "unexpected": {
+              "A": [],
+              "AB": [],
+              "ABC": []
+            }
+          },
+          "defect_denominator": 3,
+          "deformation": {
+            "denominator": 5,
+            "observed": 5,
+            "unverifiable": []
+          },
+          "hit_counts": {
+            "A": 0,
+            "AB": 2,
+            "ABC": 3
+          },
+          "hits": {
+            "A": [],
+            "AB": [
+              "0e3f4c4a-491f-4f33-b2b0-2926a8bd5412",
+              "7bb07c95-df7b-4f90-9cfd-489d1b7e55ed"
+            ],
+            "ABC": [
+              "0e3f4c4a-491f-4f33-b2b0-2926a8bd5412",
+              "7bb07c95-df7b-4f90-9cfd-489d1b7e55ed",
+              "11a9c4e4-16c3-4ec7-b8ac-ab21d7ff5f06"
+            ]
+          },
+          "increment_pp": {
+            "ABC_minus_AB": 33.333333333333336,
+            "AB_minus_A": 66.66666666666667
+          },
+          "increments": {
+            "ABC_minus_AB": 1,
+            "AB_minus_A": 2
+          },
+          "miss_counts": {
+            "A": 3,
+            "AB": 1,
+            "ABC": 0
+          },
+          "missed": {},
+          "native_step": {
+            "compared": 10,
+            "disagreements": []
+          },
+          "nominal_geometry": {
+            "checked": 25,
+            "denominator": 25,
+            "rate": 1.0,
+            "states": {
+              "fail": 2,
+              "pass": 23
+            }
+          },
+          "quota": {
+            "B": 2,
+            "C": 1,
+            "correct": 2,
+            "rule_rejection": 1
+          },
+          "rates": {
+            "A": {
+              "detection": 0.0,
+              "miss": 1.0
+            },
+            "AB": {
+              "detection": 0.6666666666666666,
+              "miss": 0.33333333333333337
+            },
+            "ABC": {
+              "detection": 1.0,
+              "miss": 0.0
+            }
+          },
+          "rule_actions_zero": true,
+          "rules": {
+            "matched": [
+              "9ec73e9d-489f-4e5d-bb93-3abcce0d7d76"
+            ],
+            "unmatched": []
+          }
+        },
+        "set_screw_shaft_collar": {
+          "catalog": [
+            [
+              "0300c4e0-1256-4667-a256-7359675f95dc",
+              "screw_length",
+              "pass"
+            ],
+            [
+              "5b1c8922-9e72-4942-ac36-0941f3f520cd",
+              "screw_length",
+              "pass"
+            ],
+            [
+              "7bc1192a-c3dc-45a7-a275-2a6cb3f53735",
+              "screw_length",
+              "pass"
+            ],
+            [
+              "81818691-bd40-4653-b4a0-77451cd337c2",
+              "screw_length",
+              "pass"
+            ],
+            [
+              "eacf77f8-5b51-42ae-94c2-7225fb2918d9",
+              "screw_length",
+              "pass"
+            ]
+          ],
+          "conditions": {
+            "A": {
+              "condition": "A",
+              "family_id": "set_screw_shaft_collar",
+              "physical_counts": {
+                "measurements": 0,
+                "native_builds": 10,
+                "reference_builds": 0,
+                "step_exports": 5,
+                "step_imports": 5
+              },
+              "planned": 5,
+              "terminal_counts": {
+                "blocked": 0,
+                "fail": 0,
+                "not_run": 0,
+                "pass": 5,
+                "rejected": 0,
+                "timeout": 0,
+                "unverifiable": 0
+              }
+            },
+            "AB": {
+              "condition": "AB",
+              "family_id": "set_screw_shaft_collar",
+              "physical_counts": {
+                "measurements": 10,
+                "native_builds": 0,
+                "reference_builds": 0,
+                "step_exports": 0,
+                "step_imports": 5
+              },
+              "planned": 5,
+              "terminal_counts": {
+                "blocked": 0,
+                "fail": 2,
+                "not_run": 0,
+                "pass": 3,
+                "rejected": 0,
+                "timeout": 0,
+                "unverifiable": 0
+              }
+            },
+            "ABC": {
+              "condition": "ABC",
+              "family_id": "set_screw_shaft_collar",
+              "physical_counts": {
+                "measurements": 10,
+                "native_builds": 10,
+                "reference_builds": 0,
+                "step_exports": 5,
+                "step_imports": 10
+              },
+              "planned": 5,
+              "terminal_counts": {
+                "blocked": 0,
+                "fail": 3,
+                "not_run": 0,
+                "pass": 2,
+                "rejected": 0,
+                "timeout": 0,
+                "unverifiable": 0
+              }
+            },
+            "RULE": {
+              "condition": "RULE",
+              "family_id": "set_screw_shaft_collar",
+              "physical_counts": {
+                "measurements": 0,
+                "native_builds": 0,
+                "reference_builds": 0,
+                "step_exports": 0,
+                "step_imports": 0
+              },
+              "planned": 1,
+              "terminal_counts": {
+                "blocked": 0,
+                "fail": 0,
+                "not_run": 0,
+                "pass": 0,
+                "rejected": 1,
+                "timeout": 0,
+                "unverifiable": 0
+              }
+            }
+          },
+          "correct": {
+            "denominator": 2,
+            "false_rejection_ids": {
+              "A": [],
+              "AB": [],
+              "ABC": []
+            },
+            "false_rejection_rates": {
+              "A": 0.0,
+              "AB": 0.0,
+              "ABC": 0.0
+            },
+            "unexpected": {
+              "A": [],
+              "AB": [],
+              "ABC": []
+            }
+          },
+          "defect_denominator": 3,
+          "deformation": {
+            "denominator": 5,
+            "observed": 5,
+            "unverifiable": []
+          },
+          "hit_counts": {
+            "A": 0,
+            "AB": 2,
+            "ABC": 3
+          },
+          "hits": {
+            "A": [],
+            "AB": [
+              "e0fdacce-239f-412a-aaf1-82f8756221dd",
+              "93130d52-5315-4c97-9e79-bd681e758140"
+            ],
+            "ABC": [
+              "e0fdacce-239f-412a-aaf1-82f8756221dd",
+              "93130d52-5315-4c97-9e79-bd681e758140",
+              "f016afa1-1241-49bd-ab65-496399ffb6e7"
+            ]
+          },
+          "increment_pp": {
+            "ABC_minus_AB": 33.333333333333336,
+            "AB_minus_A": 66.66666666666667
+          },
+          "increments": {
+            "ABC_minus_AB": 1,
+            "AB_minus_A": 2
+          },
+          "miss_counts": {
+            "A": 3,
+            "AB": 1,
+            "ABC": 0
+          },
+          "missed": {},
+          "native_step": {
+            "compared": 10,
+            "disagreements": []
+          },
+          "nominal_geometry": {
+            "checked": 45,
+            "denominator": 45,
+            "rate": 1.0,
+            "states": {
+              "fail": 2,
+              "pass": 43
+            }
+          },
+          "quota": {
+            "B": 2,
+            "C": 1,
+            "correct": 2,
+            "rule_rejection": 1
+          },
+          "rates": {
+            "A": {
+              "detection": 0.0,
+              "miss": 1.0
+            },
+            "AB": {
+              "detection": 0.6666666666666666,
+              "miss": 0.33333333333333337
+            },
+            "ABC": {
+              "detection": 1.0,
+              "miss": 0.0
+            }
+          },
+          "rule_actions_zero": true,
+          "rules": {
+            "matched": [
+              "4cd109b2-df0e-4cd7-abbc-6d6559461ee9"
+            ],
+            "unmatched": []
+          }
+        },
+        "slotted_din_rail_th35_7_5": {
+          "catalog": [],
+          "conditions": {
+            "A": {
+              "condition": "A",
+              "family_id": "slotted_din_rail_th35_7_5",
+              "physical_counts": {
+                "measurements": 0,
+                "native_builds": 10,
+                "reference_builds": 0,
+                "step_exports": 5,
+                "step_imports": 5
+              },
+              "planned": 5,
+              "terminal_counts": {
+                "blocked": 0,
+                "fail": 0,
+                "not_run": 0,
+                "pass": 5,
+                "rejected": 0,
+                "timeout": 0,
+                "unverifiable": 0
+              }
+            },
+            "AB": {
+              "condition": "AB",
+              "family_id": "slotted_din_rail_th35_7_5",
+              "physical_counts": {
+                "measurements": 10,
+                "native_builds": 0,
+                "reference_builds": 0,
+                "step_exports": 0,
+                "step_imports": 5
+              },
+              "planned": 5,
+              "terminal_counts": {
+                "blocked": 0,
+                "fail": 2,
+                "not_run": 0,
+                "pass": 3,
+                "rejected": 0,
+                "timeout": 0,
+                "unverifiable": 0
+              }
+            },
+            "ABC": {
+              "condition": "ABC",
+              "family_id": "slotted_din_rail_th35_7_5",
+              "physical_counts": {
+                "measurements": 10,
+                "native_builds": 10,
+                "reference_builds": 0,
+                "step_exports": 5,
+                "step_imports": 10
+              },
+              "planned": 5,
+              "terminal_counts": {
+                "blocked": 0,
+                "fail": 3,
+                "not_run": 0,
+                "pass": 2,
+                "rejected": 0,
+                "timeout": 0,
+                "unverifiable": 0
+              }
+            },
+            "RULE": {
+              "condition": "RULE",
+              "family_id": "slotted_din_rail_th35_7_5",
+              "physical_counts": {
+                "measurements": 0,
+                "native_builds": 0,
+                "reference_builds": 0,
+                "step_exports": 0,
+                "step_imports": 0
+              },
+              "planned": 1,
+              "terminal_counts": {
+                "blocked": 0,
+                "fail": 0,
+                "not_run": 0,
+                "pass": 0,
+                "rejected": 1,
+                "timeout": 0,
+                "unverifiable": 0
+              }
+            }
+          },
+          "correct": {
+            "denominator": 2,
+            "false_rejection_ids": {
+              "A": [],
+              "AB": [],
+              "ABC": []
+            },
+            "false_rejection_rates": {
+              "A": 0.0,
+              "AB": 0.0,
+              "ABC": 0.0
+            },
+            "unexpected": {
+              "A": [],
+              "AB": [],
+              "ABC": []
+            }
+          },
+          "defect_denominator": 3,
+          "deformation": {
+            "denominator": 5,
+            "observed": 5,
+            "unverifiable": [
+              [
+                "569a3920-7902-48ca-a9db-95385bba0af9",
+                "rail.slot_pitch"
+              ]
+            ]
+          },
+          "hit_counts": {
+            "A": 0,
+            "AB": 2,
+            "ABC": 3
+          },
+          "hits": {
+            "A": [],
+            "AB": [
+              "ab6bf7c6-e713-432e-97ca-9b49468d7143",
+              "93bed0e8-7e83-4311-be66-7dee944a1acf"
+            ],
+            "ABC": [
+              "ab6bf7c6-e713-432e-97ca-9b49468d7143",
+              "93bed0e8-7e83-4311-be66-7dee944a1acf",
+              "8a6a001b-dfa8-4628-ba2c-f7ebcd6945a9"
+            ]
+          },
+          "increment_pp": {
+            "ABC_minus_AB": 33.333333333333336,
+            "AB_minus_A": 66.66666666666667
+          },
+          "increments": {
+            "ABC_minus_AB": 1,
+            "AB_minus_A": 2
+          },
+          "miss_counts": {
+            "A": 3,
+            "AB": 1,
+            "ABC": 0
+          },
+          "missed": {},
+          "native_step": {
+            "compared": 10,
+            "disagreements": []
+          },
+          "nominal_geometry": {
+            "checked": 40,
+            "denominator": 40,
+            "rate": 1.0,
+            "states": {
+              "fail": 2,
+              "pass": 38
+            }
+          },
+          "quota": {
+            "B": 2,
+            "C": 1,
+            "correct": 2,
+            "rule_rejection": 1
+          },
+          "rates": {
+            "A": {
+              "detection": 0.0,
+              "miss": 1.0
+            },
+            "AB": {
+              "detection": 0.6666666666666666,
+              "miss": 0.33333333333333337
+            },
+            "ABC": {
+              "detection": 1.0,
+              "miss": 0.0
+            }
+          },
+          "rule_actions_zero": true,
+          "rules": {
+            "matched": [
+              "1217ae3d-5135-46ef-b060-a12c2210ce21"
+            ],
+            "unmatched": []
+          }
+        },
+        "speaker_pole_mount_socket": {
+          "catalog": [],
+          "conditions": {
+            "A": {
+              "condition": "A",
+              "family_id": "speaker_pole_mount_socket",
+              "physical_counts": {
+                "measurements": 0,
+                "native_builds": 10,
+                "reference_builds": 0,
+                "step_exports": 5,
+                "step_imports": 5
+              },
+              "planned": 5,
+              "terminal_counts": {
+                "blocked": 0,
+                "fail": 0,
+                "not_run": 0,
+                "pass": 5,
+                "rejected": 0,
+                "timeout": 0,
+                "unverifiable": 0
+              }
+            },
+            "AB": {
+              "condition": "AB",
+              "family_id": "speaker_pole_mount_socket",
+              "physical_counts": {
+                "measurements": 10,
+                "native_builds": 0,
+                "reference_builds": 0,
+                "step_exports": 0,
+                "step_imports": 10
+              },
+              "planned": 5,
+              "terminal_counts": {
+                "blocked": 0,
+                "fail": 2,
+                "not_run": 0,
+                "pass": 3,
+                "rejected": 0,
+                "timeout": 0,
+                "unverifiable": 0
+              }
+            },
+            "ABC": {
+              "condition": "ABC",
+              "family_id": "speaker_pole_mount_socket",
+              "physical_counts": {
+                "measurements": 10,
+                "native_builds": 10,
+                "reference_builds": 0,
+                "step_exports": 5,
+                "step_imports": 15
+              },
+              "planned": 5,
+              "terminal_counts": {
+                "blocked": 0,
+                "fail": 3,
+                "not_run": 0,
+                "pass": 2,
+                "rejected": 0,
+                "timeout": 0,
+                "unverifiable": 0
+              }
+            },
+            "RULE": {
+              "condition": "RULE",
+              "family_id": "speaker_pole_mount_socket",
+              "physical_counts": {
+                "measurements": 0,
+                "native_builds": 0,
+                "reference_builds": 0,
+                "step_exports": 0,
+                "step_imports": 0
+              },
+              "planned": 1,
+              "terminal_counts": {
+                "blocked": 0,
+                "fail": 0,
+                "not_run": 0,
+                "pass": 0,
+                "rejected": 1,
+                "timeout": 0,
+                "unverifiable": 0
+              }
+            }
+          },
+          "correct": {
+            "denominator": 2,
+            "false_rejection_ids": {
+              "A": [],
+              "AB": [],
+              "ABC": []
+            },
+            "false_rejection_rates": {
+              "A": 0.0,
+              "AB": 0.0,
+              "ABC": 0.0
+            },
+            "unexpected": {
+              "A": [],
+              "AB": [],
+              "ABC": []
+            }
+          },
+          "defect_denominator": 3,
+          "deformation": {
+            "denominator": 5,
+            "observed": 5,
+            "unverifiable": []
+          },
+          "hit_counts": {
+            "A": 0,
+            "AB": 2,
+            "ABC": 3
+          },
+          "hits": {
+            "A": [],
+            "AB": [
+              "55331b9d-c235-410d-aa28-9c50f5145e65",
+              "c38066dc-f441-42d6-b1c5-aed1f7f5be28"
+            ],
+            "ABC": [
+              "55331b9d-c235-410d-aa28-9c50f5145e65",
+              "c38066dc-f441-42d6-b1c5-aed1f7f5be28",
+              "806d9a69-ff54-47c5-a8f5-70d23519e21b"
+            ]
+          },
+          "increment_pp": {
+            "ABC_minus_AB": 33.333333333333336,
+            "AB_minus_A": 66.66666666666667
+          },
+          "increments": {
+            "ABC_minus_AB": 1,
+            "AB_minus_A": 2
+          },
+          "miss_counts": {
+            "A": 3,
+            "AB": 1,
+            "ABC": 0
+          },
+          "missed": {},
+          "native_step": {
+            "compared": 10,
+            "disagreements": []
+          },
+          "nominal_geometry": {
+            "checked": 45,
+            "denominator": 45,
+            "rate": 1.0,
+            "states": {
+              "fail": 3,
+              "pass": 42
+            }
+          },
+          "quota": {
+            "B": 2,
+            "C": 1,
+            "correct": 2,
+            "rule_rejection": 1
+          },
+          "rates": {
+            "A": {
+              "detection": 0.0,
+              "miss": 1.0
+            },
+            "AB": {
+              "detection": 0.6666666666666666,
+              "miss": 0.33333333333333337
+            },
+            "ABC": {
+              "detection": 1.0,
+              "miss": 0.0
+            }
+          },
+          "rule_actions_zero": true,
+          "rules": {
+            "matched": [
+              "f5f99a82-cce9-4f2a-bdce-384b0de068a8"
+            ],
+            "unmatched": []
+          }
+        },
+        "stop_bar_tailpiece": {
+          "catalog": [],
+          "conditions": {
+            "A": {
+              "condition": "A",
+              "family_id": "stop_bar_tailpiece",
+              "physical_counts": {
+                "measurements": 0,
+                "native_builds": 10,
+                "reference_builds": 0,
+                "step_exports": 5,
+                "step_imports": 5
+              },
+              "planned": 5,
+              "terminal_counts": {
+                "blocked": 0,
+                "fail": 0,
+                "not_run": 0,
+                "pass": 5,
+                "rejected": 0,
+                "timeout": 0,
+                "unverifiable": 0
+              }
+            },
+            "AB": {
+              "condition": "AB",
+              "family_id": "stop_bar_tailpiece",
+              "physical_counts": {
+                "measurements": 10,
+                "native_builds": 0,
+                "reference_builds": 0,
+                "step_exports": 0,
+                "step_imports": 10
+              },
+              "planned": 5,
+              "terminal_counts": {
+                "blocked": 0,
+                "fail": 2,
+                "not_run": 0,
+                "pass": 3,
+                "rejected": 0,
+                "timeout": 0,
+                "unverifiable": 0
+              }
+            },
+            "ABC": {
+              "condition": "ABC",
+              "family_id": "stop_bar_tailpiece",
+              "physical_counts": {
+                "measurements": 10,
+                "native_builds": 10,
+                "reference_builds": 0,
+                "step_exports": 5,
+                "step_imports": 15
+              },
+              "planned": 5,
+              "terminal_counts": {
+                "blocked": 0,
+                "fail": 3,
+                "not_run": 0,
+                "pass": 2,
+                "rejected": 0,
+                "timeout": 0,
+                "unverifiable": 0
+              }
+            },
+            "RULE": {
+              "condition": "RULE",
+              "family_id": "stop_bar_tailpiece",
+              "physical_counts": {
+                "measurements": 0,
+                "native_builds": 0,
+                "reference_builds": 0,
+                "step_exports": 0,
+                "step_imports": 0
+              },
+              "planned": 1,
+              "terminal_counts": {
+                "blocked": 0,
+                "fail": 0,
+                "not_run": 0,
+                "pass": 0,
+                "rejected": 1,
+                "timeout": 0,
+                "unverifiable": 0
+              }
+            }
+          },
+          "correct": {
+            "denominator": 2,
+            "false_rejection_ids": {
+              "A": [],
+              "AB": [],
+              "ABC": []
+            },
+            "false_rejection_rates": {
+              "A": 0.0,
+              "AB": 0.0,
+              "ABC": 0.0
+            },
+            "unexpected": {
+              "A": [],
+              "AB": [],
+              "ABC": []
+            }
+          },
+          "defect_denominator": 3,
+          "deformation": {
+            "denominator": 5,
+            "observed": 5,
+            "unverifiable": []
+          },
+          "hit_counts": {
+            "A": 0,
+            "AB": 2,
+            "ABC": 3
+          },
+          "hits": {
+            "A": [],
+            "AB": [
+              "4a1d9a00-25b0-4ddc-8b14-1c6fa379e69c",
+              "74da5144-b528-4ed2-bf02-d2af3f633fe7"
+            ],
+            "ABC": [
+              "4a1d9a00-25b0-4ddc-8b14-1c6fa379e69c",
+              "74da5144-b528-4ed2-bf02-d2af3f633fe7",
+              "b40bcf92-ef7c-4f2a-be07-a0eb6594359e"
+            ]
+          },
+          "increment_pp": {
+            "ABC_minus_AB": 33.333333333333336,
+            "AB_minus_A": 66.66666666666667
+          },
+          "increments": {
+            "ABC_minus_AB": 1,
+            "AB_minus_A": 2
+          },
+          "miss_counts": {
+            "A": 3,
+            "AB": 1,
+            "ABC": 0
+          },
+          "missed": {},
+          "native_step": {
+            "compared": 10,
+            "disagreements": []
+          },
+          "nominal_geometry": {
+            "checked": 85,
+            "denominator": 85,
+            "rate": 1.0,
+            "states": {
+              "fail": 4,
+              "pass": 81
+            }
+          },
+          "quota": {
+            "B": 2,
+            "C": 1,
+            "correct": 2,
+            "rule_rejection": 1
+          },
+          "rates": {
+            "A": {
+              "detection": 0.0,
+              "miss": 1.0
+            },
+            "AB": {
+              "detection": 0.6666666666666666,
+              "miss": 0.33333333333333337
+            },
+            "ABC": {
+              "detection": 1.0,
+              "miss": 0.0
+            }
+          },
+          "rule_actions_zero": true,
+          "rules": {
+            "matched": [
+              "e5e12252-abfd-4199-abe9-333dee051f0a"
+            ],
+            "unmatched": []
+          }
+        }
+      },
+      "observation_lock_valid": true,
+      "observations": "work/stage4/exp2-official-r1-r3/round-1/observations",
+      "round": 1,
+      "run_id": "89f44694-8357-4cf7-9fa8-19e5482a6d04",
+      "score_directory": "work/stage4/exp2-official-r1-r3/round-1/score",
+      "scoring_gates": {
+        "B_increment": true,
+        "C_increment": true,
+        "correct_controls": true,
+        "native_step": true,
+        "rules": true,
+        "three_independent_rounds": "pending_multi_round_review",
+        "zero_external_budget": true
+      },
+      "summary_recomputed_identically": true,
+      "terminal_counts": {
+        "fail": 25,
+        "pass": 50,
+        "rejected": 5
+      },
+      "timing": {
+        "clevis_fork_head": {
+          "max_s": 2.528502501,
+          "mean_s": 2.2609344655,
+          "samples": 6,
+          "timeout_s": 5
+        },
+        "set_screw_shaft_collar": {
+          "max_s": 3.263375416,
+          "mean_s": 2.5568015973333336,
+          "samples": 6,
+          "timeout_s": 5
+        },
+        "slotted_din_rail_th35_7_5": {
+          "max_s": 2.440168666,
+          "mean_s": 2.2565809305,
+          "samples": 6,
+          "timeout_s": 5
+        },
+        "speaker_pole_mount_socket": {
+          "max_s": 2.560553335,
+          "mean_s": 2.3371732016666664,
+          "samples": 6,
+          "timeout_s": 5
+        },
+        "stop_bar_tailpiece": {
+          "max_s": 11.187441583,
+          "mean_s": 9.246216736166668,
+          "samples": 6,
+          "timeout_s": 40
+        }
+      }
+    },
+    {
+      "actions": {
+        "measurements": 100,
+        "native_builds": 100,
+        "reference_builds": 0,
+        "step_exports": 50,
+        "step_imports": 120
+      },
+      "event_schema": {
+        "errors": [],
+        "total": 1030,
+        "valid": 1030
+      },
+      "exit_codes": {
+        "run": 0,
+        "score": 0,
+        "verification": 0
+      },
+      "external": {
+        "cost": 0,
+        "http_requests": 0,
+        "input_tokens": 0,
+        "model_calls": 0,
+        "output_tokens": 0
+      },
+      "file_sha256": {
+        "work/stage4/exp2-official-r1-r3/round-2/observations/environment.json": "62081972efbb80ecf084dae92e70c351f37935a63ea2007c8b79050ade424773",
+        "work/stage4/exp2-official-r1-r3/round-2/observations/events.jsonl": "c9afe0eeb19956adc6e61c7c4c70aa47f5f6224b97e99a4a806d45620e5ea5bd",
+        "work/stage4/exp2-official-r1-r3/round-2/observations/observation-lock.json": "1b521fd8d629563578ddda08cc910714de1ded23a6b69f671b339b602ebd6b6c",
+        "work/stage4/exp2-official-r1-r3/round-2/score/scores.json": "d0f82a3bb3aab133904d00bb9515b64cdbc8fa0c049597267b3846d8c108779a",
+        "work/stage4/exp2-official-r1-r3/round-2/score/summary.json": "d8bfc4aed2aae93689620ecec015063a5a5496f95191b8779c60338927a8651e"
+      },
+      "finished_with_evidence": 80,
+      "locked_artifacts": 132,
+      "metrics": {
+        "all": {
+          "catalog": [
+            [
+              "0300c4e0-1256-4667-a256-7359675f95dc",
+              "screw_length",
+              "pass"
+            ],
+            [
+              "5b1c8922-9e72-4942-ac36-0941f3f520cd",
+              "screw_length",
+              "pass"
+            ],
+            [
+              "7bc1192a-c3dc-45a7-a275-2a6cb3f53735",
+              "screw_length",
+              "pass"
+            ],
+            [
+              "81818691-bd40-4653-b4a0-77451cd337c2",
+              "screw_length",
+              "pass"
+            ],
+            [
+              "eacf77f8-5b51-42ae-94c2-7225fb2918d9",
+              "screw_length",
+              "pass"
+            ]
+          ],
+          "conditions": {
+            "A": {
+              "condition": "A",
+              "family_id": "all",
+              "physical_counts": {
+                "measurements": 0,
+                "native_builds": 50,
+                "reference_builds": 0,
+                "step_exports": 25,
+                "step_imports": 25
+              },
+              "planned": 25,
+              "terminal_counts": {
+                "blocked": 0,
+                "fail": 0,
+                "not_run": 0,
+                "pass": 25,
+                "rejected": 0,
+                "timeout": 0,
+                "unverifiable": 0
+              }
+            },
+            "AB": {
+              "condition": "AB",
+              "family_id": "all",
+              "physical_counts": {
+                "measurements": 50,
+                "native_builds": 0,
+                "reference_builds": 0,
+                "step_exports": 0,
+                "step_imports": 35
+              },
+              "planned": 25,
+              "terminal_counts": {
+                "blocked": 0,
+                "fail": 10,
+                "not_run": 0,
+                "pass": 15,
+                "rejected": 0,
+                "timeout": 0,
+                "unverifiable": 0
+              }
+            },
+            "ABC": {
+              "condition": "ABC",
+              "family_id": "all",
+              "physical_counts": {
+                "measurements": 50,
+                "native_builds": 50,
+                "reference_builds": 0,
+                "step_exports": 25,
+                "step_imports": 60
+              },
+              "planned": 25,
+              "terminal_counts": {
+                "blocked": 0,
+                "fail": 15,
+                "not_run": 0,
+                "pass": 10,
+                "rejected": 0,
+                "timeout": 0,
+                "unverifiable": 0
+              }
+            },
+            "RULE": {
+              "condition": "RULE",
+              "family_id": "all",
+              "physical_counts": {
+                "measurements": 0,
+                "native_builds": 0,
+                "reference_builds": 0,
+                "step_exports": 0,
+                "step_imports": 0
+              },
+              "planned": 5,
+              "terminal_counts": {
+                "blocked": 0,
+                "fail": 0,
+                "not_run": 0,
+                "pass": 0,
+                "rejected": 5,
+                "timeout": 0,
+                "unverifiable": 0
+              }
+            }
+          },
+          "correct": {
+            "denominator": 10,
+            "false_rejection_ids": {
+              "A": [],
+              "AB": [],
+              "ABC": []
+            },
+            "false_rejection_rates": {
+              "A": 0.0,
+              "AB": 0.0,
+              "ABC": 0.0
+            },
+            "unexpected": {
+              "A": [],
+              "AB": [],
+              "ABC": []
+            }
+          },
+          "defect_denominator": 15,
+          "deformation": {
+            "denominator": 25,
+            "observed": 25,
+            "unverifiable": [
+              [
+                "569a3920-7902-48ca-a9db-95385bba0af9",
+                "rail.slot_pitch"
+              ]
+            ]
+          },
+          "hit_counts": {
+            "A": 0,
+            "AB": 10,
+            "ABC": 15
+          },
+          "hits": {
+            "A": [],
+            "AB": [
+              "e0fdacce-239f-412a-aaf1-82f8756221dd",
+              "ab6bf7c6-e713-432e-97ca-9b49468d7143",
+              "4a1d9a00-25b0-4ddc-8b14-1c6fa379e69c",
+              "93bed0e8-7e83-4311-be66-7dee944a1acf",
+              "0e3f4c4a-491f-4f33-b2b0-2926a8bd5412",
+              "93130d52-5315-4c97-9e79-bd681e758140",
+              "74da5144-b528-4ed2-bf02-d2af3f633fe7",
+              "7bb07c95-df7b-4f90-9cfd-489d1b7e55ed",
+              "55331b9d-c235-410d-aa28-9c50f5145e65",
+              "c38066dc-f441-42d6-b1c5-aed1f7f5be28"
+            ],
+            "ABC": [
+              "e0fdacce-239f-412a-aaf1-82f8756221dd",
+              "ab6bf7c6-e713-432e-97ca-9b49468d7143",
+              "4a1d9a00-25b0-4ddc-8b14-1c6fa379e69c",
+              "93bed0e8-7e83-4311-be66-7dee944a1acf",
+              "0e3f4c4a-491f-4f33-b2b0-2926a8bd5412",
+              "93130d52-5315-4c97-9e79-bd681e758140",
+              "74da5144-b528-4ed2-bf02-d2af3f633fe7",
+              "7bb07c95-df7b-4f90-9cfd-489d1b7e55ed",
+              "55331b9d-c235-410d-aa28-9c50f5145e65",
+              "c38066dc-f441-42d6-b1c5-aed1f7f5be28",
+              "8a6a001b-dfa8-4628-ba2c-f7ebcd6945a9",
+              "11a9c4e4-16c3-4ec7-b8ac-ab21d7ff5f06",
+              "b40bcf92-ef7c-4f2a-be07-a0eb6594359e",
+              "f016afa1-1241-49bd-ab65-496399ffb6e7",
+              "806d9a69-ff54-47c5-a8f5-70d23519e21b"
+            ]
+          },
+          "increment_pp": {
+            "ABC_minus_AB": 33.333333333333336,
+            "AB_minus_A": 66.66666666666667
+          },
+          "increments": {
+            "ABC_minus_AB": 5,
+            "AB_minus_A": 10
+          },
+          "miss_counts": {
+            "A": 15,
+            "AB": 5,
+            "ABC": 0
+          },
+          "missed": {},
+          "native_step": {
+            "compared": 50,
+            "disagreements": []
+          },
+          "nominal_geometry": {
+            "checked": 240,
+            "denominator": 240,
+            "rate": 1.0,
+            "states": {
+              "fail": 13,
+              "pass": 227
+            }
+          },
+          "quota": {
+            "B": 10,
+            "C": 5,
+            "correct": 10,
+            "rule_rejection": 5
+          },
+          "rates": {
+            "A": {
+              "detection": 0.0,
+              "miss": 1.0
+            },
+            "AB": {
+              "detection": 0.6666666666666666,
+              "miss": 0.33333333333333337
+            },
+            "ABC": {
+              "detection": 1.0,
+              "miss": 0.0
+            }
+          },
+          "rule_actions_zero": true,
+          "rules": {
+            "matched": [
+              "1217ae3d-5135-46ef-b060-a12c2210ce21",
+              "4cd109b2-df0e-4cd7-abbc-6d6559461ee9",
+              "9ec73e9d-489f-4e5d-bb93-3abcce0d7d76",
+              "e5e12252-abfd-4199-abe9-333dee051f0a",
+              "f5f99a82-cce9-4f2a-bdce-384b0de068a8"
+            ],
+            "unmatched": []
+          }
+        },
+        "clevis_fork_head": {
+          "catalog": [],
+          "conditions": {
+            "A": {
+              "condition": "A",
+              "family_id": "clevis_fork_head",
+              "physical_counts": {
+                "measurements": 0,
+                "native_builds": 10,
+                "reference_builds": 0,
+                "step_exports": 5,
+                "step_imports": 5
+              },
+              "planned": 5,
+              "terminal_counts": {
+                "blocked": 0,
+                "fail": 0,
+                "not_run": 0,
+                "pass": 5,
+                "rejected": 0,
+                "timeout": 0,
+                "unverifiable": 0
+              }
+            },
+            "AB": {
+              "condition": "AB",
+              "family_id": "clevis_fork_head",
+              "physical_counts": {
+                "measurements": 10,
+                "native_builds": 0,
+                "reference_builds": 0,
+                "step_exports": 0,
+                "step_imports": 5
+              },
+              "planned": 5,
+              "terminal_counts": {
+                "blocked": 0,
+                "fail": 2,
+                "not_run": 0,
+                "pass": 3,
+                "rejected": 0,
+                "timeout": 0,
+                "unverifiable": 0
+              }
+            },
+            "ABC": {
+              "condition": "ABC",
+              "family_id": "clevis_fork_head",
+              "physical_counts": {
+                "measurements": 10,
+                "native_builds": 10,
+                "reference_builds": 0,
+                "step_exports": 5,
+                "step_imports": 10
+              },
+              "planned": 5,
+              "terminal_counts": {
+                "blocked": 0,
+                "fail": 3,
+                "not_run": 0,
+                "pass": 2,
+                "rejected": 0,
+                "timeout": 0,
+                "unverifiable": 0
+              }
+            },
+            "RULE": {
+              "condition": "RULE",
+              "family_id": "clevis_fork_head",
+              "physical_counts": {
+                "measurements": 0,
+                "native_builds": 0,
+                "reference_builds": 0,
+                "step_exports": 0,
+                "step_imports": 0
+              },
+              "planned": 1,
+              "terminal_counts": {
+                "blocked": 0,
+                "fail": 0,
+                "not_run": 0,
+                "pass": 0,
+                "rejected": 1,
+                "timeout": 0,
+                "unverifiable": 0
+              }
+            }
+          },
+          "correct": {
+            "denominator": 2,
+            "false_rejection_ids": {
+              "A": [],
+              "AB": [],
+              "ABC": []
+            },
+            "false_rejection_rates": {
+              "A": 0.0,
+              "AB": 0.0,
+              "ABC": 0.0
+            },
+            "unexpected": {
+              "A": [],
+              "AB": [],
+              "ABC": []
+            }
+          },
+          "defect_denominator": 3,
+          "deformation": {
+            "denominator": 5,
+            "observed": 5,
+            "unverifiable": []
+          },
+          "hit_counts": {
+            "A": 0,
+            "AB": 2,
+            "ABC": 3
+          },
+          "hits": {
+            "A": [],
+            "AB": [
+              "0e3f4c4a-491f-4f33-b2b0-2926a8bd5412",
+              "7bb07c95-df7b-4f90-9cfd-489d1b7e55ed"
+            ],
+            "ABC": [
+              "0e3f4c4a-491f-4f33-b2b0-2926a8bd5412",
+              "7bb07c95-df7b-4f90-9cfd-489d1b7e55ed",
+              "11a9c4e4-16c3-4ec7-b8ac-ab21d7ff5f06"
+            ]
+          },
+          "increment_pp": {
+            "ABC_minus_AB": 33.333333333333336,
+            "AB_minus_A": 66.66666666666667
+          },
+          "increments": {
+            "ABC_minus_AB": 1,
+            "AB_minus_A": 2
+          },
+          "miss_counts": {
+            "A": 3,
+            "AB": 1,
+            "ABC": 0
+          },
+          "missed": {},
+          "native_step": {
+            "compared": 10,
+            "disagreements": []
+          },
+          "nominal_geometry": {
+            "checked": 25,
+            "denominator": 25,
+            "rate": 1.0,
+            "states": {
+              "fail": 2,
+              "pass": 23
+            }
+          },
+          "quota": {
+            "B": 2,
+            "C": 1,
+            "correct": 2,
+            "rule_rejection": 1
+          },
+          "rates": {
+            "A": {
+              "detection": 0.0,
+              "miss": 1.0
+            },
+            "AB": {
+              "detection": 0.6666666666666666,
+              "miss": 0.33333333333333337
+            },
+            "ABC": {
+              "detection": 1.0,
+              "miss": 0.0
+            }
+          },
+          "rule_actions_zero": true,
+          "rules": {
+            "matched": [
+              "9ec73e9d-489f-4e5d-bb93-3abcce0d7d76"
+            ],
+            "unmatched": []
+          }
+        },
+        "set_screw_shaft_collar": {
+          "catalog": [
+            [
+              "0300c4e0-1256-4667-a256-7359675f95dc",
+              "screw_length",
+              "pass"
+            ],
+            [
+              "5b1c8922-9e72-4942-ac36-0941f3f520cd",
+              "screw_length",
+              "pass"
+            ],
+            [
+              "7bc1192a-c3dc-45a7-a275-2a6cb3f53735",
+              "screw_length",
+              "pass"
+            ],
+            [
+              "81818691-bd40-4653-b4a0-77451cd337c2",
+              "screw_length",
+              "pass"
+            ],
+            [
+              "eacf77f8-5b51-42ae-94c2-7225fb2918d9",
+              "screw_length",
+              "pass"
+            ]
+          ],
+          "conditions": {
+            "A": {
+              "condition": "A",
+              "family_id": "set_screw_shaft_collar",
+              "physical_counts": {
+                "measurements": 0,
+                "native_builds": 10,
+                "reference_builds": 0,
+                "step_exports": 5,
+                "step_imports": 5
+              },
+              "planned": 5,
+              "terminal_counts": {
+                "blocked": 0,
+                "fail": 0,
+                "not_run": 0,
+                "pass": 5,
+                "rejected": 0,
+                "timeout": 0,
+                "unverifiable": 0
+              }
+            },
+            "AB": {
+              "condition": "AB",
+              "family_id": "set_screw_shaft_collar",
+              "physical_counts": {
+                "measurements": 10,
+                "native_builds": 0,
+                "reference_builds": 0,
+                "step_exports": 0,
+                "step_imports": 5
+              },
+              "planned": 5,
+              "terminal_counts": {
+                "blocked": 0,
+                "fail": 2,
+                "not_run": 0,
+                "pass": 3,
+                "rejected": 0,
+                "timeout": 0,
+                "unverifiable": 0
+              }
+            },
+            "ABC": {
+              "condition": "ABC",
+              "family_id": "set_screw_shaft_collar",
+              "physical_counts": {
+                "measurements": 10,
+                "native_builds": 10,
+                "reference_builds": 0,
+                "step_exports": 5,
+                "step_imports": 10
+              },
+              "planned": 5,
+              "terminal_counts": {
+                "blocked": 0,
+                "fail": 3,
+                "not_run": 0,
+                "pass": 2,
+                "rejected": 0,
+                "timeout": 0,
+                "unverifiable": 0
+              }
+            },
+            "RULE": {
+              "condition": "RULE",
+              "family_id": "set_screw_shaft_collar",
+              "physical_counts": {
+                "measurements": 0,
+                "native_builds": 0,
+                "reference_builds": 0,
+                "step_exports": 0,
+                "step_imports": 0
+              },
+              "planned": 1,
+              "terminal_counts": {
+                "blocked": 0,
+                "fail": 0,
+                "not_run": 0,
+                "pass": 0,
+                "rejected": 1,
+                "timeout": 0,
+                "unverifiable": 0
+              }
+            }
+          },
+          "correct": {
+            "denominator": 2,
+            "false_rejection_ids": {
+              "A": [],
+              "AB": [],
+              "ABC": []
+            },
+            "false_rejection_rates": {
+              "A": 0.0,
+              "AB": 0.0,
+              "ABC": 0.0
+            },
+            "unexpected": {
+              "A": [],
+              "AB": [],
+              "ABC": []
+            }
+          },
+          "defect_denominator": 3,
+          "deformation": {
+            "denominator": 5,
+            "observed": 5,
+            "unverifiable": []
+          },
+          "hit_counts": {
+            "A": 0,
+            "AB": 2,
+            "ABC": 3
+          },
+          "hits": {
+            "A": [],
+            "AB": [
+              "e0fdacce-239f-412a-aaf1-82f8756221dd",
+              "93130d52-5315-4c97-9e79-bd681e758140"
+            ],
+            "ABC": [
+              "e0fdacce-239f-412a-aaf1-82f8756221dd",
+              "93130d52-5315-4c97-9e79-bd681e758140",
+              "f016afa1-1241-49bd-ab65-496399ffb6e7"
+            ]
+          },
+          "increment_pp": {
+            "ABC_minus_AB": 33.333333333333336,
+            "AB_minus_A": 66.66666666666667
+          },
+          "increments": {
+            "ABC_minus_AB": 1,
+            "AB_minus_A": 2
+          },
+          "miss_counts": {
+            "A": 3,
+            "AB": 1,
+            "ABC": 0
+          },
+          "missed": {},
+          "native_step": {
+            "compared": 10,
+            "disagreements": []
+          },
+          "nominal_geometry": {
+            "checked": 45,
+            "denominator": 45,
+            "rate": 1.0,
+            "states": {
+              "fail": 2,
+              "pass": 43
+            }
+          },
+          "quota": {
+            "B": 2,
+            "C": 1,
+            "correct": 2,
+            "rule_rejection": 1
+          },
+          "rates": {
+            "A": {
+              "detection": 0.0,
+              "miss": 1.0
+            },
+            "AB": {
+              "detection": 0.6666666666666666,
+              "miss": 0.33333333333333337
+            },
+            "ABC": {
+              "detection": 1.0,
+              "miss": 0.0
+            }
+          },
+          "rule_actions_zero": true,
+          "rules": {
+            "matched": [
+              "4cd109b2-df0e-4cd7-abbc-6d6559461ee9"
+            ],
+            "unmatched": []
+          }
+        },
+        "slotted_din_rail_th35_7_5": {
+          "catalog": [],
+          "conditions": {
+            "A": {
+              "condition": "A",
+              "family_id": "slotted_din_rail_th35_7_5",
+              "physical_counts": {
+                "measurements": 0,
+                "native_builds": 10,
+                "reference_builds": 0,
+                "step_exports": 5,
+                "step_imports": 5
+              },
+              "planned": 5,
+              "terminal_counts": {
+                "blocked": 0,
+                "fail": 0,
+                "not_run": 0,
+                "pass": 5,
+                "rejected": 0,
+                "timeout": 0,
+                "unverifiable": 0
+              }
+            },
+            "AB": {
+              "condition": "AB",
+              "family_id": "slotted_din_rail_th35_7_5",
+              "physical_counts": {
+                "measurements": 10,
+                "native_builds": 0,
+                "reference_builds": 0,
+                "step_exports": 0,
+                "step_imports": 5
+              },
+              "planned": 5,
+              "terminal_counts": {
+                "blocked": 0,
+                "fail": 2,
+                "not_run": 0,
+                "pass": 3,
+                "rejected": 0,
+                "timeout": 0,
+                "unverifiable": 0
+              }
+            },
+            "ABC": {
+              "condition": "ABC",
+              "family_id": "slotted_din_rail_th35_7_5",
+              "physical_counts": {
+                "measurements": 10,
+                "native_builds": 10,
+                "reference_builds": 0,
+                "step_exports": 5,
+                "step_imports": 10
+              },
+              "planned": 5,
+              "terminal_counts": {
+                "blocked": 0,
+                "fail": 3,
+                "not_run": 0,
+                "pass": 2,
+                "rejected": 0,
+                "timeout": 0,
+                "unverifiable": 0
+              }
+            },
+            "RULE": {
+              "condition": "RULE",
+              "family_id": "slotted_din_rail_th35_7_5",
+              "physical_counts": {
+                "measurements": 0,
+                "native_builds": 0,
+                "reference_builds": 0,
+                "step_exports": 0,
+                "step_imports": 0
+              },
+              "planned": 1,
+              "terminal_counts": {
+                "blocked": 0,
+                "fail": 0,
+                "not_run": 0,
+                "pass": 0,
+                "rejected": 1,
+                "timeout": 0,
+                "unverifiable": 0
+              }
+            }
+          },
+          "correct": {
+            "denominator": 2,
+            "false_rejection_ids": {
+              "A": [],
+              "AB": [],
+              "ABC": []
+            },
+            "false_rejection_rates": {
+              "A": 0.0,
+              "AB": 0.0,
+              "ABC": 0.0
+            },
+            "unexpected": {
+              "A": [],
+              "AB": [],
+              "ABC": []
+            }
+          },
+          "defect_denominator": 3,
+          "deformation": {
+            "denominator": 5,
+            "observed": 5,
+            "unverifiable": [
+              [
+                "569a3920-7902-48ca-a9db-95385bba0af9",
+                "rail.slot_pitch"
+              ]
+            ]
+          },
+          "hit_counts": {
+            "A": 0,
+            "AB": 2,
+            "ABC": 3
+          },
+          "hits": {
+            "A": [],
+            "AB": [
+              "ab6bf7c6-e713-432e-97ca-9b49468d7143",
+              "93bed0e8-7e83-4311-be66-7dee944a1acf"
+            ],
+            "ABC": [
+              "ab6bf7c6-e713-432e-97ca-9b49468d7143",
+              "93bed0e8-7e83-4311-be66-7dee944a1acf",
+              "8a6a001b-dfa8-4628-ba2c-f7ebcd6945a9"
+            ]
+          },
+          "increment_pp": {
+            "ABC_minus_AB": 33.333333333333336,
+            "AB_minus_A": 66.66666666666667
+          },
+          "increments": {
+            "ABC_minus_AB": 1,
+            "AB_minus_A": 2
+          },
+          "miss_counts": {
+            "A": 3,
+            "AB": 1,
+            "ABC": 0
+          },
+          "missed": {},
+          "native_step": {
+            "compared": 10,
+            "disagreements": []
+          },
+          "nominal_geometry": {
+            "checked": 40,
+            "denominator": 40,
+            "rate": 1.0,
+            "states": {
+              "fail": 2,
+              "pass": 38
+            }
+          },
+          "quota": {
+            "B": 2,
+            "C": 1,
+            "correct": 2,
+            "rule_rejection": 1
+          },
+          "rates": {
+            "A": {
+              "detection": 0.0,
+              "miss": 1.0
+            },
+            "AB": {
+              "detection": 0.6666666666666666,
+              "miss": 0.33333333333333337
+            },
+            "ABC": {
+              "detection": 1.0,
+              "miss": 0.0
+            }
+          },
+          "rule_actions_zero": true,
+          "rules": {
+            "matched": [
+              "1217ae3d-5135-46ef-b060-a12c2210ce21"
+            ],
+            "unmatched": []
+          }
+        },
+        "speaker_pole_mount_socket": {
+          "catalog": [],
+          "conditions": {
+            "A": {
+              "condition": "A",
+              "family_id": "speaker_pole_mount_socket",
+              "physical_counts": {
+                "measurements": 0,
+                "native_builds": 10,
+                "reference_builds": 0,
+                "step_exports": 5,
+                "step_imports": 5
+              },
+              "planned": 5,
+              "terminal_counts": {
+                "blocked": 0,
+                "fail": 0,
+                "not_run": 0,
+                "pass": 5,
+                "rejected": 0,
+                "timeout": 0,
+                "unverifiable": 0
+              }
+            },
+            "AB": {
+              "condition": "AB",
+              "family_id": "speaker_pole_mount_socket",
+              "physical_counts": {
+                "measurements": 10,
+                "native_builds": 0,
+                "reference_builds": 0,
+                "step_exports": 0,
+                "step_imports": 10
+              },
+              "planned": 5,
+              "terminal_counts": {
+                "blocked": 0,
+                "fail": 2,
+                "not_run": 0,
+                "pass": 3,
+                "rejected": 0,
+                "timeout": 0,
+                "unverifiable": 0
+              }
+            },
+            "ABC": {
+              "condition": "ABC",
+              "family_id": "speaker_pole_mount_socket",
+              "physical_counts": {
+                "measurements": 10,
+                "native_builds": 10,
+                "reference_builds": 0,
+                "step_exports": 5,
+                "step_imports": 15
+              },
+              "planned": 5,
+              "terminal_counts": {
+                "blocked": 0,
+                "fail": 3,
+                "not_run": 0,
+                "pass": 2,
+                "rejected": 0,
+                "timeout": 0,
+                "unverifiable": 0
+              }
+            },
+            "RULE": {
+              "condition": "RULE",
+              "family_id": "speaker_pole_mount_socket",
+              "physical_counts": {
+                "measurements": 0,
+                "native_builds": 0,
+                "reference_builds": 0,
+                "step_exports": 0,
+                "step_imports": 0
+              },
+              "planned": 1,
+              "terminal_counts": {
+                "blocked": 0,
+                "fail": 0,
+                "not_run": 0,
+                "pass": 0,
+                "rejected": 1,
+                "timeout": 0,
+                "unverifiable": 0
+              }
+            }
+          },
+          "correct": {
+            "denominator": 2,
+            "false_rejection_ids": {
+              "A": [],
+              "AB": [],
+              "ABC": []
+            },
+            "false_rejection_rates": {
+              "A": 0.0,
+              "AB": 0.0,
+              "ABC": 0.0
+            },
+            "unexpected": {
+              "A": [],
+              "AB": [],
+              "ABC": []
+            }
+          },
+          "defect_denominator": 3,
+          "deformation": {
+            "denominator": 5,
+            "observed": 5,
+            "unverifiable": []
+          },
+          "hit_counts": {
+            "A": 0,
+            "AB": 2,
+            "ABC": 3
+          },
+          "hits": {
+            "A": [],
+            "AB": [
+              "55331b9d-c235-410d-aa28-9c50f5145e65",
+              "c38066dc-f441-42d6-b1c5-aed1f7f5be28"
+            ],
+            "ABC": [
+              "55331b9d-c235-410d-aa28-9c50f5145e65",
+              "c38066dc-f441-42d6-b1c5-aed1f7f5be28",
+              "806d9a69-ff54-47c5-a8f5-70d23519e21b"
+            ]
+          },
+          "increment_pp": {
+            "ABC_minus_AB": 33.333333333333336,
+            "AB_minus_A": 66.66666666666667
+          },
+          "increments": {
+            "ABC_minus_AB": 1,
+            "AB_minus_A": 2
+          },
+          "miss_counts": {
+            "A": 3,
+            "AB": 1,
+            "ABC": 0
+          },
+          "missed": {},
+          "native_step": {
+            "compared": 10,
+            "disagreements": []
+          },
+          "nominal_geometry": {
+            "checked": 45,
+            "denominator": 45,
+            "rate": 1.0,
+            "states": {
+              "fail": 3,
+              "pass": 42
+            }
+          },
+          "quota": {
+            "B": 2,
+            "C": 1,
+            "correct": 2,
+            "rule_rejection": 1
+          },
+          "rates": {
+            "A": {
+              "detection": 0.0,
+              "miss": 1.0
+            },
+            "AB": {
+              "detection": 0.6666666666666666,
+              "miss": 0.33333333333333337
+            },
+            "ABC": {
+              "detection": 1.0,
+              "miss": 0.0
+            }
+          },
+          "rule_actions_zero": true,
+          "rules": {
+            "matched": [
+              "f5f99a82-cce9-4f2a-bdce-384b0de068a8"
+            ],
+            "unmatched": []
+          }
+        },
+        "stop_bar_tailpiece": {
+          "catalog": [],
+          "conditions": {
+            "A": {
+              "condition": "A",
+              "family_id": "stop_bar_tailpiece",
+              "physical_counts": {
+                "measurements": 0,
+                "native_builds": 10,
+                "reference_builds": 0,
+                "step_exports": 5,
+                "step_imports": 5
+              },
+              "planned": 5,
+              "terminal_counts": {
+                "blocked": 0,
+                "fail": 0,
+                "not_run": 0,
+                "pass": 5,
+                "rejected": 0,
+                "timeout": 0,
+                "unverifiable": 0
+              }
+            },
+            "AB": {
+              "condition": "AB",
+              "family_id": "stop_bar_tailpiece",
+              "physical_counts": {
+                "measurements": 10,
+                "native_builds": 0,
+                "reference_builds": 0,
+                "step_exports": 0,
+                "step_imports": 10
+              },
+              "planned": 5,
+              "terminal_counts": {
+                "blocked": 0,
+                "fail": 2,
+                "not_run": 0,
+                "pass": 3,
+                "rejected": 0,
+                "timeout": 0,
+                "unverifiable": 0
+              }
+            },
+            "ABC": {
+              "condition": "ABC",
+              "family_id": "stop_bar_tailpiece",
+              "physical_counts": {
+                "measurements": 10,
+                "native_builds": 10,
+                "reference_builds": 0,
+                "step_exports": 5,
+                "step_imports": 15
+              },
+              "planned": 5,
+              "terminal_counts": {
+                "blocked": 0,
+                "fail": 3,
+                "not_run": 0,
+                "pass": 2,
+                "rejected": 0,
+                "timeout": 0,
+                "unverifiable": 0
+              }
+            },
+            "RULE": {
+              "condition": "RULE",
+              "family_id": "stop_bar_tailpiece",
+              "physical_counts": {
+                "measurements": 0,
+                "native_builds": 0,
+                "reference_builds": 0,
+                "step_exports": 0,
+                "step_imports": 0
+              },
+              "planned": 1,
+              "terminal_counts": {
+                "blocked": 0,
+                "fail": 0,
+                "not_run": 0,
+                "pass": 0,
+                "rejected": 1,
+                "timeout": 0,
+                "unverifiable": 0
+              }
+            }
+          },
+          "correct": {
+            "denominator": 2,
+            "false_rejection_ids": {
+              "A": [],
+              "AB": [],
+              "ABC": []
+            },
+            "false_rejection_rates": {
+              "A": 0.0,
+              "AB": 0.0,
+              "ABC": 0.0
+            },
+            "unexpected": {
+              "A": [],
+              "AB": [],
+              "ABC": []
+            }
+          },
+          "defect_denominator": 3,
+          "deformation": {
+            "denominator": 5,
+            "observed": 5,
+            "unverifiable": []
+          },
+          "hit_counts": {
+            "A": 0,
+            "AB": 2,
+            "ABC": 3
+          },
+          "hits": {
+            "A": [],
+            "AB": [
+              "4a1d9a00-25b0-4ddc-8b14-1c6fa379e69c",
+              "74da5144-b528-4ed2-bf02-d2af3f633fe7"
+            ],
+            "ABC": [
+              "4a1d9a00-25b0-4ddc-8b14-1c6fa379e69c",
+              "74da5144-b528-4ed2-bf02-d2af3f633fe7",
+              "b40bcf92-ef7c-4f2a-be07-a0eb6594359e"
+            ]
+          },
+          "increment_pp": {
+            "ABC_minus_AB": 33.333333333333336,
+            "AB_minus_A": 66.66666666666667
+          },
+          "increments": {
+            "ABC_minus_AB": 1,
+            "AB_minus_A": 2
+          },
+          "miss_counts": {
+            "A": 3,
+            "AB": 1,
+            "ABC": 0
+          },
+          "missed": {},
+          "native_step": {
+            "compared": 10,
+            "disagreements": []
+          },
+          "nominal_geometry": {
+            "checked": 85,
+            "denominator": 85,
+            "rate": 1.0,
+            "states": {
+              "fail": 4,
+              "pass": 81
+            }
+          },
+          "quota": {
+            "B": 2,
+            "C": 1,
+            "correct": 2,
+            "rule_rejection": 1
+          },
+          "rates": {
+            "A": {
+              "detection": 0.0,
+              "miss": 1.0
+            },
+            "AB": {
+              "detection": 0.6666666666666666,
+              "miss": 0.33333333333333337
+            },
+            "ABC": {
+              "detection": 1.0,
+              "miss": 0.0
+            }
+          },
+          "rule_actions_zero": true,
+          "rules": {
+            "matched": [
+              "e5e12252-abfd-4199-abe9-333dee051f0a"
+            ],
+            "unmatched": []
+          }
+        }
+      },
+      "observation_lock_valid": true,
+      "observations": "work/stage4/exp2-official-r1-r3/round-2/observations",
+      "round": 2,
+      "run_id": "752ff4f6-d313-4bd0-b596-6c27b5bde8a1",
+      "score_directory": "work/stage4/exp2-official-r1-r3/round-2/score",
+      "scoring_gates": {
+        "B_increment": true,
+        "C_increment": true,
+        "correct_controls": true,
+        "native_step": true,
+        "rules": true,
+        "three_independent_rounds": "pending_multi_round_review",
+        "zero_external_budget": true
+      },
+      "summary_recomputed_identically": true,
+      "terminal_counts": {
+        "fail": 25,
+        "pass": 50,
+        "rejected": 5
+      },
+      "timing": {
+        "clevis_fork_head": {
+          "max_s": 2.457614334,
+          "mean_s": 2.3121174861666667,
+          "samples": 6,
+          "timeout_s": 5
+        },
+        "set_screw_shaft_collar": {
+          "max_s": 2.611554584,
+          "mean_s": 2.3674955138333336,
+          "samples": 6,
+          "timeout_s": 5
+        },
+        "slotted_din_rail_th35_7_5": {
+          "max_s": 2.487205,
+          "mean_s": 2.3039690345,
+          "samples": 6,
+          "timeout_s": 5
+        },
+        "speaker_pole_mount_socket": {
+          "max_s": 3.039177792,
+          "mean_s": 2.5314020553333334,
+          "samples": 6,
+          "timeout_s": 5
+        },
+        "stop_bar_tailpiece": {
+          "max_s": 11.865284418,
+          "mean_s": 9.814805625166667,
+          "samples": 6,
+          "timeout_s": 40
+        }
+      }
+    },
+    {
+      "actions": {
+        "measurements": 100,
+        "native_builds": 100,
+        "reference_builds": 0,
+        "step_exports": 50,
+        "step_imports": 120
+      },
+      "event_schema": {
+        "errors": [],
+        "total": 1030,
+        "valid": 1030
+      },
+      "exit_codes": {
+        "run": 0,
+        "score": 0,
+        "verification": 0
+      },
+      "external": {
+        "cost": 0,
+        "http_requests": 0,
+        "input_tokens": 0,
+        "model_calls": 0,
+        "output_tokens": 0
+      },
+      "file_sha256": {
+        "work/stage4/exp2-official-r1-r3/round-3/observations/environment.json": "62081972efbb80ecf084dae92e70c351f37935a63ea2007c8b79050ade424773",
+        "work/stage4/exp2-official-r1-r3/round-3/observations/events.jsonl": "5f519b235c685bd07d01acef292a7a0beb0b8870cd3c7632e09cadb7c42ddcd3",
+        "work/stage4/exp2-official-r1-r3/round-3/observations/observation-lock.json": "fea55c731baf69c2c2fd15eeb1bd5e31caebcec2bf5eec6a7111ef0e9f67e808",
+        "work/stage4/exp2-official-r1-r3/round-3/score/scores.json": "a5c84ae4a7112eb5b3b80a367e8a908f15373f9dcf0d8b6c8291548a73f83197",
+        "work/stage4/exp2-official-r1-r3/round-3/score/summary.json": "254238f5dd47f69e4ed945ba3e299a9eee5623a1145805e4aca3b9e4aea0c140"
+      },
+      "finished_with_evidence": 80,
+      "locked_artifacts": 132,
+      "metrics": {
+        "all": {
+          "catalog": [
+            [
+              "0300c4e0-1256-4667-a256-7359675f95dc",
+              "screw_length",
+              "pass"
+            ],
+            [
+              "5b1c8922-9e72-4942-ac36-0941f3f520cd",
+              "screw_length",
+              "pass"
+            ],
+            [
+              "7bc1192a-c3dc-45a7-a275-2a6cb3f53735",
+              "screw_length",
+              "pass"
+            ],
+            [
+              "81818691-bd40-4653-b4a0-77451cd337c2",
+              "screw_length",
+              "pass"
+            ],
+            [
+              "eacf77f8-5b51-42ae-94c2-7225fb2918d9",
+              "screw_length",
+              "pass"
+            ]
+          ],
+          "conditions": {
+            "A": {
+              "condition": "A",
+              "family_id": "all",
+              "physical_counts": {
+                "measurements": 0,
+                "native_builds": 50,
+                "reference_builds": 0,
+                "step_exports": 25,
+                "step_imports": 25
+              },
+              "planned": 25,
+              "terminal_counts": {
+                "blocked": 0,
+                "fail": 0,
+                "not_run": 0,
+                "pass": 25,
+                "rejected": 0,
+                "timeout": 0,
+                "unverifiable": 0
+              }
+            },
+            "AB": {
+              "condition": "AB",
+              "family_id": "all",
+              "physical_counts": {
+                "measurements": 50,
+                "native_builds": 0,
+                "reference_builds": 0,
+                "step_exports": 0,
+                "step_imports": 35
+              },
+              "planned": 25,
+              "terminal_counts": {
+                "blocked": 0,
+                "fail": 10,
+                "not_run": 0,
+                "pass": 15,
+                "rejected": 0,
+                "timeout": 0,
+                "unverifiable": 0
+              }
+            },
+            "ABC": {
+              "condition": "ABC",
+              "family_id": "all",
+              "physical_counts": {
+                "measurements": 50,
+                "native_builds": 50,
+                "reference_builds": 0,
+                "step_exports": 25,
+                "step_imports": 60
+              },
+              "planned": 25,
+              "terminal_counts": {
+                "blocked": 0,
+                "fail": 15,
+                "not_run": 0,
+                "pass": 10,
+                "rejected": 0,
+                "timeout": 0,
+                "unverifiable": 0
+              }
+            },
+            "RULE": {
+              "condition": "RULE",
+              "family_id": "all",
+              "physical_counts": {
+                "measurements": 0,
+                "native_builds": 0,
+                "reference_builds": 0,
+                "step_exports": 0,
+                "step_imports": 0
+              },
+              "planned": 5,
+              "terminal_counts": {
+                "blocked": 0,
+                "fail": 0,
+                "not_run": 0,
+                "pass": 0,
+                "rejected": 5,
+                "timeout": 0,
+                "unverifiable": 0
+              }
+            }
+          },
+          "correct": {
+            "denominator": 10,
+            "false_rejection_ids": {
+              "A": [],
+              "AB": [],
+              "ABC": []
+            },
+            "false_rejection_rates": {
+              "A": 0.0,
+              "AB": 0.0,
+              "ABC": 0.0
+            },
+            "unexpected": {
+              "A": [],
+              "AB": [],
+              "ABC": []
+            }
+          },
+          "defect_denominator": 15,
+          "deformation": {
+            "denominator": 25,
+            "observed": 25,
+            "unverifiable": [
+              [
+                "569a3920-7902-48ca-a9db-95385bba0af9",
+                "rail.slot_pitch"
+              ]
+            ]
+          },
+          "hit_counts": {
+            "A": 0,
+            "AB": 10,
+            "ABC": 15
+          },
+          "hits": {
+            "A": [],
+            "AB": [
+              "e0fdacce-239f-412a-aaf1-82f8756221dd",
+              "ab6bf7c6-e713-432e-97ca-9b49468d7143",
+              "4a1d9a00-25b0-4ddc-8b14-1c6fa379e69c",
+              "93bed0e8-7e83-4311-be66-7dee944a1acf",
+              "0e3f4c4a-491f-4f33-b2b0-2926a8bd5412",
+              "93130d52-5315-4c97-9e79-bd681e758140",
+              "74da5144-b528-4ed2-bf02-d2af3f633fe7",
+              "7bb07c95-df7b-4f90-9cfd-489d1b7e55ed",
+              "55331b9d-c235-410d-aa28-9c50f5145e65",
+              "c38066dc-f441-42d6-b1c5-aed1f7f5be28"
+            ],
+            "ABC": [
+              "e0fdacce-239f-412a-aaf1-82f8756221dd",
+              "ab6bf7c6-e713-432e-97ca-9b49468d7143",
+              "4a1d9a00-25b0-4ddc-8b14-1c6fa379e69c",
+              "93bed0e8-7e83-4311-be66-7dee944a1acf",
+              "0e3f4c4a-491f-4f33-b2b0-2926a8bd5412",
+              "93130d52-5315-4c97-9e79-bd681e758140",
+              "74da5144-b528-4ed2-bf02-d2af3f633fe7",
+              "7bb07c95-df7b-4f90-9cfd-489d1b7e55ed",
+              "55331b9d-c235-410d-aa28-9c50f5145e65",
+              "c38066dc-f441-42d6-b1c5-aed1f7f5be28",
+              "8a6a001b-dfa8-4628-ba2c-f7ebcd6945a9",
+              "11a9c4e4-16c3-4ec7-b8ac-ab21d7ff5f06",
+              "b40bcf92-ef7c-4f2a-be07-a0eb6594359e",
+              "f016afa1-1241-49bd-ab65-496399ffb6e7",
+              "806d9a69-ff54-47c5-a8f5-70d23519e21b"
+            ]
+          },
+          "increment_pp": {
+            "ABC_minus_AB": 33.333333333333336,
+            "AB_minus_A": 66.66666666666667
+          },
+          "increments": {
+            "ABC_minus_AB": 5,
+            "AB_minus_A": 10
+          },
+          "miss_counts": {
+            "A": 15,
+            "AB": 5,
+            "ABC": 0
+          },
+          "missed": {},
+          "native_step": {
+            "compared": 50,
+            "disagreements": []
+          },
+          "nominal_geometry": {
+            "checked": 240,
+            "denominator": 240,
+            "rate": 1.0,
+            "states": {
+              "fail": 13,
+              "pass": 227
+            }
+          },
+          "quota": {
+            "B": 10,
+            "C": 5,
+            "correct": 10,
+            "rule_rejection": 5
+          },
+          "rates": {
+            "A": {
+              "detection": 0.0,
+              "miss": 1.0
+            },
+            "AB": {
+              "detection": 0.6666666666666666,
+              "miss": 0.33333333333333337
+            },
+            "ABC": {
+              "detection": 1.0,
+              "miss": 0.0
+            }
+          },
+          "rule_actions_zero": true,
+          "rules": {
+            "matched": [
+              "1217ae3d-5135-46ef-b060-a12c2210ce21",
+              "4cd109b2-df0e-4cd7-abbc-6d6559461ee9",
+              "9ec73e9d-489f-4e5d-bb93-3abcce0d7d76",
+              "e5e12252-abfd-4199-abe9-333dee051f0a",
+              "f5f99a82-cce9-4f2a-bdce-384b0de068a8"
+            ],
+            "unmatched": []
+          }
+        },
+        "clevis_fork_head": {
+          "catalog": [],
+          "conditions": {
+            "A": {
+              "condition": "A",
+              "family_id": "clevis_fork_head",
+              "physical_counts": {
+                "measurements": 0,
+                "native_builds": 10,
+                "reference_builds": 0,
+                "step_exports": 5,
+                "step_imports": 5
+              },
+              "planned": 5,
+              "terminal_counts": {
+                "blocked": 0,
+                "fail": 0,
+                "not_run": 0,
+                "pass": 5,
+                "rejected": 0,
+                "timeout": 0,
+                "unverifiable": 0
+              }
+            },
+            "AB": {
+              "condition": "AB",
+              "family_id": "clevis_fork_head",
+              "physical_counts": {
+                "measurements": 10,
+                "native_builds": 0,
+                "reference_builds": 0,
+                "step_exports": 0,
+                "step_imports": 5
+              },
+              "planned": 5,
+              "terminal_counts": {
+                "blocked": 0,
+                "fail": 2,
+                "not_run": 0,
+                "pass": 3,
+                "rejected": 0,
+                "timeout": 0,
+                "unverifiable": 0
+              }
+            },
+            "ABC": {
+              "condition": "ABC",
+              "family_id": "clevis_fork_head",
+              "physical_counts": {
+                "measurements": 10,
+                "native_builds": 10,
+                "reference_builds": 0,
+                "step_exports": 5,
+                "step_imports": 10
+              },
+              "planned": 5,
+              "terminal_counts": {
+                "blocked": 0,
+                "fail": 3,
+                "not_run": 0,
+                "pass": 2,
+                "rejected": 0,
+                "timeout": 0,
+                "unverifiable": 0
+              }
+            },
+            "RULE": {
+              "condition": "RULE",
+              "family_id": "clevis_fork_head",
+              "physical_counts": {
+                "measurements": 0,
+                "native_builds": 0,
+                "reference_builds": 0,
+                "step_exports": 0,
+                "step_imports": 0
+              },
+              "planned": 1,
+              "terminal_counts": {
+                "blocked": 0,
+                "fail": 0,
+                "not_run": 0,
+                "pass": 0,
+                "rejected": 1,
+                "timeout": 0,
+                "unverifiable": 0
+              }
+            }
+          },
+          "correct": {
+            "denominator": 2,
+            "false_rejection_ids": {
+              "A": [],
+              "AB": [],
+              "ABC": []
+            },
+            "false_rejection_rates": {
+              "A": 0.0,
+              "AB": 0.0,
+              "ABC": 0.0
+            },
+            "unexpected": {
+              "A": [],
+              "AB": [],
+              "ABC": []
+            }
+          },
+          "defect_denominator": 3,
+          "deformation": {
+            "denominator": 5,
+            "observed": 5,
+            "unverifiable": []
+          },
+          "hit_counts": {
+            "A": 0,
+            "AB": 2,
+            "ABC": 3
+          },
+          "hits": {
+            "A": [],
+            "AB": [
+              "0e3f4c4a-491f-4f33-b2b0-2926a8bd5412",
+              "7bb07c95-df7b-4f90-9cfd-489d1b7e55ed"
+            ],
+            "ABC": [
+              "0e3f4c4a-491f-4f33-b2b0-2926a8bd5412",
+              "7bb07c95-df7b-4f90-9cfd-489d1b7e55ed",
+              "11a9c4e4-16c3-4ec7-b8ac-ab21d7ff5f06"
+            ]
+          },
+          "increment_pp": {
+            "ABC_minus_AB": 33.333333333333336,
+            "AB_minus_A": 66.66666666666667
+          },
+          "increments": {
+            "ABC_minus_AB": 1,
+            "AB_minus_A": 2
+          },
+          "miss_counts": {
+            "A": 3,
+            "AB": 1,
+            "ABC": 0
+          },
+          "missed": {},
+          "native_step": {
+            "compared": 10,
+            "disagreements": []
+          },
+          "nominal_geometry": {
+            "checked": 25,
+            "denominator": 25,
+            "rate": 1.0,
+            "states": {
+              "fail": 2,
+              "pass": 23
+            }
+          },
+          "quota": {
+            "B": 2,
+            "C": 1,
+            "correct": 2,
+            "rule_rejection": 1
+          },
+          "rates": {
+            "A": {
+              "detection": 0.0,
+              "miss": 1.0
+            },
+            "AB": {
+              "detection": 0.6666666666666666,
+              "miss": 0.33333333333333337
+            },
+            "ABC": {
+              "detection": 1.0,
+              "miss": 0.0
+            }
+          },
+          "rule_actions_zero": true,
+          "rules": {
+            "matched": [
+              "9ec73e9d-489f-4e5d-bb93-3abcce0d7d76"
+            ],
+            "unmatched": []
+          }
+        },
+        "set_screw_shaft_collar": {
+          "catalog": [
+            [
+              "0300c4e0-1256-4667-a256-7359675f95dc",
+              "screw_length",
+              "pass"
+            ],
+            [
+              "5b1c8922-9e72-4942-ac36-0941f3f520cd",
+              "screw_length",
+              "pass"
+            ],
+            [
+              "7bc1192a-c3dc-45a7-a275-2a6cb3f53735",
+              "screw_length",
+              "pass"
+            ],
+            [
+              "81818691-bd40-4653-b4a0-77451cd337c2",
+              "screw_length",
+              "pass"
+            ],
+            [
+              "eacf77f8-5b51-42ae-94c2-7225fb2918d9",
+              "screw_length",
+              "pass"
+            ]
+          ],
+          "conditions": {
+            "A": {
+              "condition": "A",
+              "family_id": "set_screw_shaft_collar",
+              "physical_counts": {
+                "measurements": 0,
+                "native_builds": 10,
+                "reference_builds": 0,
+                "step_exports": 5,
+                "step_imports": 5
+              },
+              "planned": 5,
+              "terminal_counts": {
+                "blocked": 0,
+                "fail": 0,
+                "not_run": 0,
+                "pass": 5,
+                "rejected": 0,
+                "timeout": 0,
+                "unverifiable": 0
+              }
+            },
+            "AB": {
+              "condition": "AB",
+              "family_id": "set_screw_shaft_collar",
+              "physical_counts": {
+                "measurements": 10,
+                "native_builds": 0,
+                "reference_builds": 0,
+                "step_exports": 0,
+                "step_imports": 5
+              },
+              "planned": 5,
+              "terminal_counts": {
+                "blocked": 0,
+                "fail": 2,
+                "not_run": 0,
+                "pass": 3,
+                "rejected": 0,
+                "timeout": 0,
+                "unverifiable": 0
+              }
+            },
+            "ABC": {
+              "condition": "ABC",
+              "family_id": "set_screw_shaft_collar",
+              "physical_counts": {
+                "measurements": 10,
+                "native_builds": 10,
+                "reference_builds": 0,
+                "step_exports": 5,
+                "step_imports": 10
+              },
+              "planned": 5,
+              "terminal_counts": {
+                "blocked": 0,
+                "fail": 3,
+                "not_run": 0,
+                "pass": 2,
+                "rejected": 0,
+                "timeout": 0,
+                "unverifiable": 0
+              }
+            },
+            "RULE": {
+              "condition": "RULE",
+              "family_id": "set_screw_shaft_collar",
+              "physical_counts": {
+                "measurements": 0,
+                "native_builds": 0,
+                "reference_builds": 0,
+                "step_exports": 0,
+                "step_imports": 0
+              },
+              "planned": 1,
+              "terminal_counts": {
+                "blocked": 0,
+                "fail": 0,
+                "not_run": 0,
+                "pass": 0,
+                "rejected": 1,
+                "timeout": 0,
+                "unverifiable": 0
+              }
+            }
+          },
+          "correct": {
+            "denominator": 2,
+            "false_rejection_ids": {
+              "A": [],
+              "AB": [],
+              "ABC": []
+            },
+            "false_rejection_rates": {
+              "A": 0.0,
+              "AB": 0.0,
+              "ABC": 0.0
+            },
+            "unexpected": {
+              "A": [],
+              "AB": [],
+              "ABC": []
+            }
+          },
+          "defect_denominator": 3,
+          "deformation": {
+            "denominator": 5,
+            "observed": 5,
+            "unverifiable": []
+          },
+          "hit_counts": {
+            "A": 0,
+            "AB": 2,
+            "ABC": 3
+          },
+          "hits": {
+            "A": [],
+            "AB": [
+              "e0fdacce-239f-412a-aaf1-82f8756221dd",
+              "93130d52-5315-4c97-9e79-bd681e758140"
+            ],
+            "ABC": [
+              "e0fdacce-239f-412a-aaf1-82f8756221dd",
+              "93130d52-5315-4c97-9e79-bd681e758140",
+              "f016afa1-1241-49bd-ab65-496399ffb6e7"
+            ]
+          },
+          "increment_pp": {
+            "ABC_minus_AB": 33.333333333333336,
+            "AB_minus_A": 66.66666666666667
+          },
+          "increments": {
+            "ABC_minus_AB": 1,
+            "AB_minus_A": 2
+          },
+          "miss_counts": {
+            "A": 3,
+            "AB": 1,
+            "ABC": 0
+          },
+          "missed": {},
+          "native_step": {
+            "compared": 10,
+            "disagreements": []
+          },
+          "nominal_geometry": {
+            "checked": 45,
+            "denominator": 45,
+            "rate": 1.0,
+            "states": {
+              "fail": 2,
+              "pass": 43
+            }
+          },
+          "quota": {
+            "B": 2,
+            "C": 1,
+            "correct": 2,
+            "rule_rejection": 1
+          },
+          "rates": {
+            "A": {
+              "detection": 0.0,
+              "miss": 1.0
+            },
+            "AB": {
+              "detection": 0.6666666666666666,
+              "miss": 0.33333333333333337
+            },
+            "ABC": {
+              "detection": 1.0,
+              "miss": 0.0
+            }
+          },
+          "rule_actions_zero": true,
+          "rules": {
+            "matched": [
+              "4cd109b2-df0e-4cd7-abbc-6d6559461ee9"
+            ],
+            "unmatched": []
+          }
+        },
+        "slotted_din_rail_th35_7_5": {
+          "catalog": [],
+          "conditions": {
+            "A": {
+              "condition": "A",
+              "family_id": "slotted_din_rail_th35_7_5",
+              "physical_counts": {
+                "measurements": 0,
+                "native_builds": 10,
+                "reference_builds": 0,
+                "step_exports": 5,
+                "step_imports": 5
+              },
+              "planned": 5,
+              "terminal_counts": {
+                "blocked": 0,
+                "fail": 0,
+                "not_run": 0,
+                "pass": 5,
+                "rejected": 0,
+                "timeout": 0,
+                "unverifiable": 0
+              }
+            },
+            "AB": {
+              "condition": "AB",
+              "family_id": "slotted_din_rail_th35_7_5",
+              "physical_counts": {
+                "measurements": 10,
+                "native_builds": 0,
+                "reference_builds": 0,
+                "step_exports": 0,
+                "step_imports": 5
+              },
+              "planned": 5,
+              "terminal_counts": {
+                "blocked": 0,
+                "fail": 2,
+                "not_run": 0,
+                "pass": 3,
+                "rejected": 0,
+                "timeout": 0,
+                "unverifiable": 0
+              }
+            },
+            "ABC": {
+              "condition": "ABC",
+              "family_id": "slotted_din_rail_th35_7_5",
+              "physical_counts": {
+                "measurements": 10,
+                "native_builds": 10,
+                "reference_builds": 0,
+                "step_exports": 5,
+                "step_imports": 10
+              },
+              "planned": 5,
+              "terminal_counts": {
+                "blocked": 0,
+                "fail": 3,
+                "not_run": 0,
+                "pass": 2,
+                "rejected": 0,
+                "timeout": 0,
+                "unverifiable": 0
+              }
+            },
+            "RULE": {
+              "condition": "RULE",
+              "family_id": "slotted_din_rail_th35_7_5",
+              "physical_counts": {
+                "measurements": 0,
+                "native_builds": 0,
+                "reference_builds": 0,
+                "step_exports": 0,
+                "step_imports": 0
+              },
+              "planned": 1,
+              "terminal_counts": {
+                "blocked": 0,
+                "fail": 0,
+                "not_run": 0,
+                "pass": 0,
+                "rejected": 1,
+                "timeout": 0,
+                "unverifiable": 0
+              }
+            }
+          },
+          "correct": {
+            "denominator": 2,
+            "false_rejection_ids": {
+              "A": [],
+              "AB": [],
+              "ABC": []
+            },
+            "false_rejection_rates": {
+              "A": 0.0,
+              "AB": 0.0,
+              "ABC": 0.0
+            },
+            "unexpected": {
+              "A": [],
+              "AB": [],
+              "ABC": []
+            }
+          },
+          "defect_denominator": 3,
+          "deformation": {
+            "denominator": 5,
+            "observed": 5,
+            "unverifiable": [
+              [
+                "569a3920-7902-48ca-a9db-95385bba0af9",
+                "rail.slot_pitch"
+              ]
+            ]
+          },
+          "hit_counts": {
+            "A": 0,
+            "AB": 2,
+            "ABC": 3
+          },
+          "hits": {
+            "A": [],
+            "AB": [
+              "ab6bf7c6-e713-432e-97ca-9b49468d7143",
+              "93bed0e8-7e83-4311-be66-7dee944a1acf"
+            ],
+            "ABC": [
+              "ab6bf7c6-e713-432e-97ca-9b49468d7143",
+              "93bed0e8-7e83-4311-be66-7dee944a1acf",
+              "8a6a001b-dfa8-4628-ba2c-f7ebcd6945a9"
+            ]
+          },
+          "increment_pp": {
+            "ABC_minus_AB": 33.333333333333336,
+            "AB_minus_A": 66.66666666666667
+          },
+          "increments": {
+            "ABC_minus_AB": 1,
+            "AB_minus_A": 2
+          },
+          "miss_counts": {
+            "A": 3,
+            "AB": 1,
+            "ABC": 0
+          },
+          "missed": {},
+          "native_step": {
+            "compared": 10,
+            "disagreements": []
+          },
+          "nominal_geometry": {
+            "checked": 40,
+            "denominator": 40,
+            "rate": 1.0,
+            "states": {
+              "fail": 2,
+              "pass": 38
+            }
+          },
+          "quota": {
+            "B": 2,
+            "C": 1,
+            "correct": 2,
+            "rule_rejection": 1
+          },
+          "rates": {
+            "A": {
+              "detection": 0.0,
+              "miss": 1.0
+            },
+            "AB": {
+              "detection": 0.6666666666666666,
+              "miss": 0.33333333333333337
+            },
+            "ABC": {
+              "detection": 1.0,
+              "miss": 0.0
+            }
+          },
+          "rule_actions_zero": true,
+          "rules": {
+            "matched": [
+              "1217ae3d-5135-46ef-b060-a12c2210ce21"
+            ],
+            "unmatched": []
+          }
+        },
+        "speaker_pole_mount_socket": {
+          "catalog": [],
+          "conditions": {
+            "A": {
+              "condition": "A",
+              "family_id": "speaker_pole_mount_socket",
+              "physical_counts": {
+                "measurements": 0,
+                "native_builds": 10,
+                "reference_builds": 0,
+                "step_exports": 5,
+                "step_imports": 5
+              },
+              "planned": 5,
+              "terminal_counts": {
+                "blocked": 0,
+                "fail": 0,
+                "not_run": 0,
+                "pass": 5,
+                "rejected": 0,
+                "timeout": 0,
+                "unverifiable": 0
+              }
+            },
+            "AB": {
+              "condition": "AB",
+              "family_id": "speaker_pole_mount_socket",
+              "physical_counts": {
+                "measurements": 10,
+                "native_builds": 0,
+                "reference_builds": 0,
+                "step_exports": 0,
+                "step_imports": 10
+              },
+              "planned": 5,
+              "terminal_counts": {
+                "blocked": 0,
+                "fail": 2,
+                "not_run": 0,
+                "pass": 3,
+                "rejected": 0,
+                "timeout": 0,
+                "unverifiable": 0
+              }
+            },
+            "ABC": {
+              "condition": "ABC",
+              "family_id": "speaker_pole_mount_socket",
+              "physical_counts": {
+                "measurements": 10,
+                "native_builds": 10,
+                "reference_builds": 0,
+                "step_exports": 5,
+                "step_imports": 15
+              },
+              "planned": 5,
+              "terminal_counts": {
+                "blocked": 0,
+                "fail": 3,
+                "not_run": 0,
+                "pass": 2,
+                "rejected": 0,
+                "timeout": 0,
+                "unverifiable": 0
+              }
+            },
+            "RULE": {
+              "condition": "RULE",
+              "family_id": "speaker_pole_mount_socket",
+              "physical_counts": {
+                "measurements": 0,
+                "native_builds": 0,
+                "reference_builds": 0,
+                "step_exports": 0,
+                "step_imports": 0
+              },
+              "planned": 1,
+              "terminal_counts": {
+                "blocked": 0,
+                "fail": 0,
+                "not_run": 0,
+                "pass": 0,
+                "rejected": 1,
+                "timeout": 0,
+                "unverifiable": 0
+              }
+            }
+          },
+          "correct": {
+            "denominator": 2,
+            "false_rejection_ids": {
+              "A": [],
+              "AB": [],
+              "ABC": []
+            },
+            "false_rejection_rates": {
+              "A": 0.0,
+              "AB": 0.0,
+              "ABC": 0.0
+            },
+            "unexpected": {
+              "A": [],
+              "AB": [],
+              "ABC": []
+            }
+          },
+          "defect_denominator": 3,
+          "deformation": {
+            "denominator": 5,
+            "observed": 5,
+            "unverifiable": []
+          },
+          "hit_counts": {
+            "A": 0,
+            "AB": 2,
+            "ABC": 3
+          },
+          "hits": {
+            "A": [],
+            "AB": [
+              "55331b9d-c235-410d-aa28-9c50f5145e65",
+              "c38066dc-f441-42d6-b1c5-aed1f7f5be28"
+            ],
+            "ABC": [
+              "55331b9d-c235-410d-aa28-9c50f5145e65",
+              "c38066dc-f441-42d6-b1c5-aed1f7f5be28",
+              "806d9a69-ff54-47c5-a8f5-70d23519e21b"
+            ]
+          },
+          "increment_pp": {
+            "ABC_minus_AB": 33.333333333333336,
+            "AB_minus_A": 66.66666666666667
+          },
+          "increments": {
+            "ABC_minus_AB": 1,
+            "AB_minus_A": 2
+          },
+          "miss_counts": {
+            "A": 3,
+            "AB": 1,
+            "ABC": 0
+          },
+          "missed": {},
+          "native_step": {
+            "compared": 10,
+            "disagreements": []
+          },
+          "nominal_geometry": {
+            "checked": 45,
+            "denominator": 45,
+            "rate": 1.0,
+            "states": {
+              "fail": 3,
+              "pass": 42
+            }
+          },
+          "quota": {
+            "B": 2,
+            "C": 1,
+            "correct": 2,
+            "rule_rejection": 1
+          },
+          "rates": {
+            "A": {
+              "detection": 0.0,
+              "miss": 1.0
+            },
+            "AB": {
+              "detection": 0.6666666666666666,
+              "miss": 0.33333333333333337
+            },
+            "ABC": {
+              "detection": 1.0,
+              "miss": 0.0
+            }
+          },
+          "rule_actions_zero": true,
+          "rules": {
+            "matched": [
+              "f5f99a82-cce9-4f2a-bdce-384b0de068a8"
+            ],
+            "unmatched": []
+          }
+        },
+        "stop_bar_tailpiece": {
+          "catalog": [],
+          "conditions": {
+            "A": {
+              "condition": "A",
+              "family_id": "stop_bar_tailpiece",
+              "physical_counts": {
+                "measurements": 0,
+                "native_builds": 10,
+                "reference_builds": 0,
+                "step_exports": 5,
+                "step_imports": 5
+              },
+              "planned": 5,
+              "terminal_counts": {
+                "blocked": 0,
+                "fail": 0,
+                "not_run": 0,
+                "pass": 5,
+                "rejected": 0,
+                "timeout": 0,
+                "unverifiable": 0
+              }
+            },
+            "AB": {
+              "condition": "AB",
+              "family_id": "stop_bar_tailpiece",
+              "physical_counts": {
+                "measurements": 10,
+                "native_builds": 0,
+                "reference_builds": 0,
+                "step_exports": 0,
+                "step_imports": 10
+              },
+              "planned": 5,
+              "terminal_counts": {
+                "blocked": 0,
+                "fail": 2,
+                "not_run": 0,
+                "pass": 3,
+                "rejected": 0,
+                "timeout": 0,
+                "unverifiable": 0
+              }
+            },
+            "ABC": {
+              "condition": "ABC",
+              "family_id": "stop_bar_tailpiece",
+              "physical_counts": {
+                "measurements": 10,
+                "native_builds": 10,
+                "reference_builds": 0,
+                "step_exports": 5,
+                "step_imports": 15
+              },
+              "planned": 5,
+              "terminal_counts": {
+                "blocked": 0,
+                "fail": 3,
+                "not_run": 0,
+                "pass": 2,
+                "rejected": 0,
+                "timeout": 0,
+                "unverifiable": 0
+              }
+            },
+            "RULE": {
+              "condition": "RULE",
+              "family_id": "stop_bar_tailpiece",
+              "physical_counts": {
+                "measurements": 0,
+                "native_builds": 0,
+                "reference_builds": 0,
+                "step_exports": 0,
+                "step_imports": 0
+              },
+              "planned": 1,
+              "terminal_counts": {
+                "blocked": 0,
+                "fail": 0,
+                "not_run": 0,
+                "pass": 0,
+                "rejected": 1,
+                "timeout": 0,
+                "unverifiable": 0
+              }
+            }
+          },
+          "correct": {
+            "denominator": 2,
+            "false_rejection_ids": {
+              "A": [],
+              "AB": [],
+              "ABC": []
+            },
+            "false_rejection_rates": {
+              "A": 0.0,
+              "AB": 0.0,
+              "ABC": 0.0
+            },
+            "unexpected": {
+              "A": [],
+              "AB": [],
+              "ABC": []
+            }
+          },
+          "defect_denominator": 3,
+          "deformation": {
+            "denominator": 5,
+            "observed": 5,
+            "unverifiable": []
+          },
+          "hit_counts": {
+            "A": 0,
+            "AB": 2,
+            "ABC": 3
+          },
+          "hits": {
+            "A": [],
+            "AB": [
+              "4a1d9a00-25b0-4ddc-8b14-1c6fa379e69c",
+              "74da5144-b528-4ed2-bf02-d2af3f633fe7"
+            ],
+            "ABC": [
+              "4a1d9a00-25b0-4ddc-8b14-1c6fa379e69c",
+              "74da5144-b528-4ed2-bf02-d2af3f633fe7",
+              "b40bcf92-ef7c-4f2a-be07-a0eb6594359e"
+            ]
+          },
+          "increment_pp": {
+            "ABC_minus_AB": 33.333333333333336,
+            "AB_minus_A": 66.66666666666667
+          },
+          "increments": {
+            "ABC_minus_AB": 1,
+            "AB_minus_A": 2
+          },
+          "miss_counts": {
+            "A": 3,
+            "AB": 1,
+            "ABC": 0
+          },
+          "missed": {},
+          "native_step": {
+            "compared": 10,
+            "disagreements": []
+          },
+          "nominal_geometry": {
+            "checked": 85,
+            "denominator": 85,
+            "rate": 1.0,
+            "states": {
+              "fail": 4,
+              "pass": 81
+            }
+          },
+          "quota": {
+            "B": 2,
+            "C": 1,
+            "correct": 2,
+            "rule_rejection": 1
+          },
+          "rates": {
+            "A": {
+              "detection": 0.0,
+              "miss": 1.0
+            },
+            "AB": {
+              "detection": 0.6666666666666666,
+              "miss": 0.33333333333333337
+            },
+            "ABC": {
+              "detection": 1.0,
+              "miss": 0.0
+            }
+          },
+          "rule_actions_zero": true,
+          "rules": {
+            "matched": [
+              "e5e12252-abfd-4199-abe9-333dee051f0a"
+            ],
+            "unmatched": []
+          }
+        }
+      },
+      "observation_lock_valid": true,
+      "observations": "work/stage4/exp2-official-r1-r3/round-3/observations",
+      "round": 3,
+      "run_id": "9218ea9a-2358-4ee5-b6b0-3db2c2391f12",
+      "score_directory": "work/stage4/exp2-official-r1-r3/round-3/score",
+      "scoring_gates": {
+        "B_increment": true,
+        "C_increment": true,
+        "correct_controls": true,
+        "native_step": true,
+        "rules": true,
+        "three_independent_rounds": "pending_multi_round_review",
+        "zero_external_budget": true
+      },
+      "summary_recomputed_identically": true,
+      "terminal_counts": {
+        "fail": 25,
+        "pass": 50,
+        "rejected": 5
+      },
+      "timing": {
+        "clevis_fork_head": {
+          "max_s": 2.911721375,
+          "mean_s": 2.4959342713333332,
+          "samples": 6,
+          "timeout_s": 5
+        },
+        "set_screw_shaft_collar": {
+          "max_s": 2.94999875,
+          "mean_s": 2.5442913056666665,
+          "samples": 6,
+          "timeout_s": 5
+        },
+        "slotted_din_rail_th35_7_5": {
+          "max_s": 2.745093291,
+          "mean_s": 2.3870197015,
+          "samples": 6,
+          "timeout_s": 5
+        },
+        "speaker_pole_mount_socket": {
+          "max_s": 2.884817375,
+          "mean_s": 2.624905312666667,
+          "samples": 6,
+          "timeout_s": 5
+        },
+        "stop_bar_tailpiece": {
+          "max_s": 12.290906041,
+          "mean_s": 10.1347590345,
+          "samples": 6,
+          "timeout_s": 40
+        }
+      }
+    }
+  ],
+  "run_root": "work/stage4/exp2-official-r1-r3",
+  "schema_version": "phase4.gate3-official-ledger.v1",
+  "status": "READY_FOR_GATE3_REVIEW"
+}
