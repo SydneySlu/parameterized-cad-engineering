@@ -30,7 +30,8 @@ def rail(shape, config):
              if 0.1 < abs(y) < 10 and abs(b.zmin - bb.zmin) < .001]
     ends = [(p, r, b) for p, r, b in cylinders(shape, 2)
             if abs(p[1]) < .001 and abs(b.zmin - bb.zmin) < .001]
-    slots = []
+    slots, ambiguous = [], []
+    used = set()
     for y, b in sides:
         if y < 0:
             continue
@@ -38,37 +39,87 @@ def rail(shape, config):
                     max(abs(ob.xmin-b.xmin), abs(ob.xmax-b.xmax)) < .001]
         lhs = [(p, r, eb) for p, r, eb in ends if abs(p[0] - b.xmin) < .001]
         rhs = [(p, r, eb) for p, r, eb in ends if abs(p[0] - b.xmax) < .001]
+        if max(len(opposite), len(lhs), len(rhs)) > 1:
+            ambiguous.append((b.xmin, b.xmax))
+            continue
         if len(opposite) == len(lhs) == len(rhs) == 1:
             (p0,r0,b0), (p1,r1,b1) = lhs[0], rhs[0]
+            surfaces = {p0, p1}
+            if len(surfaces) != 2 or used & surfaces:
+                ambiguous.append((b.xmin, b.xmax))
+                continue
+            used.update(surfaces)
             x = (p0[0]+p1[0])/2
             blocked = blockage(shape, (x,0,bb.zmin-1), (0,0,1), bb.zlen+2, min(r0,r1)-.002)
             slots.append((x, y-opposite[0][0], 2*r0, 2*r1, p1[0]-p0[0]+r0+r1, b0.zlen, b1.zlen, blocked))
     slots.sort()
-    return {"rail.length":bb.xlen, "rail.width":bb.ylen, "rail.height":bb.zlen,
+    measured = {"rail.length":bb.xlen, "rail.width":bb.ylen, "rail.height":bb.zlen,
             "rail.thickness":[t for s in slots for t in s[5:7]],
             "rail.slot_width":[w for s in slots for w in s[1:4]],
             "rail.slot_length":[s[4] for s in slots],
             "rail.slot_count":sum(s[7] <= 1e-5 for s in slots),
-            "rail.slot_pitch":[b[0]-a[0] for a,b in zip(slots,slots[1:])]}, {"slots":slots}
+            "rail.slot_pitch":[b[0]-a[0] for a,b in zip(slots,slots[1:])]}
+    reasons = {}
+    if ambiguous:
+        reasons = dict.fromkeys(("rail.thickness", "rail.slot_width", "rail.slot_length",
+                                "rail.slot_count", "rail.slot_pitch"), "ambiguous_rail_slot_pairing")
+    return measured, {"slots": slots, "ambiguous_slot_spans": ambiguous, "unverifiable": reasons}
 
 def clevis(shape, config):
     bb = shape.BoundingBox()
     ears = {}
-    for side in (-1,1):
-        rows = [(p,r,b) for p,r,b in cylinders(shape,1)
-                if b.zmin > bb.zmin+10 and side*(b.ymin+b.ymax) > 0]
-        if len(rows) == 1:
-            p,r,b = rows[0]
-            ears[side] = [*p,2*r,b.ymin,b.ymax,blockage(shape,(p[0],b.ymin-.02,p[2]),(0,1,0),b.ylen+.04)]
-    passages = list(ears.values())
-    coaxes = len(passages) == 2 and math.hypot(passages[0][0]-passages[1][0],passages[0][2]-passages[1][2]) <= .001
-    through = coaxes and max(e[-1] for e in passages) <= 1e-5 and abs(passages[0][0]) <= .001
-    ys = [y for y,_ in planes(shape,1) if .1 < abs(y) < bb.ylen/2-.001]
-    gap = min(y for y in ys if y>0) - max(y for y in ys if y<0)
-    return {"clevis.pin_hole_diameter":[e[3] for e in passages],
-            "clevis.pin_hole_axis_height":[e[2] for e in passages],
+    pair = config["feature_pair_mm"]
+    limit = config["probe_limit_mm3"]
+    axes = [(point, radius, bounds) for point, radius, bounds in cylinders(shape, 1)
+            if bounds.zmin > bb.zmin + 10]
+    walls = [y for y, _ in planes(shape, 1) if .1 < abs(y) < bb.ylen / 2 - pair]
+    inner = {-1: max((y for y in walls if y < 0), default=None),
+             1: min((y for y in walls if y > 0), default=None)}
+    outer = {-1: bb.ymin, 1: bb.ymax}
+    for side in (-1, 1):
+        ears[side] = [
+            {"x": point[0], "z": point[2], "diameter": 2 * radius, "ymin": bounds.ymin,
+             "ymax": bounds.ymax}
+            for point, radius, bounds in axes if side * (bounds.ymin + bounds.ymax) > 0]
+    passages = [rows[0] for rows in ears.values() if len(rows) == 1]
+    through, reason = None, None
+    if any(len(rows) > 1 for rows in ears.values()):
+        reason = "ambiguous_clevis_ear_axes"
+    elif any(value is None for value in inner.values()):
+        reason = "unresolved_clevis_ear_walls"
+    elif not passages:
+        reason = "no_identified_clevis_ear_axis"
+    else:
+        for side, rows in ears.items():
+            observed = rows[0] if rows else passages[0]
+            lo, hi = sorted((inner[side], outer[side]))
+            volume = blockage(shape, (observed["x"], lo - pair, observed["z"]),
+                              (0, 1, 0), hi - lo + 2 * pair)
+            if rows:
+                observed["obstruction_mm3"] = volume
+            else:
+                through = False if volume > limit else None
+                reason = ("material_blocks_missing_clevis_ear" if through is False
+                          else "unresolved_clevis_ear_axis")
+                missing_obstruction = volume
+        if len(passages) == 2:
+            left, right = passages
+            coaxes = math.hypot(left["x"] - right["x"], left["z"] - right["z"]) <= pair
+            if max(row["obstruction_mm3"] for row in passages) > limit:
+                through, reason = False, "material_blocks_clevis_passage"
+            elif not coaxes or max(abs(row["x"]) for row in passages) > pair:
+                through, reason = False, "clevis_ear_axes_misaligned"
+            else:
+                through = True
+    reasons = dict.fromkeys(("clevis.pin_hole_diameter", "clevis.pin_hole_axis_height"), reason) if through is None else {}
+    gap = None if None in inner.values() else inner[1] - inner[-1]
+    evidence = {"ears": ears, "through": through, "through_reason": reason, "unverifiable": reasons}
+    if len(passages) == 1 and reason in {"material_blocks_missing_clevis_ear", "unresolved_clevis_ear_axis"}:
+        evidence["missing_ear_obstruction_mm3"] = missing_obstruction
+    return {"clevis.pin_hole_diameter":[e["diameter"] for e in passages],
+            "clevis.pin_hole_axis_height":[e["z"] for e in passages],
             "clevis.fork_gap":gap,"clevis.head_width":bb.xlen,
-            "clevis.total_length":bb.zlen}, {"ears":ears,"through":through}
+            "clevis.total_length":bb.zlen}, evidence
 
 def socket(shape, reference, facts, config):
     bb = shape.BoundingBox()
@@ -86,7 +137,18 @@ def socket(shape, reference, facts, config):
     radius = facts["socket.mount_hole_bcd"]["expected"]/2
     tol = facts["socket.mount_hole_bcd"]["tolerance"]
     cardinal = [(radius,0),(0,radius),(-radius,0),(0,-radius)]
-    layout = len(positions)==4 and all(sum(math.dist(p,q)<=tol for p in positions)==1 for q in cardinal)
+    matches = [sum(math.dist(p, q) <= tol for p in positions) for q in cardinal]
+    layout = len(positions) == 4 and matches == [1] * 4
+    reasons = {}
+    for index, axis in enumerate(axes):
+        if any(math.dist(axis[:2], other[:2]) <= config["surface_dedup_mm"]
+               for other in axes[:index]):
+            reasons.update(dict.fromkeys(("socket.mount_hole_count", "socket.mount_hole_diameter",
+                                          "socket.mount_hole_bcd", "socket.mount_hole_layout"),
+                                         "ambiguous_socket_mount_axis"))
+            break
+    if max(matches) > 1:
+        reasons["socket.mount_hole_layout"] = "ambiguous_socket_cardinal_pairing"
     z_ref = reference.BoundingBox().zmin
     disk = cq.Solid.makeCylinder(18.5,2,(0,0,z_ref))
     missing = abs(reference.intersect(disk).cut(shape).Volume())
@@ -107,6 +169,8 @@ def socket(shape, reference, facts, config):
             radii.append(r)
     sharp = any(abs(z-bb.zmin)<=.001 for z in z_planes) and any(
         abs(b.zmin-bb.zmin)<=.001 and math.hypot(*p[:2])<=.001 for p,r,b in axial)
+    if len(radii) > 1:
+        reasons["socket.bottom_fillet_radius"] = "ambiguous_socket_bottom_fillet"
     return {"socket.cup_depth":bb.zmax-z_inner,"socket.flange_od":bb.xlen,
             "socket.flange_thickness":bb.zmax-z_flange,"socket.mount_hole_count":len(positions),
             "socket.mount_hole_diameter":[a[2] for a in axes],
@@ -114,4 +178,5 @@ def socket(shape, reference, facts, config):
             "socket.mount_hole_layout":layout,
             "socket.closed_bottom":missing<=1e-5 and abs(z_inner-bb.zmin-2)<=.001,
             "socket.bottom_fillet_radius":radii or (0 if sharp else None)}, {
-                "axes":axes,"fillet_faces":torus_extents,"sharp":sharp,"floor_missing":missing}
+                "axes":axes,"fillet_faces":torus_extents,"sharp":sharp,"floor_missing":missing,
+                "unverifiable": reasons}

@@ -39,15 +39,16 @@ def inspect(family, shape, facts, configuration, *, reference=None, catalog=None
     results = {}
     for key, fact in facts.items():
         raw = (catalog or {}).get(key) if fact["domain"] == "catalog" else measured.get(key)
-        status = compare(raw, fact)
-        if key == "clevis.pin_hole_axis_height" and details["through"] is not True:
-            status = "unverifiable" if details["through"] is None else "fail"
+        reason = details.get("unverifiable", {}).get(key)
+        status = "unverifiable" if reason else compare(raw, fact)
+        if key == "clevis.pin_hole_axis_height" and details["through"] is False:
+            status, reason = "fail", details["through_reason"]
         results[key] = {
             "actual": raw, "status": status, "requirement_id": key, "check": fact["check"],
             "expected": fact["expected"], "unit": fact["unit"], "domain": fact["domain"],
             "tolerance": fact["tolerance"], "frame": f"{family}:frozen_brep_axes",
             "method_version": configuration["method_version"],
-            "reason": {"pass": "within_tolerance", "fail": f"{fact['domain']}_obligation_failed",
+            "reason": reason or {"pass": "within_tolerance", "fail": f"{fact['domain']}_obligation_failed",
                        "unverifiable": "missing_or_ambiguous_measurement"}[status],
         }
     return {"requirements": results, "geometry": details}

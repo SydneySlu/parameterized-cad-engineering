@@ -15,7 +15,7 @@ from experiments.exp2_validation.isolation import worker_options
 from experiments.exp2_validation.run import run
 from experiments.exp2_validation.score import _agreement, _is_hit, load_observations, score
 from experiments.exp2_validation.worker import run_build, run_check
-from cadv2.verification import compare_deformation
+from cadv2.verification import compare_deformation, inspect
 
 
 DATA_ROOT = ROOT / DATA
@@ -147,8 +147,7 @@ class TestMeasurements(unittest.TestCase):
             if row["group"] != "rule_rejection":
                 rows.setdefault((row["family_id"], row["group"]), []).append(row)
         for (family, group), choices in rows.items():
-            # Select one correct part, both B defects, and the C defect in each family.
-            for row in choices[:1] if group == "correct" else choices:
+            for row in choices:
                 sample = row["sample_id"]
                 with self.subTest(family=family, sample=sample), TemporaryDirectory() as temp:
                     root = Path(temp)
@@ -174,6 +173,51 @@ class TestMeasurements(unittest.TestCase):
                                             variation["deformation"]["step"]["requirements"].values()))
                     else:
                         self.assertTrue(_is_hit(row["defects"][0], nominal, variation, self.config["noise_max"]))
+
+    def test_clevis_ambiguous_ear_axes_native_and_step(self):
+        import cadquery as cq
+
+        row = next(row for row in self.labels if row["family_id"] == "clevis_fork_head"
+                   and any(defect["category"] == "hole_position" for defect in row.get("defects", ())))
+        facts = self.requirements[row["sample_id"]]["states"]["nominal"]
+        key = "clevis.pin_hole_axis_height"
+        with TemporaryDirectory() as temp:
+            base = cq.Solid.makeBox(14, 14, 12, (-7, -7, 0))
+            negative = cq.Solid.makeBox(14, 3, 18, (-7, -7, 12))
+            positive = cq.Solid.makeBox(14, 3, 18, (-7, 4, 12))
+            normal = base.fuse(negative, positive).cut(cq.Solid.makeCylinder(3, 16, (0, -8, 24), (0, 1, 0)))
+            shape = normal.cut(cq.Solid.makeCylinder(1.5, 4, (0, 4, 17), (0, 1, 0)))
+            step = str(Path(temp) / "ambiguous.step")
+            shape.exportStep(step)
+            for view, solid in (("native", shape), ("step", cq.importers.importStep(step).val())):
+                with self.subTest(view=view):
+                    self.assertTrue(solid.isValid())
+                    self.assertEqual(len(solid.Solids()), 1)
+                    observed = inspect(row["family_id"], solid, facts, self.config)
+                    self.assertEqual(sorted(map(len, observed["geometry"]["ears"].values())), [1, 2])
+                    self.assertIsNone(observed["geometry"]["through"])
+                    checked = observed["requirements"][key]
+                    self.assertEqual(checked["status"], "unverifiable")
+                    self.assertEqual(checked["reason"], "ambiguous_clevis_ear_axes")
+                    self.assertEqual(observed["requirements"]["clevis.pin_hole_diameter"]["status"],
+                                     "unverifiable")
+                    report = {"state": "nominal", "measured": {"step": observed},
+                              "bindings": {key: [{"node_id": "ear-hole"}]}}
+                    self.assertFalse(_is_hit(row["defects"][0], report, None, self.config["noise_max"]))
+
+    def test_score_rejects_fail_without_observed_deviation(self):
+        row = next(row for row in self.labels if row["family_id"] == "clevis_fork_head"
+                   and any(defect["category"] == "hole_position" for defect in row.get("defects", ())))
+        defect = row["defects"][0]
+        key, predicate = defect["requirement_id"], defect["evidence_predicate"]
+        with TemporaryDirectory():
+            for actual, hit in (([24.0], False), ([24.0005], False), ([], False),
+                                ([None, 25.0], False), ([False], False), ([24.0, 25.0], True)):
+                with self.subTest(actual=actual):
+                    reading = {**predicate, "actual": actual, "status": "fail"}
+                    report = {"state": "nominal", "measured": {"step": {"requirements": {key: reading}}},
+                              "bindings": {key: [{"node_id": "ear-hole"}]}}
+                    self.assertEqual(_is_hit(defect, report, None, self.config["noise_max"]), hit)
 
     def test_all_rules_reject_without_physical_actions(self):
         for row in self.labels:

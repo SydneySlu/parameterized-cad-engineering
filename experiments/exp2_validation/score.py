@@ -2,6 +2,7 @@
 
 import argparse
 from collections import Counter
+from math import isfinite
 from pathlib import Path
 import sys
 
@@ -89,6 +90,21 @@ def _checks(report, view="step"):
     return report["measured"][view]["requirements"]
 
 
+def _confirmed_deviation(actual, predicate):
+    values = actual if isinstance(actual, list) else [actual]
+    expected = predicate["expected"]
+    if not values:
+        return False
+    if type(expected) is bool:
+        return all(type(value) is bool for value in values) and any(value is not expected for value in values)
+    if not all(type(value) is int or (type(value) is float and isfinite(value)) for value in values):
+        return False
+    differences = [value - expected for value in values]
+    if predicate["unit"] == "deg":
+        differences = [(delta + 180) % 360 - 180 for delta in differences]
+    return any(abs(delta) > predicate["tolerance"] for delta in differences)
+
+
 def _is_hit(defect, report, variation, noise):
     key, layer = defect["requirement_id"], defect["layer"]
     predicate = defect["evidence_predicate"]
@@ -96,9 +112,14 @@ def _is_hit(defect, report, variation, noise):
     if evidence is None or evidence["state"] != predicate["state"]:
         return False
     observed = _checks(evidence).get(key)
-    if (observed is None or observed["status"] != "fail" or observed["actual"] is None
+    if (predicate["required_result"] != "geometrically_confirmed_fail"
+            or observed is None or observed["status"] != "fail" or observed["actual"] is None
             or not evidence["bindings"].get(key)
-            or any(observed[field] != predicate[field] for field in ("check", "expected", "tolerance", "unit"))):
+            or any(observed[field] != predicate[field] for field in ("check", "expected", "tolerance", "unit"))
+            or not _confirmed_deviation(observed["actual"], predicate)):
+        return False
+    if predicate["requires_nominal_AB_pass"] and (report is None or any(
+            row["status"] != "pass" for row in _checks(report).values() if row["domain"] == "geometry")):
         return False
     if layer == "B":
         return True
