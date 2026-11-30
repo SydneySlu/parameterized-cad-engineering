@@ -76,10 +76,10 @@ def _validate_denominator(document, frozen):
         frozen_ids = {entry["id"] for entry in canonical["requirements"]}
         _check_ids(f"{family} requirement IDs",
                    [entry["id"] for entry in definition["requirements"]], frozen_ids)
-        for entry in definition["requirements"]:
-            tolerance = entry["tolerance"]
+        tolerances = {entry["id"]: entry["tolerance"] for entry in definition["requirements"]}
+        for requirement_id, tolerance in tolerances.items():
             if not _finite_number(tolerance) or tolerance < 0:
-                raise ValueError(f"{family} {entry['id']}: tolerance must be a nonnegative finite number")
+                raise ValueError(f"{family} {requirement_id}: tolerance must be a nonnegative finite number")
         deformation = definition["deformation"]
         for group in ("expect_change", "expect_hold"):
             values = deformation[group]
@@ -89,6 +89,8 @@ def _validate_denominator(document, frozen):
         for requirement_id, delta in deformation["expect_change"].items():
             if not _finite_number(delta) or delta == 0:
                 raise ValueError(f"{family} {requirement_id}: expected_delta must be a nonzero finite number")
+            if abs(delta) <= tolerances[requirement_id]:
+                raise ValueError(f"{family} {requirement_id}: absolute expected_delta must exceed tolerance")
 
 
 def _requirements(family, entries):
@@ -456,7 +458,9 @@ def _deformation_report(definition, requirements, base_values, changed_values):
         observed_deltas[key] = (second - first if type(first) in (int, float)
                                 and type(second) in (int, float) else None)
     targets = {
-        key: (type(observed_deltas[key]) in (int, float)
+        key: (_finite_number(observed_deltas[key])
+              and abs(observed_deltas[key]) > tolerances[key]
+              and (observed_deltas[key] > 0) == (expected > 0)
               and abs(observed_deltas[key] - expected) <= tolerances[key])
         for key, expected in expected_deltas.items()
     }

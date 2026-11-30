@@ -1,6 +1,8 @@
-# 阶段 3A 闸门 2 五轮独立复核交接回执
+# 阶段 3A 闸门 2 有条件放行与终态回执
 
-状态为 `review`。四轮复核维持 `BLOCK`。本轮候选交原独立只读复核会话做五轮终验，仍停在闸门 2。
+负责人有条件放行 3B。本提交闭环五轮独立复核指出的亚容差空转。阶段 3 整体仍待独立只读复核。
+
+[五轮独立复核回执](gate2-independent-review-fifth-block.md)对应父提交 `8b6958e18297b4968fba62e5a1cf1f1657d5e11b`。两项专项单测通过，覆盖 `+0.0005 mm` 对 `0.001 mm`、宽容差与等于容差的前置拒绝。回读实测为零或未超过容差均失败，同号且满足距离和幅度条件的负向变形通过。
 
 - 候选分支 `codex/phase-3-exp1-and-family-onboarding`，父提交 `c9735076559dfdc5afb8b997b477243f147dbe53`，冻结基线 `ddfa0937a73a8637f5aa1afe0e5d898a0ca38910`。
 - [四轮独立复核回执](gate2-independent-review-fourth-block.md)。本轮实测证据位于 `work/stage3/gate2-r5.8MTarF/`。首轮工时 `untracked_in_round1`，返修 `not_instrumented`。
@@ -30,11 +32,11 @@
 | 公共实现 | 67 | | 78 | |
 | 适配实现合计 | 202 | | 370 | |
 | 旧轨夹具 / 新轨冻结存量，另列 | 14 | | 121 | |
-| 阶段 3A 测试净增 | 123 | | 440 | |
+| 阶段 3A 测试净增 | 123 | | 448 | |
 
-有效行排除空行及纯注释，保留 docstring。规则已含于族实现。旧轨 `runner.py` 为 216 行，等于 135 族实现 + 67 公共实现 + 14 夹具。新轨公共项剔除阶段 2 冻结存量 121 行。完整 CAD v2 测试目录 1119 行。共享核心相对总基线 5 文件加 56 行、删 9 行、净增 47 行，并集 4、交集 4、圆弧截面 24、契约与注册适配 15。新轨族代码为旧轨的 2.16 倍，包含显式 DAG 和逐需求特征绑定。
+有效行排除空行及纯注释，保留 docstring。规则已含于族实现。旧轨 `runner.py` 为 216 行，等于 135 族实现 + 67 公共实现 + 14 夹具。新轨公共项剔除阶段 2 冻结存量 121 行。完整 CAD v2 测试目录 1127 行。共享核心相对总基线 5 文件加 56 行、删 9 行、净增 47 行，并集 4、交集 4、圆弧截面 24、契约与注册适配 15。新轨族代码为旧轨的 2.16 倍，包含显式 DAG 和逐需求特征绑定。
 
-## 固定环境实跑
+## 父提交固定环境实跑
 
 使用 `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src:.` 和 `work/benchcad-output/venv/bin/python`，八条验收均确认退出 0。最终分组修正后复跑 CAD v2 和实验矩阵，分别见 `cadv2-recheck.log` 和 `exp1-recheck/`。其余六条使用同轮首跑记录。
 
@@ -47,4 +49,4 @@
 - `-m unittest discover -s experiments/exp1_legacy -v` 通过 5/5，含逐字段类型及双轨错误码。
 - `run_exp1.py --requirements agent-work/data/PHASE-3/requirements-v1.json` 通过 6/6，Oracle 12/12。
 
-提交终检包含 `git diff --check ddfa093..HEAD`、冻结路径与个人绝对路径扫描。五轮终验重点为变形换组、零期望变化及合法有符号覆盖。闸门 2 仍拦截。
+提交终检包含 `git diff --check ddfa093..HEAD`、冻结路径与个人绝对路径扫描。阶段 3B 实施后在全量候选上复跑整套验收。

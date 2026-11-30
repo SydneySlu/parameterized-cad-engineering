@@ -250,6 +250,13 @@ class Phase3FamilyTests(unittest.TestCase):
             return document, socket
 
         cases = []
+        for delta, tolerance in ((0.0005, 0.001), (19, 20), (-19, 19)):
+            document, socket = fresh_socket()
+            socket["deformation"]["overrides"]["depth"] = 76.0
+            socket["deformation"]["expect_change"][cup] = delta
+            next(item for item in socket["requirements"] if item["id"] == cup)["tolerance"] = tolerance
+            cases.append(("delta within tolerance", json.dumps(document),
+                          "socket.cup_depth: absolute expected_delta must exceed tolerance"))
         for delta in (0, 1):
             document, socket = fresh_socket()
             deformation = socket["deformation"]
@@ -304,7 +311,8 @@ class Phase3FamilyTests(unittest.TestCase):
             directory = Path(temporary)
             requirements_path = directory / "requirements.json"
             for index, (expected, depth, actual, exit_code) in enumerate((
-                    (19.002, 95, 19, 1), (-19, 95, 19, 1), (-19, 57, -19, 0))):
+                    (19.002, 95, 19, 1), (-19, 95, 19, 1), (-19, 57, -19, 0),
+                    (19, 76, 0, 1), (0.0015, 76.00075, 0.00075, 1))):
                 with self.subTest(expected=expected, depth=depth):
                     document = json.loads(frozen)
                     socket = next(item for item in document["families"]
