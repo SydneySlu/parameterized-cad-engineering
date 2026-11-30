@@ -9,14 +9,16 @@ import cadquery as cq
 from OCP.BRepAdaptor import BRepAdaptor_Surface
 
 from run_exp1 import (
-    _deformation_report, _deformed_requirements, _finite_number, _graph_metrics,
-    _matches, _oracle_comparison, _oracle_shape, _requirements,
+    _check_ids, _deformation_report, _deformed_requirements, _failure,
+    _finite_number, _graph_metrics, _matches, _oracle_comparison, _oracle_shape,
+    _requirements, _unique_json_object,
 )
 from cadv2 import execute, graph_json, parse_graph, validate_graph
 from cadv2.packs.stop_bar_tailpiece import FAMILY_ID, RuleRejection, build_graph
 
 
-REQUIREMENTS = Path(__file__).with_name("stop-bar-requirements-v1.json")
+FROZEN_REQUIREMENTS = Path(__file__).with_name("stop-bar-requirements-v1.json")
+REQUIREMENTS = FROZEN_REQUIREMENTS
 ID = "stop_bar."
 
 
@@ -187,59 +189,144 @@ def inspect_step(shape, oracle, payload, requirements, limits):
 
 
 def _case(output, label, payload, requirements, limits):
-    candidate = parse_graph(graph_json(build_graph(payload, requirements=requirements)))
-    checked = validate_graph(candidate)
-    built = execute(candidate, output_dir=output / label)
-    step = cq.importers.importStep(str(built.step_path)).val()
-    result = inspect_step(step, _oracle_shape(FAMILY_ID, payload), payload, requirements, limits)
-    result.update(roundtrip=built.roundtrip["pass"],
-                  step=built.step_path.relative_to(output).as_posix(),
-                  bindings={key: len(bindings) for key, bindings in checked.by_requirement.items()},
-                  graph_metrics=_graph_metrics(candidate, checked))
-    result["passed"] &= result["roundtrip"] and result["graph_metrics"]["binding_validation"]
+    stage = "build"
+    result = {}
+    try:
+        candidate = parse_graph(graph_json(build_graph(payload, requirements=requirements)))
+        checked = validate_graph(candidate)
+        built = execute(candidate, output_dir=output / label)
+        stage = "step_readback"
+        result["step"] = built.step_path.relative_to(output).as_posix()
+        result["roundtrip"] = built.roundtrip["pass"]
+        step = cq.importers.importStep(str(built.step_path)).val()
+        stage = "verification"
+        result.update(inspect_step(step, _oracle_shape(FAMILY_ID, payload), payload, requirements, limits))
+        result["bindings"] = {key: len(bindings) for key, bindings in checked.by_requirement.items()}
+        result["graph_metrics"] = _graph_metrics(candidate, checked)
+        result["passed"] &= result["roundtrip"] and result["graph_metrics"]["binding_validation"]
+    except Exception as exc:
+        return {**result, **_failed(getattr(exc, "stage", stage), exc)}
+    result["status"] = "pass" if result["passed"] else "fail"
     return result
 
 
-def run(output, definition):
-    output.mkdir(parents=True, exist_ok=False)
-    legal = definition["legal_case"]
-    conflict = definition["conflict_case"]
+def _read_requirements(path):
+    return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=_unique_json_object)
+
+
+def _validate_requirements(definition, frozen):
+    if definition["family_id"] != FAMILY_ID:
+        raise ValueError(f"family_id must be {FAMILY_ID}")
+    _check_ids("requirement IDs", [item["id"] for item in definition["requirements"]],
+               [item["id"] for item in frozen["requirements"]])
     deformation = definition["deformation"]
+    for group in ("expect_change", "expect_hold"):
+        values = deformation[group]
+        if not isinstance(values, dict):
+            raise ValueError(f"deformation {group} must be an object")
+        _check_ids(f"deformation {group} IDs", values.keys(), frozen["deformation"][group])
     requirements = _requirements(FAMILY_ID, definition["requirements"])
-    by_id = {item.id: item for item in requirements}
-    targets, holds = deformation["expect_change"], deformation["expect_hold"]
-    if not targets or targets.keys() & holds.keys() or targets.keys() | holds.keys() != by_id.keys():
-        raise ValueError("Deformation must partition the frozen stop bar requirement IDs.")
-    if any(not _finite_number(item.tolerance) or item.tolerance < 0 for item in requirements):
-        raise ValueError("Stop bar tolerances must be nonnegative and finite.")
-    if any(not _finite_number(delta) or abs(delta) <= by_id[key].tolerance for key, delta in targets.items()):
-        raise ValueError("Stop bar deformation must exceed its tolerance.")
-    expected_error = conflict["expected_error_code"]
+    tolerances = {}
+    for item in requirements:
+        if not _finite_number(item.tolerance) or item.tolerance < 0:
+            raise ValueError(f"{item.id}: tolerance must be a nonnegative finite number")
+        if not (_finite_number(item.expected) or isinstance(item.expected, bool)):
+            raise ValueError(f"{item.id}: expected must be a finite number or boolean")
+        tolerances[item.id] = item.tolerance
+    for key, expected in deformation["expect_hold"].items():
+        if not (_finite_number(expected) or isinstance(expected, bool)):
+            raise ValueError(f"{key}: expected hold must be a finite number or boolean")
+    for key, delta in deformation["expect_change"].items():
+        if not _finite_number(delta) or delta == 0:
+            raise ValueError(f"{key}: expected_delta must be a nonzero finite number")
+        if abs(delta) <= tolerances[key]:
+            raise ValueError(f"{key}: absolute expected_delta must exceed tolerance")
+    return requirements
+
+
+def _failed(stage, exc):
+    failure = _failure(stage, exc)
+    return {"status": "fail", "passed": False, "failure": failure, **failure}
+
+
+def _conflict(payload, expected_error, requirements):
+    refusal = {"expected_error_code": expected_error, "build_attempted": False, "step_written": False}
     try:
-        build_graph(legal | conflict["overrides"], requirements=requirements)
+        build_graph(payload, requirements=requirements)
     except RuleRejection as exc:
         codes = [error["code"] for error in exc.errors]
+    except Exception as exc:
+        return {**refusal, **_failed("rule_check", exc)}
     else:
         codes = []
-    refusal = {"expected_error_code": expected_error, "actual_error_codes": codes,
-               "build_attempted": False, "step_written": False, "passed": codes == [expected_error]}
-    normal = _case(output, "legal", legal, requirements, definition["oracle"])
-    varied = _case(output, "deformation", legal | deformation["overrides"],
-                   _deformed_requirements(requirements, targets), definition["oracle"])
-    change = _deformation_report(deformation, requirements, normal["measurements"], varied["measurements"])
-    report = {"family": FAMILY_ID, "step_license": definition["step_license"], "legal": normal,
-              "conflict": refusal, "deformation": varied, "changes": change,
-              "passed": all(item["passed"] for item in (normal, varied, refusal, change))}
-    (output / "stop-bar-results.json").write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
+    passed = codes == [expected_error]
+    return dict(refusal, actual_error_codes=codes, passed=passed, status="pass" if passed else "fail")
+
+
+def _accept(output, definition, frozen):
+    try:
+        requirements = _validate_requirements(definition, frozen)
+        legal = definition["legal_case"]
+        conflict = definition["conflict_case"]
+        conflict_payload = legal | conflict["overrides"]
+        expected_error = conflict["expected_error_code"]
+        deformation = definition["deformation"]
+        varied_payload = legal | deformation["overrides"]
+        varied_requirements = _deformed_requirements(requirements, deformation["expect_change"])
+        if any(item.id in deformation["expect_change"] and not _finite_number(item.expected)
+               for item in varied_requirements):
+            raise ValueError("Deformed requirement expectation must remain finite")
+        limits = definition["oracle"]
+        step_license = definition["step_license"]
+    except (ValueError, KeyError, TypeError) as exc:
+        return {**_failed("requirements_validation", exc), "requirements_validation": str(exc)}
+
+    normal = _case(output, "legal", legal, requirements, limits)
+    refusal = _conflict(conflict_payload, expected_error, requirements)
+    varied = _case(output, "deformation", varied_payload, varied_requirements, limits)
+    try:
+        change = _deformation_report(deformation, requirements, normal.get("measurements", {}),
+                                     varied.get("measurements", {}))
+    except Exception as exc:
+        change = _failed("verification", exc)
+    passed = all(item["passed"] for item in (normal, refusal, varied, change))
+    report = {"step_license": step_license, "legal": normal, "conflict": refusal,
+              "deformation": varied, "changes": change, "passed": passed,
+              "status": "pass" if passed else "fail"}
+    first_failure = next((item["failure"] for item in (normal, refusal, varied, change)
+                          if "failure" in item), None)
+    if first_failure is not None:
+        report.update(failure=first_failure, **first_failure)
     return report
 
 
-def main():
+def run(output, definition=None, *, requirements_path=None):
+    output.mkdir(parents=True, exist_ok=False)
+    try:
+        frozen = _read_requirements(FROZEN_REQUIREMENTS)
+        if definition is None:
+            path = requirements_path if requirements_path is not None else REQUIREMENTS
+            definition = frozen if path == FROZEN_REQUIREMENTS else _read_requirements(path)
+    except (OSError, ValueError) as exc:
+        report = {**_failed("requirements_validation", exc), "requirements_validation": str(exc)}
+    else:
+        report = _accept(output, definition, frozen)
+    report["family"] = FAMILY_ID
+    (output / "stop-bar-results.json").write_text(
+        json.dumps(report, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    return report
+
+
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--requirements", type=Path, default=REQUIREMENTS)
     parser.add_argument("--out", type=Path, required=True)
-    args = parser.parse_args()
-    report = run(args.out, json.loads(REQUIREMENTS.read_text()))
-    print(json.dumps({key: report[key]["passed"] for key in ("legal", "conflict", "deformation", "changes")}))
+    args = parser.parse_args(argv)
+    report = run(args.out, requirements_path=args.requirements)
+    summary = {key: report[key] for key in ("status", "passed", "stage", "message") if key in report}
+    summary.update({key: report[key]["passed"] for key in ("legal", "conflict", "deformation", "changes")
+                    if key in report})
+    print(json.dumps(summary))
     return 0 if report["passed"] else 1
 
 

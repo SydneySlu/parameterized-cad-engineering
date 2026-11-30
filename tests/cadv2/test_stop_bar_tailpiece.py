@@ -1,9 +1,11 @@
 """Stop bar and shared loft acceptance against the pinned CAD runtime."""
 
+from copy import deepcopy
 from dataclasses import replace
 import importlib.util
 import json
 from pathlib import Path
+import subprocess
 import sys
 from tempfile import TemporaryDirectory
 import unittest
@@ -120,6 +122,129 @@ class StopBarTests(unittest.TestCase):
                 self.assertEqual((row["passed_count"], row["total_count"]), (17, 17))
                 self.assertTrue(row["oracle"]["passed"])
                 self.assertTrue(cq.importers.importStep(str(output / row["step"])).val().isValid())
+
+    def test_cli_accepts_frozen_copy_and_default_requirements(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / "copy.json"
+            source.write_text(json.dumps(self.definition), encoding="utf-8")
+            for label, options in (("explicit", ["--requirements", str(source)]), ("default", [])):
+                with self.subTest(label=label):
+                    output = root / label
+                    result = subprocess.run([sys.executable, str(DATA / "run_stop_bar.py"),
+                                             *options, "--out", str(output)],
+                                            capture_output=True, text=True, check=False)
+                    self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                    report = json.loads((output / "stop-bar-results.json").read_text())
+                    self.assertEqual((report["status"], report["passed"]), ("pass", True))
+                    for sample in ("legal", "deformation"):
+                        self.assertEqual(report[sample]["passed_count"], 17)
+                        self.assertTrue((output / report[sample]["step"]).is_file())
+
+    def test_invalid_requirement_copies_are_reported_before_any_build(self):
+        target, held = "stop_bar.string_pitch", "stop_bar.overall_length"
+        omitted = deepcopy(self.definition)
+        omitted["requirements"] = [item for item in omitted["requirements"] if item["id"] != held]
+        del omitted["deformation"]["expect_hold"][held]
+        swapped = deepcopy(self.definition)
+        swapped["deformation"] = {
+            "overrides": {"overall_l": 102.1},
+            "expect_change": {held: 0.1},
+            "expect_hold": {key: val for key, val in swapped["deformation"]["expect_hold"].items() if key != held}
+                           | {target: 10.3},
+        }
+        unknown = deepcopy(self.definition)
+        unknown["requirements"].append({**unknown["requirements"][0], "id": "stop_bar.unknown"})
+        repeated = deepcopy(self.definition)
+        repeated["requirements"].append(repeated["requirements"][0])
+        source = json.dumps(self.definition)
+        cases = [
+            (json.dumps(omitted), "missing=['stop_bar.overall_length']"),
+            (json.dumps(swapped), "expect_change IDs: missing=['stop_bar.string_pitch']"),
+            (json.dumps(unknown), "unknown=['stop_bar.unknown']"),
+            (json.dumps(repeated), "duplicate=['stop_bar.overall_length']"),
+            (source.replace('"stop_bar.string_pitch": 0.1', '"stop_bar.string_pitch": 0.1, "stop_bar.string_pitch": 0.1'),
+             "Duplicate JSON key: stop_bar.string_pitch"),
+        ]
+        for delta, tolerance, reason in (
+            (0.0005, 0.001, "must exceed tolerance"), (0.1, 0.2, "must exceed tolerance"),
+            (-0.1, 0.1, "must exceed tolerance"), (True, 0.001, "nonzero finite number"),
+            (False, 0.001, "nonzero finite number"), (float("inf"), 0.001, "nonzero finite number"),
+            (0.1, True, "nonnegative finite number"), (0.1, -0.001, "nonnegative finite number"),
+        ):
+            document = deepcopy(self.definition)
+            document["deformation"]["overrides"]["string_pitch"] = 10.3
+            document["deformation"]["expect_change"][target] = delta
+            next(item for item in document["requirements"] if item["id"] == target)["tolerance"] = tolerance
+            cases.append((json.dumps(document), reason))
+
+        with TemporaryDirectory() as directory, patch.object(self.acceptance, "build_graph") as build:
+            root = Path(directory)
+            copied = root / "copy.json"
+            for index, (raw, reason) in enumerate(cases):
+                with self.subTest(index=index, reason=reason):
+                    copied.write_text(raw, encoding="utf-8")
+                    output = root / str(index)
+                    self.assertEqual(self.acceptance.main(["--requirements", str(copied), "--out", str(output)]), 1)
+                    report = json.loads((output / "stop-bar-results.json").read_text())
+                    self.assertEqual((report["status"], report["passed"], report["stage"], report["error_type"]),
+                                     ("fail", False, "requirements_validation", "ValueError"))
+                    self.assertIn(reason, report["message"])
+                    self.assertEqual(report["requirements_validation"], report["message"])
+                    self.assertFalse(list(output.rglob("*.step")))
+            build.assert_not_called()
+
+    def test_runtime_failures_preserve_structured_results(self):
+        from cadv2.executor import ExecutionError
+
+        with TemporaryDirectory() as directory:
+            for operation, stage, error, error_type in (
+                ("execute", "build", RuntimeError("injected build"), "RuntimeError"),
+                ("execute", "step_export", ExecutionError("step_export", "injected export"), "ExecutionError"),
+                ("inspect_step", "verification", RuntimeError("injected verification"), "RuntimeError"),
+            ):
+                with self.subTest(stage=stage), patch.object(self.acceptance, operation, side_effect=error):
+                    output = Path(directory) / stage
+                    self.assertEqual(self.acceptance.main(["--out", str(output)]), 1)
+                    report = json.loads((output / "stop-bar-results.json").read_text())
+                    for result in (report, report["legal"], report["deformation"]):
+                        self.assertEqual((result["status"], result["passed"], result["stage"],
+                                          result["error_type"], result["message"]),
+                                         ("fail", False, stage, error_type, str(error)))
+                    self.assertTrue(report["conflict"]["passed"])
+
+    def test_valid_overrides_reach_measurement_and_change_terminal_result(self):
+        target = "stop_bar.string_pitch"
+        document = deepcopy(self.definition)
+        document["requirements"][0]["expected"] = 102.1
+        document["conflict_case"]["expected_error_code"] = "WRONG_CODE"
+        document["deformation"]["expect_change"][target] = -0.1
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / "override.json"
+            source.write_text(json.dumps(document), encoding="utf-8")
+            output = root / "override"
+            self.assertEqual(self.acceptance.main(["--requirements", str(source), "--out", str(output)]), 1)
+            report = json.loads((output / "stop-bar-results.json").read_text())
+            self.assertNotIn("requirements_validation", report)
+            self.assertEqual(report["legal"]["passed_count"], 16)
+            self.assertEqual(report["conflict"]["expected_error_code"], "WRONG_CODE")
+            self.assertFalse(report["conflict"]["passed"])
+            self.assertAlmostEqual(report["changes"]["target_deltas"][target], 0.1)
+            self.assertEqual(report["changes"]["expected_target_deltas"][target], -0.1)
+            self.assertFalse(report["changes"]["changed_targets"][target])
+
+            document = deepcopy(self.definition)
+            document["deformation"]["expect_change"][target] = 0.0015
+            for pitch, actual in ((10.3, 0), (10.30075, 0.00075)):
+                with self.subTest(pitch=pitch):
+                    document["deformation"]["overrides"]["string_pitch"] = pitch
+                    output = root / str(pitch)
+                    report = self.acceptance.run(output, document)
+                    self.assertFalse(report["passed"])
+                    self.assertAlmostEqual(report["changes"]["target_deltas"][target], actual)
+                    self.assertFalse(report["changes"]["changed_targets"][target])
+                    self.assertEqual(len(list(output.rglob("*.step"))), 2)
 
     def test_parameter_types_and_engineering_conflict_fail_before_graph(self):
         payloads = [({**self.payload, key: value}, "INVALID_PARAMETER")

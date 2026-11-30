@@ -1,6 +1,12 @@
 # 阶段 3 综合初验与独立只读复核交接
 
-状态为 `review`。负责人有条件放行闸门 2。3A 终态锚点为 `2dba2cf409e6855481940ccabd0e56fa4de26322`，尾件需求冻结提交为 `60904c64e23557346846e3598ba1efee384daa17`。候选分支为 `codex/phase-3-exp1-and-family-onboarding`，总基线为 `ddfa0937a73a8637f5aa1afe0e5d898a0ca38910`。原独立会话接手后，按当前分支提交和下列命令复核。
+状态为 `review`，待阶段 3 终审二轮独立只读复核。候选分支为 `codex/phase-3-exp1-and-family-onboarding`，本轮父提交为 `dbfaaade14dc9178f8b2c0fbb3dcbb17c9ff5783`，总基线为 `ddfa0937a73a8637f5aa1afe0e5d898a0ca38910`。3A 终态锚点为 `2dba2cf409e6855481940ccabd0e56fa4de26322`，尾件需求冻结提交为 `60904c64e23557346846e3598ba1efee384daa17`。
+
+## 尾件验收入口返修
+
+`run_stop_bar.py` 支持显式 `--requirements`，省略时读取仓内冻结文件。构建前分别核对冻结 17 项 ID、唯一目标 `stop_bar.string_pitch` 和其余 16 个保持项，解析时拒绝重复 JSON 键。测试副本仍可覆盖参数、期望值、合法容差、冲突定义和有符号目标差值。
+
+专项回归确认删项、换组、重复键、亚容差、宽容差和非法类型等 13 个副本均退出 1，落盘 `requirements_validation`，生成 0 份 STEP。构建、导出和核验异常均保留 `status`、`stage`、`error_type` 和 `message`。合法副本的总长期望错配计 16/17，修改冲突错误码和变形方向均改变终态。实测变化为 0 或未超过容差时验收失败，诊断 STEP 保留。 [首轮独立终审回执](stage3-final-independent-review-first-block.md)
 
 ## 实验一
 
@@ -40,13 +46,13 @@
 | 新轨导轨 / 叉头 / 插座 | 108 / 96 / 88（规则 27 / 14 / 13） | 0 |
 | 新轨公共 / 适配合计 | 78 / 370 | 尾件 186（含规则 24） |
 | 旧轨测试净增 | 123 | 0 |
-| CAD v2 测试净增 | 448 | 184 |
+| CAD v2 测试净增 | 448 | 302 |
 
-3A 核心分项为并集 4、交集 4、圆弧截面 24、契约与注册适配 15。3B 的放样和多段圆弧均由尾件触发，核心分文件净增为 backend 16、registry 10、serialization 6、validate 19。用 `loc_accounting.py` 可按两段基线复算。两阶段测试合计净增 CAD v2 632 行。规则计入族总额，旧轨另有 14 行夹具，新轨剔除 121 行阶段 2 存量。尾件验收入口 215 有效行单列。实现 LOC 排除测试、文档、空行、纯注释与静态 JSON。
+3A 核心分项为并集 4、交集 4、圆弧截面 24、契约与注册适配 15。3B 的放样和多段圆弧均由尾件触发，核心分文件净增为 backend 16、registry 10、serialization 6、validate 19。用 `loc_accounting.py` 可按两段基线复算。两阶段测试合计净增 CAD v2 750 行，其中本轮增加 118 行。规则计入族总额，旧轨另有 14 行夹具，新轨剔除 121 行阶段 2 存量。尾件验收入口由 215 行增至 291 有效行，单列于适配实现之外。实现 LOC 排除测试、文档、空行、纯注释与静态 JSON。
 
 ## 固定环境复跑
 
-固定为 macOS arm64、Python 3.11.18、CadQuery 2.3.0、OCP 7.9.3.0、NumPy 1.26.4、jsonschema 4.26.0。只读复核可把下列 `out` 指向仓外临时目录。交接候选终验产物位于 `work/stage3/phase3-final.n2LcVz/`，各命令的退出码见 `exit-codes.json`。
+固定为 macOS arm64、Python 3.11.18、CadQuery 2.3.0、OCP 7.9.3.0、NumPy 1.26.4、jsonschema 4.26.0。只读复核可把下列 `out` 指向仓外临时目录。本轮精确提交的实跑产物位于 `work/stage3/phase3-terminal-r2.3xn3F3/`，候选哈希见 `candidate.txt`，各命令退出码见 `exit-codes.json`。
 
 ```sh
 export PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src:.
@@ -61,11 +67,12 @@ out=$(mktemp -d work/stage3/phase3-review.XXXXXX)
 "$CAD_PY" -m unittest discover -s tests/cadv2 -v
 "$CAD_PY" -m unittest discover -s experiments/exp1_legacy -v
 "$CAD_PY" agent-work/data/PHASE-3/run_exp1.py --requirements agent-work/data/PHASE-3/requirements-v1.json --out "$out/exp1"
-"$CAD_PY" agent-work/data/PHASE-3/run_stop_bar.py --out "$out/stop"
+"$CAD_PY" agent-work/data/PHASE-3/run_stop_bar.py --requirements agent-work/data/PHASE-3/stop-bar-requirements-v1.json --out "$out/stop_bar"
+"$CAD_PY" agent-work/data/PHASE-3/run_stop_bar.py --out "$out/stop_bar_default"
 "$CAD_PY" agent-work/data/PHASE-3/loc_accounting.py
 git diff --check ddfa093..HEAD
 ```
 
-全量门槛为旧轨 301 项（RET-005 过大池用例因样本少于 6 个而有 1 项既有跳过）、handoff、RET-001 660/660、轴环目录 15/15、规则拒绝 8/8、B 620/620、变形 2/2、偏移与跨拓扑各 1/1、GOPR 两组各 6/6。CAD v2 候选预检为 34/34，实验旧轨基线为 5/5。终验预期同时核对阶段 2 报告哈希、六名额和尾件持久化 STEP 路径。
+全量门槛为 CAD v2 38 项、实验旧轨 5 项、旧轨 301 项（RET-005 过大池用例因样本少于 6 个而有 1 项既有跳过）、handoff、RET-001 660/660、轴环目录 15/15、规则拒绝 8/8、B 620/620、变形 2/2、偏移与跨拓扑各 1/1、GOPR 两组各 6/6。验收证据同时记录阶段 2 报告哈希、实验一六名额和尾件持久化 STEP 路径。
 
-独立会话重点复验亚容差副本、尾件三类坏件、放样 DAG 与锁定优先，再按 3A 锚点重算共享核心。阶段 4 接手用例与报告入口即本页所列路径，候选等待独立复核和中枢验收。
+二轮独立复核优先复验两种 CLI、删项与换组、亚容差和结构化异常。几何、绑定、共享核心和分账证据沿用同一冻结口径。独立复核通过后再移交中枢。
