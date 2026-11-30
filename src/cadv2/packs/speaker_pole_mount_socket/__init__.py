@@ -89,6 +89,7 @@ def build_graph(payload, *, requirements=()):
         "socket.mount_hole_count": tuple(mount_count_targets),
         "socket.mount_hole_bcd": tuple(mount_center_targets),
         "socket.closed_bottom": ("cavity-placed", "parameter:translation", "realizes", "locked"),
+        "socket.bottom_fillet_radius": ("cup-profile", "parameter:points", "realizes", "locked"),
     }
     return graph(FAMILY_ID, nodes, current, tuple(requirements), {
         "pack_version": PACK_VERSION,
