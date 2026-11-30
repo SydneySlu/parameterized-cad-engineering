@@ -3964,3 +3964,12 @@ commit=待提交
 - 六条命令均退出 0。旧轨 301 项，300 通过、1 项既有跳过，原因是 RET-005 超大参考池用例需要 6 个样本而适用样本只有 3 个。handoff 正常构造及规则拒绝通过，CAD v2 13/13，GOPR 离线规格映射与本地契约各 6/6，闸门结论 `local_contract`。轴环目录 15/15、规则拒绝 8/8、B 层 620/620、C 层 2/2、20° 偏移定位 1/1、跨拓扑 1/1。RET-001 tracked-only 15 行、660 项通过、0 失败。
 - 按负责人授权用 `git merge --no-ff 56ba5861a186245bab9fa9044c6c301111226c1e` 合入 `main`，合并提交为 `52afd44e164cb8b62803641702ecff88e8a4028a`。合并树与候选一致。合入后复跑上述旧轨 11 模块和 CAD v2 专项，分别为 300 通过、1 项既有跳过及 13/13 通过。终验和合入后日志位于忽略目录 `work/stage2/terminal-logs.uNCHl9/` 与 `work/stage2/post-merge-logs.MF7EDU/`。
 - 阶段 2 标记为 `done`。ADR-0031 冻结共享操作契约 v1、闸门 1 与五族实验基准池。阶段 3 保持 `planned`，待 Agent A 起草启动单并经负责人确认、中枢四条红线快检。终验未改动源码、测试或冻结环境，未发起真实模型调用。
+
+### RESEARCH-PHASE-3 / Codex 中枢 / 终验、合入与阶段 4 基线 / 2026-11-30
+
+- 终验候选为 `a331f3f5152e8459b6e7944fde981e50f05e5c93`，基线为 `ddfa0937a73a8637f5aa1afe0e5d898a0ca38910`。核对提交链、末次四文件收口及累计 34 个路径，冻结路径零差异，`git diff --check ddfa093..a331f3f` 通过，无个人目录或本机仓库绝对路径。核对七份独立复核归档和 LOC 分账。共享核心 3A 净增 47 行，3B 净增 51 行。工时保留 `untracked_in_round1` 与 `not_instrumented`。 [阶段 3 交接报告与复跑命令](../agent-work/reviews/PHASE-3/stage3-handoff-report.md)
+- 固定 CAD 环境中，尾件需求副本的 `expected_error_code` 为原始 JSON 字面量 `1e400` 时，入口在构建前退出 1，输出零 STEP 和可解析的 `requirements_validation` 失败记录（`ValueError`）。CAD v2 单测覆盖普通非字符串错误码的前置拒绝。
+- 九项复跑与默认尾件入口均退出 0。CAD v2 38/38、实验旧轨 5/5。实验一 6/6 名额、12/12 Oracle。两个尾件入口的名义和变形各通过 17/17 项需求，每张图 404 条绑定可达。另起进程回读实验一与两个尾件入口的 16 份 STEP，全部为有效单实体。
+- GOPR 结论为 `local_contract`，两组各 6/6。轴环等价性目录 15/15、规则拒绝 8/8、B 层 620/620、变形 2/2、偏移定位与跨拓扑各 1/1。RET-001 为 15 行、660/660，两份阶段 2 原报告 SHA-256 一致。旧轨 11 模块 300 通过、1 项既有跳过，RET-005 超大池用例需至少 6 个适用样本，冻结池只有 3 个。handoff 正常构造和规则拒绝通过。
+- 以 `git merge --no-ff codex/phase-3-exp1-and-family-onboarding` 合入本地 `main`，合并提交为 `b3a702af184835cb8d243e90aa5310f8240d6a2f`，树与终验候选一致。合入后复跑 `unittest discover -s tests/cadv2` 与 `unittest discover -s experiments/exp1_legacy`，分别通过 38/38 与 5/5，工作区干净。
+- 阶段 3 标记为 `done`。阶段 4 保持 `planned`，以上述合并提交为代码基线，由统筹 Agent B 起草启动单。ADR-0031 的五族名单和许可边界继续适用。
