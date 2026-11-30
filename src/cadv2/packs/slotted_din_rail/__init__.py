@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from .._simple import (
-    circle_profile, cut, extrude, finite_number, graph, polygon_profile, transform, union,
+    circle_profile, cut, extrude, graph, polygon_profile, strict_int, transform, union,
     validate_dimensions,
 )
 
@@ -21,16 +21,16 @@ class RuleRejection(ValueError):
 def validate_parameters(payload):
     dimensions = ("rail_length", "rail_width", "rail_height", "rail_thickness", "slot_width",
                   "slot_length", "profile_inner_width", "slot_pitch")
+    if "slot_count" in payload and not strict_int(payload["slot_count"]):
+        raise RuleRejection([{"code": "CATALOG_MISMATCH", "field": "slot_count"}])
     validate_dimensions(payload, dimensions + ("slot_count",), RuleRejection)
     side_relief = payload.get("side_relief", 0)
-    if not finite_number(side_relief) or side_relief != 0:
+    if not strict_int(side_relief) or side_relief != 0:
         raise RuleRejection([{"code": "UNSUPPORTED_SIDE_RELIEF", "field": "side_relief"}])
-    if type(payload["slot_count"]) is not int:
-        raise RuleRejection([{"code": "CATALOG_MISMATCH", "field": "slot_count"}])
     rows = ((50, 2), (100, 4), (300, 12), (600, 24))
     index = payload.get("model_index")
-    if (not finite_number(index) or index not in range(len(rows))
-            or (payload["rail_length"], payload["slot_count"]) != rows[int(index)]):
+    if (not strict_int(index) or index not in range(len(rows))
+            or (payload["rail_length"], payload["slot_count"]) != rows[index]):
         raise RuleRejection([{"code": "CATALOG_MISMATCH", "field": "model_index"}])
     if payload["slot_width"] >= payload["profile_inner_width"]:
         raise RuleRejection([{"code": "SLOT_WIDTH_EXCEEDS_WEB", "field": "slot_width"}])

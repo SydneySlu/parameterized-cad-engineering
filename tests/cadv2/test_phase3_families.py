@@ -174,6 +174,69 @@ class Phase3FamilyTests(unittest.TestCase):
         off_circle = socket.cut(cq.Solid.makeCylinder(3.3, 4, cq.Vector(30, 0, -1), cq.Vector(0, 0, 1)))
         self.assertFalse(exp1._feature_checks("speaker_pole_mount_socket", SOCKET, off_circle)["passed"])
 
+    def test_exp1_rejects_frozen_denominator_changes_before_build(self):
+        root = Path(__file__).resolve().parents[2]
+        runner = root / "agent-work/data/PHASE-3/run_exp1.py"
+        frozen = (runner.parent / "requirements-v1.json").read_text(encoding="utf-8")
+        cases = ("missing requirement", "missing family", "unknown requirement",
+                 "duplicate requirement", "duplicate family", "unknown family",
+                 "wrong family ID", "unknown denominator family", "unknown hold", "overlapping change")
+        with TemporaryDirectory(prefix="phase3-exp1-frozen-denominator-") as temporary:
+            directory = Path(temporary)
+            requirements_path = directory / "requirements.json"
+            for case in cases:
+                with self.subTest(case=case):
+                    document = json.loads(frozen)
+                    families = document["families"]
+                    rail = families[0]
+                    requirements = rail["requirements"]
+                    deformation = rail["deformation"]
+                    if case == "missing requirement":
+                        requirements.pop(1)
+                        del deformation["expect_hold"]["rail.width"]
+                        expected = "requirement IDs: missing=['rail.width']"
+                    elif case == "missing family":
+                        families.pop()
+                        document["denominator"]["families"].pop()
+                        expected = "denominator.families: missing=['speaker_pole_mount_socket']"
+                    elif case == "unknown requirement":
+                        requirements.append({**requirements[1], "id": "rail.unknown"})
+                        expected = "unknown=['rail.unknown']"
+                    elif case == "duplicate requirement":
+                        requirements[1] = requirements[0]
+                        expected = "duplicate=['rail.length']"
+                    elif case == "duplicate family":
+                        families[1] = rail
+                        expected = "duplicate=['slotted_din_rail']"
+                    elif case == "unknown family":
+                        families[-1]["directory"] = "unregistered"
+                        expected = "unknown=['unregistered']"
+                    elif case == "wrong family ID":
+                        rail["family_id"] = families[-1]["family_id"]
+                        expected = "family_id must be slotted_din_rail_th35_7_5"
+                    elif case == "unknown denominator family":
+                        document["denominator"]["families"].append("unregistered")
+                        expected = "unknown=['unregistered']"
+                    elif case == "unknown hold":
+                        deformation["expect_hold"]["rail.unknown"] = 35.0
+                        expected = "deformation IDs: missing=[], unknown=['rail.unknown']"
+                    else:
+                        deformation["expect_change"]["rail.width"] = 1.0
+                        expected = "duplicate=['rail.width']"
+                    requirements_path.write_text(json.dumps(document), encoding="utf-8")
+                    output = directory / case
+                    execution = subprocess.run(
+                        [sys.executable, str(runner), "--requirements", str(requirements_path),
+                         "--out", str(output)], cwd=root, capture_output=True, text=True, check=False)
+                    self.assertEqual(execution.returncode, 1, execution.stdout + execution.stderr)
+                    summary = json.loads((output / "exp1-results.json").read_text(encoding="utf-8"))
+                    self.assertEqual((summary["status"], summary["passed"]), ("fail", False))
+                    self.assertEqual((summary["planned_slots"], summary["results"]), (6, []))
+                    self.assertEqual(summary["failure"]["stage"], "requirements_validation")
+                    self.assertEqual(summary["failure"]["error_type"], "ValueError")
+                    self.assertIn(expected, summary["failure"]["message"])
+                    self.assertFalse((output / "artifacts").exists())
+
     def test_exp1_mismatch_and_construction_failure_keep_failed_matrix_slots(self):
         root = Path(__file__).resolve().parents[2]
         runner = root / "agent-work/data/PHASE-3/run_exp1.py"
@@ -203,8 +266,11 @@ class Phase3FamilyTests(unittest.TestCase):
                 self.assertEqual(slot["coverage"]["coverage"], 7 / 8)
 
             normal_output = directory / "normal-output"
+            rail["requirements"][0]["tolerance"] = 1.001
+            tolerated_path = directory / "requirements-tolerated.json"
+            tolerated_path.write_text(json.dumps(requirements), encoding="utf-8")
             normal = subprocess.run(
-                [sys.executable, str(runner), "--requirements", str(requirements_path),
+                [sys.executable, str(runner), "--requirements", str(tolerated_path),
                  "--out", str(normal_output)], cwd=root, capture_output=True, text=True,
                 check=False)
             self.assertEqual(normal.returncode, 0, normal.stdout + normal.stderr)

@@ -1,6 +1,7 @@
 """Run the frozen experiment-one dual-track matrix and summarize metrics."""
 
 import argparse
+from collections import Counter
 from dataclasses import replace
 import importlib.util
 import json
@@ -27,6 +28,43 @@ BUILDERS = {
     "clevis_fork_head": build_clevis,
     "speaker_pole_mount_socket": build_socket,
 }
+FROZEN_REQUIREMENTS = Path(__file__).with_name("requirements-v1.json")
+
+
+def _check_ids(label, supplied, frozen):
+    counts = Counter(supplied)
+    expected = set(frozen)
+    missing = sorted(expected - counts.keys())
+    unknown = sorted(counts.keys() - expected, key=repr)
+    duplicate = sorted(key for key, count in counts.items() if count > 1)
+    if missing or unknown or duplicate:
+        raise ValueError(f"{label}: missing={missing}, unknown={unknown}, duplicate={duplicate}")
+
+
+def _validate_denominator(document, frozen):
+    denominator = document["denominator"]
+    expected = frozen["denominator"]
+    if (denominator["tracks"] != expected["tracks"]
+            or type(denominator["logical_slots"]) is not int
+            or denominator["logical_slots"] != expected["logical_slots"]):
+        raise ValueError("Experiment one requires the frozen tracks and six track slots.")
+    _check_ids("denominator.families", denominator["families"], expected["families"])
+    frozen_families = {item["directory"]: item for item in frozen["families"]}
+    definitions = document["families"]
+    _check_ids("family directories", [item["directory"] for item in definitions], frozen_families)
+    for definition in definitions:
+        family = definition["directory"]
+        canonical = frozen_families[family]
+        if definition["family_id"] != canonical["family_id"]:
+            raise ValueError(f"{family}: family_id must be {canonical['family_id']}")
+        frozen_ids = {entry["id"] for entry in canonical["requirements"]}
+        _check_ids(f"{family} requirement IDs",
+                   [entry["id"] for entry in definition["requirements"]], frozen_ids)
+        deformation = definition["deformation"]
+        changes, holds = deformation["expect_change"], deformation["expect_hold"]
+        if not isinstance(changes, dict) or not isinstance(holds, dict) or not changes:
+            raise ValueError(f"{family}: deformation requires a nonempty expect_change and an expect_hold object")
+        _check_ids(f"{family} deformation IDs", [*changes, *holds], frozen_ids)
 
 
 def _requirements(family, entries):
@@ -414,9 +452,6 @@ def _run_family(definition, tracks, output, injection):
     deformation = definition["deformation"]
     reqs = _requirements(family, definition["requirements"])
     changes = deformation["expect_change"]
-    if not changes or set(changes) & deformation["expect_hold"].keys() or (
-            set(changes) | deformation["expect_hold"].keys()) != {req.id for req in reqs}:
-        raise ValueError(f"{family}: deformation must partition requirements into changes and invariants")
     varied_reqs = _deformed_requirements(reqs, changes)
     row = {"family": family, "slots": tracks, "conflict": {}, "deformation": {},
            "requirement_count": len(reqs), "coverage": {}, "requirement_coverage": {}}
@@ -470,15 +505,22 @@ def main(argv=None):
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--inject-failure", choices=("slotted_din_rail:cadv2", "slotted_din_rail:legacy"))
     args = parser.parse_args(argv)
-    requirements_doc = json.loads((ROOT / args.requirements).read_text(encoding="utf-8"))
     output = ROOT / args.out
     output.mkdir(parents=True, exist_ok=False)
+    try:
+        frozen = json.loads(FROZEN_REQUIREMENTS.read_text(encoding="utf-8"))
+        requirements_doc = json.loads((ROOT / args.requirements).read_text(encoding="utf-8"))
+        _validate_denominator(requirements_doc, frozen)
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        failure = _failure("requirements_validation", exc)
+        summary = {"version": "phase3.exp1.v1", "planned_slots": 6, "results": [],
+                   "status": "fail", "passed": False, "failure": failure, **failure}
+        (output / "exp1-results.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+        print(f"Requirements validation failed: {failure['message']}", file=sys.stderr)
+        return 1
     tracks = requirements_doc["denominator"]["tracks"]
     planned_slots = requirements_doc["denominator"]["logical_slots"]
     definitions = requirements_doc["families"]
-    if tracks != ["legacy", "cadv2"] or planned_slots != 6 or (
-            sorted(item["directory"] for item in definitions) != sorted(BUILDERS)):
-        raise ValueError("Experiment one requires the three frozen families and six track slots.")
     results = [_run_family(item, tracks, output, args.inject_failure) for item in definitions]
     terminal_pass = all(item[track]["passed"] for item in results for track in tracks)
     from loc_accounting import build_report

@@ -11,6 +11,10 @@ def finite_number(value):
     return type(value) in (int, float) and (type(value) is int or isfinite(value))
 
 
+def strict_int(value):
+    return isinstance(value, int) and not isinstance(value, bool)
+
+
 def validate_dimensions(payload, fields, reject):
     missing = [field for field in fields if field not in payload]
     if missing:

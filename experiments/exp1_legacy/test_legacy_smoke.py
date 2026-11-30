@@ -75,7 +75,7 @@ class LegacySmokeTests(unittest.TestCase):
                 ({"side_relief": 1}, "UNSUPPORTED_SIDE_RELIEF"),
             )),
             (CLEVIS_PAYLOAD, build_clevis_ir, validate_clevis, ClevisRejection, (
-                ({"is_long": 0.0}, None), ({"is_long": 0.5}, "CATALOG_MISMATCH"),
+                ({}, None), ({"is_long": 0.5}, "CATALOG_MISMATCH"),
                 ({"d2": 5}, "CATALOG_MISMATCH"), ({"b": 5}, "CATALOG_MISMATCH"),
             )),
             (LEGACY_CASES["speaker_pole_mount_socket"], build_socket_ir, validate_socket, SocketRejection, (
@@ -85,6 +85,8 @@ class LegacySmokeTests(unittest.TestCase):
                 ({"cup_outer_d": 50.8}, "GEOMETRY_RULE"),
             )),
         )
+        discrete_codes = {"slot_count": "CATALOG_MISMATCH", "model_index": "CATALOG_MISMATCH",
+                          "side_relief": "UNSUPPORTED_SIDE_RELIEF", "is_long": "CATALOG_MISMATCH"}
         for base, legacy_check, cadv2_check, rejection, variants in cases:
             inputs = [({**base, **overrides}, expected) for overrides, expected in variants]
             for field in base:
@@ -92,7 +94,11 @@ class LegacySmokeTests(unittest.TestCase):
                 if field == "side_relief":
                     missing = None
                 inputs.append(({key: value for key, value in base.items() if key != field}, missing))
-                inputs.append(({**base, field: str(base[field])}, None))
+                type_error = discrete_codes.get(field, "INVALID_PARAMETER")
+                invalid_values = [str(base[field]), True, False]
+                if field in discrete_codes:
+                    invalid_values.extend((float(base[field]), base[field] + 0.5))
+                inputs.extend(({**base, field: value}, type_error) for value in invalid_values)
             for payload, expected in inputs:
                 with self.subTest(family=legacy_check.__name__, payload=payload):
                     outcomes = []
@@ -103,11 +109,7 @@ class LegacySmokeTests(unittest.TestCase):
                             outcomes.append(exc.code if isinstance(exc, LegacyRuleError) else exc.errors[0]["code"])
                         else:
                             outcomes.append(None)
-                    self.assertEqual(outcomes[0], outcomes[1])
-                    if expected is not None or all(type(value) is not str for value in payload.values()):
-                        self.assertEqual(outcomes[0], expected)
-                    else:
-                        self.assertIsNotNone(outcomes[0])
+                    self.assertEqual(outcomes, [expected, expected])
 
     def test_parameter_deformations_change_geometry_and_roundtrip(self):
         from runner import build_rail, build_rail_ir, build_clevis, build_clevis_ir, build_socket, build_socket_ir

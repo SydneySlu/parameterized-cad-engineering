@@ -5,8 +5,8 @@ from __future__ import annotations
 import math
 
 from .._simple import (
-    arc_polygon_profile, circle_profile, cut, extrude, finite_number, graph, intersect,
-    polygon_profile, revolve, transform, union, validate_dimensions,
+    arc_polygon_profile, circle_profile, cut, extrude, graph, intersect,
+    polygon_profile, revolve, strict_int, transform, union, validate_dimensions,
 )
 
 FAMILY_ID = "clevis_fork_head"
@@ -26,7 +26,7 @@ def validate_parameters(payload):
     if "is_long" not in payload:
         raise RuleRejection([{"code": "MISSING_REQUIRED", "fields": ["is_long"]}])
     variant = payload["is_long"]
-    if not finite_number(variant) or variant not in (0, 1):
+    if not strict_int(variant) or variant not in (0, 1):
         raise RuleRejection([{"code": "CATALOG_MISMATCH", "field": "is_long"}])
     variant = int(variant)
     expected = {"d1": 6, "d2": 6, "a": 12, "b": 6, "d3": 10, "l4": 9,

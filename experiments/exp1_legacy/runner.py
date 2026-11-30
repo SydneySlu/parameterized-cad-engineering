@@ -38,6 +38,10 @@ def _finite_number(value):
     return type(value) in (int, float) and (type(value) is int or isfinite(value))
 
 
+def _strict_int(value):
+    return isinstance(value, int) and not isinstance(value, bool)
+
+
 def _check_required_dimensions(payload, fields):
     missing = [field for field in fields if field not in payload]
     if missing:
@@ -89,15 +93,17 @@ class SocketIR:
 
 def build_rail_ir(payload):
     p = dict(payload)
+    if "slot_count" in p and not _strict_int(p["slot_count"]):
+        raise LegacyRuleError("CATALOG_MISMATCH", "rail slot count must be an integer")
     _check_required_dimensions(p, ("rail_length", "rail_width", "rail_height", "rail_thickness",
                                    "slot_width", "slot_length", "profile_inner_width", "slot_pitch", "slot_count"))
     side_relief = p.get("side_relief", 0)
-    if not _finite_number(side_relief) or side_relief != 0:
+    if not _strict_int(side_relief) or side_relief != 0:
         raise LegacyRuleError("UNSUPPORTED_SIDE_RELIEF", "rail experiment uses the plain return profile")
     rows = ((50, 2), (100, 4), (300, 12), (600, 24))
     index = p.get("model_index")
-    if (not _finite_number(index) or index not in range(len(rows))
-            or (p["rail_length"], p["slot_count"]) != rows[int(index)]):
+    if (not _strict_int(index) or index not in range(len(rows))
+            or (p["rail_length"], p["slot_count"]) != rows[index]):
         raise LegacyRuleError("CATALOG_MISMATCH", "rail catalog row mismatch")
     if p["slot_width"] >= p["profile_inner_width"]:
         raise LegacyRuleError("SLOT_WIDTH_EXCEEDS_WEB", "rail slot rules rejected")
@@ -113,7 +119,7 @@ def build_rail_ir(payload):
         raise LegacyRuleError("GEOMETRY_RULE", "rail profile or centered slot pattern rejected")
     return RailIR(float(p["rail_length"]), float(p["rail_width"]), float(p["rail_height"]),
                   float(p["rail_thickness"]), float(p["slot_width"]), float(p["slot_length"]),
-                  int(p["slot_count"]), float(p["profile_inner_width"]), float(p["slot_pitch"]))
+                  p["slot_count"], float(p["profile_inner_width"]), float(p["slot_pitch"]))
 
 
 def build_rail(ir):
@@ -134,7 +140,7 @@ def build_clevis_ir(payload):
     if "is_long" not in p:
         raise LegacyRuleError("MISSING_REQUIRED", "missing is_long")
     variant = p["is_long"]
-    if not _finite_number(variant) or variant not in (0, 1):
+    if not _strict_int(variant) or variant not in (0, 1):
         raise LegacyRuleError("CATALOG_MISMATCH", "clevis variant mismatch")
     if (p["d1"], p["d2"], p["a"], p["b"], p["d3"], p["l4"]) != (6, 6, 12, 6, 10, 9):
         raise LegacyRuleError("CATALOG_MISMATCH", "clevis catalog row mismatch")
