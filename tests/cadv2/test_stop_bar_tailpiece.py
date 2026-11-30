@@ -169,7 +169,7 @@ class StopBarTests(unittest.TestCase):
         for delta, tolerance, reason in (
             (0.0005, 0.001, "must exceed tolerance"), (0.1, 0.2, "must exceed tolerance"),
             (-0.1, 0.1, "must exceed tolerance"), (True, 0.001, "nonzero finite number"),
-            (False, 0.001, "nonzero finite number"), (float("inf"), 0.001, "nonzero finite number"),
+            (False, 0.001, "nonzero finite number"), (float("inf"), 0.001, "Non-finite JSON number: Infinity"),
             (0.1, True, "nonnegative finite number"), (0.1, -0.001, "nonnegative finite number"),
         ):
             document = deepcopy(self.definition)
@@ -177,6 +177,21 @@ class StopBarTests(unittest.TestCase):
             document["deformation"]["expect_change"][target] = delta
             next(item for item in document["requirements"] if item["id"] == target)["tolerance"] = tolerance
             cases.append((json.dumps(document), reason))
+
+        for code in (123, True, "", "  ", None):
+            document = deepcopy(self.definition)
+            document["conflict_case"]["expected_error_code"] = code
+            cases.append((json.dumps(document), "conflict_case.expected_error_code must be a nonempty string"))
+        for field, original, token in (
+            ("expected_error_code", '"COUNTERBORE_STEP"', "1e400"),
+            ("overall_l", "102", "1e400"),
+            ("bar_h", "12.75", "-1e400"),
+            ("crown_r", "300", "NaN"),
+            ("ramp_len", "9", "-Infinity"),
+        ):
+            raw = source.replace(f'"{field}": {original}', f'"{field}": {token}', 1)
+            self.assertNotEqual(raw, source)
+            cases.append((raw, f"Non-finite JSON number: {token}"))
 
         with TemporaryDirectory() as directory, patch.object(self.acceptance, "build_graph") as build:
             root = Path(directory)

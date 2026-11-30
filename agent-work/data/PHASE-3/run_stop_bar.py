@@ -210,8 +210,20 @@ def _case(output, label, payload, requirements, limits):
     return result
 
 
+def _reject_nonfinite(token):
+    raise ValueError(f"Non-finite JSON number: {token}")
+
+
+def _parse_finite_float(token):
+    value = float(token)
+    if not math.isfinite(value):
+        _reject_nonfinite(token)
+    return value
+
+
 def _read_requirements(path):
-    return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=_unique_json_object)
+    return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=_unique_json_object,
+                      parse_constant=_reject_nonfinite, parse_float=_parse_finite_float)
 
 
 def _validate_requirements(definition, frozen):
@@ -268,8 +280,10 @@ def _accept(output, definition, frozen):
         requirements = _validate_requirements(definition, frozen)
         legal = definition["legal_case"]
         conflict = definition["conflict_case"]
-        conflict_payload = legal | conflict["overrides"]
         expected_error = conflict["expected_error_code"]
+        if not isinstance(expected_error, str) or not expected_error.strip():
+            raise ValueError("conflict_case.expected_error_code must be a nonempty string")
+        conflict_payload = legal | conflict["overrides"]
         deformation = definition["deformation"]
         varied_payload = legal | deformation["overrides"]
         varied_requirements = _deformed_requirements(requirements, deformation["expect_change"])
