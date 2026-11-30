@@ -219,10 +219,10 @@ class Phase3FamilyTests(unittest.TestCase):
                         expected = "unknown=['unregistered']"
                     elif case == "unknown hold":
                         deformation["expect_hold"]["rail.unknown"] = 35.0
-                        expected = "deformation IDs: missing=[], unknown=['rail.unknown']"
+                        expected = "expect_hold IDs: missing=[], unknown=['rail.unknown']"
                     else:
                         deformation["expect_change"]["rail.width"] = 1.0
-                        expected = "duplicate=['rail.width']"
+                        expected = "expect_change IDs: missing=[], unknown=['rail.width']"
                     requirements_path.write_text(json.dumps(document), encoding="utf-8")
                     output = directory / case
                     execution = subprocess.run(
@@ -236,6 +236,97 @@ class Phase3FamilyTests(unittest.TestCase):
                     self.assertEqual(summary["failure"]["error_type"], "ValueError")
                     self.assertIn(expected, summary["failure"]["message"])
                     self.assertFalse((output / "artifacts").exists())
+
+    def test_exp1_rejects_reclassified_groups_and_invalid_deformation_values(self):
+        root = Path(__file__).resolve().parents[2]
+        runner = root / "agent-work/data/PHASE-3/run_exp1.py"
+        frozen = (runner.parent / "requirements-v1.json").read_text(encoding="utf-8")
+        cup, flange = "socket.cup_depth", "socket.flange_od"
+
+        def fresh_socket():
+            document = json.loads(frozen)
+            socket = next(item for item in document["families"]
+                          if item["directory"] == "speaker_pole_mount_socket")
+            return document, socket
+
+        cases = []
+        for delta in (0, 1):
+            document, socket = fresh_socket()
+            deformation = socket["deformation"]
+            deformation["expect_change"] = {flange: delta}
+            del deformation["expect_hold"][flange]
+            deformation["expect_hold"][cup] = 76.0
+            deformation["overrides"]["depth"] = 76.0
+            cases.append((f"reclassified with delta {delta}", json.dumps(document),
+                          "expect_change IDs: missing=['socket.cup_depth'], unknown=['socket.flange_od']"))
+        document, socket = fresh_socket()
+        for group, key in (("expect_change", cup), ("expect_hold", flange)):
+            pair = json.dumps({key: socket["deformation"][group][key]})[1:-1]
+            source = json.dumps(document).replace(pair, f"{pair}, {pair}", 1)
+            cases.append((f"duplicate {group}", source, f"Duplicate JSON key: {key}"))
+        for value in (0, 0.0, True, False, "19", float("inf"), float("nan"), 10**400):
+            document, socket = fresh_socket()
+            socket["deformation"]["expect_change"][cup] = value
+            cases.append(("invalid delta", json.dumps(document),
+                          "socket.cup_depth: expected_delta must be a nonzero finite number"))
+        for value in (True, False, -0.001, "0.001", float("inf"), float("nan")):
+            document, socket = fresh_socket()
+            entry = next(item for item in socket["requirements"] if item["id"] == cup)
+            entry["tolerance"] = value
+            cases.append(("invalid tolerance", json.dumps(document),
+                          "socket.cup_depth: tolerance must be a nonnegative finite number"))
+
+        with TemporaryDirectory(prefix="phase3-exp1-deformation-preflight-") as temporary:
+            directory = Path(temporary)
+            requirements_path = directory / "requirements.json"
+            for index, (case, source, expected) in enumerate(cases):
+                with self.subTest(case=case, index=index):
+                    requirements_path.write_text(source, encoding="utf-8")
+                    output = directory / str(index)
+                    result = subprocess.run(
+                        [sys.executable, str(runner), "--requirements", str(requirements_path),
+                         "--out", str(output)], cwd=root, capture_output=True, text=True, check=False)
+                    self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+                    summary = json.loads((output / "exp1-results.json").read_text(encoding="utf-8"))
+                    self.assertEqual((summary["status"], summary["passed"], summary["results"]),
+                                     ("fail", False, []))
+                    self.assertEqual(summary["stage"], "requirements_validation")
+                    self.assertIn(expected, summary["failure"]["message"])
+                    self.assertFalse((output / "artifacts").exists())
+                    self.assertEqual(list(output.rglob("*.step")), [])
+
+    def test_exp1_evaluates_nonzero_expected_delta_overrides(self):
+        root = Path(__file__).resolve().parents[2]
+        runner = root / "agent-work/data/PHASE-3/run_exp1.py"
+        frozen = (runner.parent / "requirements-v1.json").read_text(encoding="utf-8")
+        target = "socket.cup_depth"
+        with TemporaryDirectory(prefix="phase3-exp1-expected-delta-") as temporary:
+            directory = Path(temporary)
+            requirements_path = directory / "requirements.json"
+            for index, (expected, depth, actual, exit_code) in enumerate((
+                    (19.002, 95, 19, 1), (-19, 95, 19, 1), (-19, 57, -19, 0))):
+                with self.subTest(expected=expected, depth=depth):
+                    document = json.loads(frozen)
+                    socket = next(item for item in document["families"]
+                                  if item["directory"] == "speaker_pole_mount_socket")
+                    socket["deformation"]["expect_change"][target] = expected
+                    socket["deformation"]["overrides"]["depth"] = depth
+                    requirements_path.write_text(json.dumps(document), encoding="utf-8")
+                    output = directory / str(index)
+                    result = subprocess.run(
+                        [sys.executable, str(runner), "--requirements", str(requirements_path),
+                         "--out", str(output)], cwd=root, capture_output=True, text=True, check=False)
+                    self.assertEqual(result.returncode, exit_code, result.stdout + result.stderr)
+                    matrix = json.loads((output / "exp1-results.json").read_text(encoding="utf-8"))
+                    self.assertEqual(matrix["passed"], exit_code == 0)
+                    row = next(item for item in matrix["results"] if item["family"] == socket["directory"])
+                    for track in row["slots"]:
+                        slot = row["deformation"][track]
+                        delta = slot["parameter_deformation"]
+                        self.assertAlmostEqual(delta["target_deltas"][target], actual)
+                        self.assertEqual(delta["expected_target_deltas"][target], expected)
+                        self.assertEqual(delta["changed_targets"][target], exit_code == 0)
+                        self.assertEqual(slot["status"], "pass" if exit_code == 0 else "fail")
 
     def test_exp1_mismatch_and_construction_failure_keep_failed_matrix_slots(self):
         root = Path(__file__).resolve().parents[2]

@@ -31,6 +31,22 @@ BUILDERS = {
 FROZEN_REQUIREMENTS = Path(__file__).with_name("requirements-v1.json")
 
 
+def _unique_json_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"Duplicate JSON key: {key}")
+        result[key] = value
+    return result
+
+
+def _finite_number(value):
+    try:
+        return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
+    except OverflowError:
+        return False
+
+
 def _check_ids(label, supplied, frozen):
     counts = Counter(supplied)
     expected = set(frozen)
@@ -60,11 +76,19 @@ def _validate_denominator(document, frozen):
         frozen_ids = {entry["id"] for entry in canonical["requirements"]}
         _check_ids(f"{family} requirement IDs",
                    [entry["id"] for entry in definition["requirements"]], frozen_ids)
+        for entry in definition["requirements"]:
+            tolerance = entry["tolerance"]
+            if not _finite_number(tolerance) or tolerance < 0:
+                raise ValueError(f"{family} {entry['id']}: tolerance must be a nonnegative finite number")
         deformation = definition["deformation"]
-        changes, holds = deformation["expect_change"], deformation["expect_hold"]
-        if not isinstance(changes, dict) or not isinstance(holds, dict) or not changes:
-            raise ValueError(f"{family}: deformation requires a nonempty expect_change and an expect_hold object")
-        _check_ids(f"{family} deformation IDs", [*changes, *holds], frozen_ids)
+        for group in ("expect_change", "expect_hold"):
+            values = deformation[group]
+            if not isinstance(values, dict):
+                raise ValueError(f"{family}: deformation {group} must be an object")
+            _check_ids(f"{family} deformation {group} IDs", values.keys(), canonical["deformation"][group])
+        for requirement_id, delta in deformation["expect_change"].items():
+            if not _finite_number(delta) or delta == 0:
+                raise ValueError(f"{family} {requirement_id}: expected_delta must be a nonzero finite number")
 
 
 def _requirements(family, entries):
@@ -509,7 +533,8 @@ def main(argv=None):
     output.mkdir(parents=True, exist_ok=False)
     try:
         frozen = json.loads(FROZEN_REQUIREMENTS.read_text(encoding="utf-8"))
-        requirements_doc = json.loads((ROOT / args.requirements).read_text(encoding="utf-8"))
+        requirements_doc = json.loads((ROOT / args.requirements).read_text(encoding="utf-8"),
+                                      object_pairs_hook=_unique_json_object)
         _validate_denominator(requirements_doc, frozen)
     except (OSError, ValueError, KeyError, TypeError) as exc:
         failure = _failure("requirements_validation", exc)
