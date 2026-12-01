@@ -3973,3 +3973,11 @@ commit=待提交
 - GOPR 结论为 `local_contract`，两组各 6/6。轴环等价性目录 15/15、规则拒绝 8/8、B 层 620/620、变形 2/2、偏移定位与跨拓扑各 1/1。RET-001 为 15 行、660/660，两份阶段 2 原报告 SHA-256 一致。旧轨 11 模块 300 通过、1 项既有跳过，RET-005 超大池用例需至少 6 个适用样本，冻结池只有 3 个。handoff 正常构造和规则拒绝通过。
 - 以 `git merge --no-ff codex/phase-3-exp1-and-family-onboarding` 合入本地 `main`，合并提交为 `b3a702af184835cb8d243e90aa5310f8240d6a2f`，树与终验候选一致。合入后复跑 `unittest discover -s tests/cadv2` 与 `unittest discover -s experiments/exp1_legacy`，分别通过 38/38 与 5/5，工作区干净。
 - 阶段 3 标记为 `done`。阶段 4 保持 `planned`，以上述合并提交为代码基线，由统筹 Agent B 起草启动单。ADR-0031 的五族名单和许可边界继续适用。
+
+### RESEARCH-PHASE-4 / Codex 中枢 / 终验、合入与阶段 5 基线 / 2026-12-01
+
+- 本地 `main` 从 `a30087ab48e485adc8a93e7f8f8dbed4a8d287d3` 起验。数据冻结为 `eb81bc821ad1720ffc222e884469fdc43a00335f`，正式执行为 `4011c6fe54fcb1cfa2e50cbd0f6650f250278edc`，终验候选为 `0c44f0eca6569cf4d3a0f8000fc6025377dded6f`。累计 37 个路径在白名单内，冻结数据和阶段 2/3 归档零差异。插座知识包仅增补底圆角的 `locked` 映射。核查无阶段 5 修复逻辑，`git diff --check` 及个人路径扫描通过。
+- 用 `python -m experiments.exp2_validation.score` 对三轮锁定观测独立重评分，六份评分与摘要文件逐字节一致。每轮 80/80 名额有终态（50 pass、25 fail、5 rejected），超时、阻塞、未执行及外部预算均为 0。每轮同分母检出为 A 0/15、A+B 10/15、A+B+C 15/15，增量分别为 66.67 和 33.33 个百分点。正确件 10/10，B/C 零误拒、零意外不可测。规则组 5/5 命中，零构建、零 STEP。跨轮 1,710 项数值最大偏差为 0，轮内原生与 STEP 判定每轮 50/50 一致。原始 433 个文件的路径和 SHA-256 前后一致。 [机器总账](../agent-work/reviews/PHASE-4/gate3-official-ledger-v1.json) · [闸门 3 独立复核](../agent-work/reviews/PHASE-4/gate3-independent-review-pass.md) · [交接报告](../agent-work/reviews/PHASE-4/stage4-handoff-report.md)
+- 固定环境串行回归 11 项均退出 0。旧轨 300 通过、1 项 RET-005 既有跳过，Handoff 通过，RET-001 15 行、660/660 且历史归档哈希一致。轴环等价性目录 15/15、规则拒绝 8/8、B 层 620/620、变形 2/2、偏移与跨拓扑各 1/1。GOPR 为 `local_contract`，两组各 6/6。CAD v2 38/38、实验旧轨 5/5、阶段 4 专项 14/14。实验一 6/6 名额、三族覆盖 8/5/7、12/12 Oracle。尾件双入口名义和变形各 17/17，每图 404 条绑定可达。单独回读实验一和尾件共 16 份 STEP，均为有效单实体。 [回归命令](../agent-work/reviews/PHASE-4/phase4-launch-charter.md#4-四个暂停点与全量回归)
+- 以 `git merge --no-ff 0c44f0eca6569cf4d3a0f8000fc6025377dded6f` 合入本地 `main`，合并提交为 `841860f789d1c18e5e534ffc144611fa8dfa6c94`，合并树和候选一致。合入后串行烟测 CAD v2 38/38、阶段 4 专项 14/14、实验旧轨 5/5。
+- 阶段 4 为 `done`，阶段 5 为 `planned`。统筹 Agent C 以阶段 4 合并提交为代码基线起草独立启动单。本轮提交仅在本地。
