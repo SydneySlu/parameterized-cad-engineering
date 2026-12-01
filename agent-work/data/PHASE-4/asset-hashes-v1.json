@@ -1,0 +1,177 @@
+{
+  "environment_and_source": "Fixed BenchCAD snapshot and local CAD runtime; see calibration report.",
+  "files": [
+    {
+      "access": "contract",
+      "bytes": 34944,
+      "path": "agent-work/data/PHASE-4/candidates-v1.json",
+      "sha256": "d33dc098c83e541b00c10edbda542d903891dc0cd7ca1e751024fa199f991a0a"
+    },
+    {
+      "access": "score_only",
+      "bytes": 15656,
+      "path": "agent-work/data/PHASE-4/evaluator-labels-v1.json",
+      "sha256": "5c084e94a708bdf21432bb197da721ddcb4f2b9fc9b8baeb18b782239de82ad6"
+    },
+    {
+      "access": "contract",
+      "bytes": 1866,
+      "path": "agent-work/data/PHASE-4/measurement-config-v1.json",
+      "sha256": "9b77fa07dfb731866d075b4c2e4c4af63ce905faa646335e6869992e0a16efa1"
+    },
+    {
+      "access": "contract",
+      "bytes": 5741,
+      "path": "agent-work/data/PHASE-4/measurement-contract-v1.md",
+      "sha256": "4c00a8b65a3f4332bde0b35217f4e83fe2bb88f67e9f4ee639e005fa725b3633"
+    },
+    {
+      "access": "contract",
+      "bytes": 166530,
+      "path": "agent-work/data/PHASE-4/requirements-v1.json",
+      "sha256": "f70ee64a4eb19342ba0f539a7f1539a67631dfcaf23a71156a286e70e151ca22"
+    },
+    {
+      "access": "contract",
+      "bytes": 6751,
+      "path": "agent-work/data/PHASE-4/run-manifest-v1.json",
+      "sha256": "a4a6ec9ace40a9efb888a19d31b9799b2ba3aee5d19742052ee70b7ebaf483d7"
+    },
+    {
+      "access": "contract",
+      "bytes": 6767,
+      "path": "agent-work/data/PHASE-4/scoring-contract-v1.md",
+      "sha256": "f8005ef2765f1871ae0a2b0e6c24b9619b7cc72849a5d1b16fb814e015e4caf7"
+    },
+    {
+      "access": "contract",
+      "bytes": 12335,
+      "path": "agent-work/data/PHASE-4/telemetry-schema-v1.json",
+      "sha256": "f3a6cb99927eab6624b799b8c0b9ddf45c6155ee181d8700968d53562bd13bfa"
+    }
+  ],
+  "qualification_probe_sources": [
+    {
+      "path": "work/stage4/freeze-v1/probe.py",
+      "sha256": "7edffd3dfbc3851c91d51328b259e47ba183c8fa9d0d4330cc185208b9124947"
+    },
+    {
+      "path": "work/stage4/freeze-v1/fixtures.py",
+      "sha256": "c4196e6cec61669358761c0b6ed0ab1941ff97b7bad49dab46c286fb893555f3"
+    },
+    {
+      "path": "work/stage4/freeze-v1/freeze.py",
+      "sha256": "36914db3f91381cd52020c27ceea76b19859779d96fd4a567b60d2e8a5c12c8e"
+    }
+  ],
+  "reference_geometry": [
+    {
+      "bytes": 38588,
+      "control_value": 76,
+      "family_id": "speaker_pole_mount_socket",
+      "license": "license_scope_uncertain",
+      "normalized_header_time": "2000-01-01T00:00:00",
+      "path": "work/stage4/freeze-v1/reference/speaker_pole_mount_socket/76.step",
+      "sha256": "dfe5d32283c1e51b5db29f2a52612b0784ee1fdd47477e1b2b80f360a7058837",
+      "source": "work/benchcad-source/benchcad-2-035f467-raw/designs/speaker_pole_mount_socket/part.py",
+      "source_commit": "035f467142888edfd0bd7cd73906f9b155c8f43c",
+      "source_parameters": {
+        "bore_d": 35.0,
+        "bottom_radius": 3.0,
+        "cup_outer_d": 41.0,
+        "depth": 76,
+        "flange_od": 118.0,
+        "flange_t": 2.0,
+        "hole_bcd": 82.6,
+        "hole_d": 6.6
+      },
+      "source_sha256": "c0919f7782632ee0c33e5beb85fa313dc8d71e72d4c75eb3e693a1b337829139"
+    },
+    {
+      "bytes": 38588,
+      "control_value": 95,
+      "family_id": "speaker_pole_mount_socket",
+      "license": "license_scope_uncertain",
+      "normalized_header_time": "2000-01-01T00:00:00",
+      "path": "work/stage4/freeze-v1/reference/speaker_pole_mount_socket/95.step",
+      "sha256": "6f013cdf93e2e2481bd817d3fb7d8da0d4fc5834796074224fe8cd8be925915f",
+      "source": "work/benchcad-source/benchcad-2-035f467-raw/designs/speaker_pole_mount_socket/part.py",
+      "source_commit": "035f467142888edfd0bd7cd73906f9b155c8f43c",
+      "source_parameters": {
+        "bore_d": 35.0,
+        "bottom_radius": 3.0,
+        "cup_outer_d": 41.0,
+        "depth": 95,
+        "flange_od": 118.0,
+        "flange_t": 2.0,
+        "hole_bcd": 82.6,
+        "hole_d": 6.6
+      },
+      "source_sha256": "c0919f7782632ee0c33e5beb85fa313dc8d71e72d4c75eb3e693a1b337829139"
+    },
+    {
+      "bytes": 1027646,
+      "control_value": 10.3,
+      "family_id": "stop_bar_tailpiece",
+      "license": "license_scope_uncertain",
+      "normalized_header_time": "2000-01-01T00:00:00",
+      "path": "work/stage4/freeze-v1/reference/stop_bar_tailpiece/10.3.step",
+      "sha256": "37e14a3858cb64f59972deaa032b59c567ecf625de45a2312de60b7dacfb5d66",
+      "source": "work/benchcad-source/benchcad-2-035f467-raw/designs/stop_bar_tailpiece/part.py",
+      "source_commit": "035f467142888edfd0bd7cd73906f9b155c8f43c",
+      "source_parameters": {
+        "bar_h": 12.75,
+        "bar_w": 18,
+        "crown_r": 300,
+        "hole_d": 5.1,
+        "overall_l": 102,
+        "ramp_len": 9,
+        "slot_w": 8,
+        "string_pitch": 10.3,
+        "stud_span": 82,
+        "tab_t": 7,
+        "web_d": 3
+      },
+      "source_sha256": "6313207f1e670da04822c0de041bd09e1c496a71a247788dbdec3d1373f94651"
+    },
+    {
+      "bytes": 1025201,
+      "control_value": 10.4,
+      "family_id": "stop_bar_tailpiece",
+      "license": "license_scope_uncertain",
+      "normalized_header_time": "2000-01-01T00:00:00",
+      "path": "work/stage4/freeze-v1/reference/stop_bar_tailpiece/10.4.step",
+      "sha256": "4bdb6bfd511ac739c062c456611958788ada6f62a4c98942734b1981230e2814",
+      "source": "work/benchcad-source/benchcad-2-035f467-raw/designs/stop_bar_tailpiece/part.py",
+      "source_commit": "035f467142888edfd0bd7cd73906f9b155c8f43c",
+      "source_parameters": {
+        "bar_h": 12.75,
+        "bar_w": 18,
+        "crown_r": 300,
+        "hole_d": 5.1,
+        "overall_l": 102,
+        "ramp_len": 9,
+        "slot_w": 8,
+        "string_pitch": 10.4,
+        "stud_span": 82,
+        "tab_t": 7,
+        "web_d": 3
+      },
+      "source_sha256": "6313207f1e670da04822c0de041bd09e1c496a71a247788dbdec3d1373f94651"
+    }
+  ],
+  "review_evidence": [
+    {
+      "bytes": 266827,
+      "path": "agent-work/reviews/PHASE-4/prevalidation-v1.json",
+      "sha256": "48b051e47056d317429889b8cee08da688204d8d90826b2ca397996613723c61"
+    },
+    {
+      "bytes": 5700,
+      "path": "agent-work/reviews/PHASE-4/tolerance-calibration.md",
+      "sha256": "654d5e8457828152c0d51e5cd22f119ac1a9caf60a5a09e8574a1b2585252abb"
+    }
+  ],
+  "self_hash_binding": "signed_git_commit",
+  "version": "phase4.asset-hashes.v1"
+}

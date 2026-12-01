@@ -1,0 +1,310 @@
+{
+  "anchor": "9e3d9970b458a893031ffaccd3a073ce5f704b64",
+  "auto_retry": 0,
+  "external_http_budget": 0,
+  "items": [
+    {
+      "conditions": [
+        "A",
+        "AB",
+        "ABC"
+      ],
+      "family_id": "set_screw_shaft_collar",
+      "sample_id": "0300c4e0-1256-4667-a256-7359675f95dc",
+      "timeout_seconds": 5
+    },
+    {
+      "conditions": [
+        "A",
+        "AB",
+        "ABC"
+      ],
+      "family_id": "slotted_din_rail_th35_7_5",
+      "sample_id": "0867f638-ef12-4a71-bd0e-f365120cc6a4",
+      "timeout_seconds": 5
+    },
+    {
+      "conditions": [
+        "RULE"
+      ],
+      "family_id": "slotted_din_rail_th35_7_5",
+      "sample_id": "1217ae3d-5135-46ef-b060-a12c2210ce21",
+      "timeout_seconds": 5
+    },
+    {
+      "conditions": [
+        "A",
+        "AB",
+        "ABC"
+      ],
+      "family_id": "slotted_din_rail_th35_7_5",
+      "sample_id": "1ff340a3-c19a-4f9f-a6e3-5b64ab0ea61b",
+      "timeout_seconds": 5
+    },
+    {
+      "conditions": [
+        "A",
+        "AB",
+        "ABC"
+      ],
+      "family_id": "stop_bar_tailpiece",
+      "sample_id": "2c6a6e31-04ad-413e-a425-23a7c4db4039",
+      "timeout_seconds": 40
+    },
+    {
+      "conditions": [
+        "A",
+        "AB",
+        "ABC"
+      ],
+      "family_id": "stop_bar_tailpiece",
+      "sample_id": "41475bdb-5eea-4f73-88ec-8933fcca4378",
+      "timeout_seconds": 40
+    },
+    {
+      "conditions": [
+        "RULE"
+      ],
+      "family_id": "set_screw_shaft_collar",
+      "sample_id": "4cd109b2-df0e-4cd7-abbc-6d6559461ee9",
+      "timeout_seconds": 5
+    },
+    {
+      "conditions": [
+        "A",
+        "AB",
+        "ABC"
+      ],
+      "family_id": "slotted_din_rail_th35_7_5",
+      "sample_id": "569a3920-7902-48ca-a9db-95385bba0af9",
+      "timeout_seconds": 5
+    },
+    {
+      "conditions": [
+        "A",
+        "AB",
+        "ABC"
+      ],
+      "family_id": "set_screw_shaft_collar",
+      "sample_id": "5b1c8922-9e72-4942-ac36-0941f3f520cd",
+      "timeout_seconds": 5
+    },
+    {
+      "conditions": [
+        "A",
+        "AB",
+        "ABC"
+      ],
+      "family_id": "clevis_fork_head",
+      "sample_id": "5fe80036-ebba-4231-bf3c-dd54833ffb1b",
+      "timeout_seconds": 5
+    },
+    {
+      "conditions": [
+        "A",
+        "AB",
+        "ABC"
+      ],
+      "family_id": "clevis_fork_head",
+      "sample_id": "615935b0-6c3f-4e3a-be3d-1fc3f45d536d",
+      "timeout_seconds": 5
+    },
+    {
+      "conditions": [
+        "A",
+        "AB",
+        "ABC"
+      ],
+      "family_id": "set_screw_shaft_collar",
+      "sample_id": "7bc1192a-c3dc-45a7-a275-2a6cb3f53735",
+      "timeout_seconds": 5
+    },
+    {
+      "conditions": [
+        "A",
+        "AB",
+        "ABC"
+      ],
+      "family_id": "stop_bar_tailpiece",
+      "sample_id": "7d10f3eb-92ea-4fb2-8916-824cc827f9a1",
+      "timeout_seconds": 40
+    },
+    {
+      "conditions": [
+        "A",
+        "AB",
+        "ABC"
+      ],
+      "family_id": "set_screw_shaft_collar",
+      "sample_id": "81818691-bd40-4653-b4a0-77451cd337c2",
+      "timeout_seconds": 5
+    },
+    {
+      "conditions": [
+        "A",
+        "AB",
+        "ABC"
+      ],
+      "family_id": "clevis_fork_head",
+      "sample_id": "878d4f80-f193-4648-9dc6-b740157caf51",
+      "timeout_seconds": 5
+    },
+    {
+      "conditions": [
+        "A",
+        "AB",
+        "ABC"
+      ],
+      "family_id": "speaker_pole_mount_socket",
+      "sample_id": "8e43fa9c-e2a9-43dd-a73b-ddb4e5d4f541",
+      "timeout_seconds": 5
+    },
+    {
+      "conditions": [
+        "A",
+        "AB",
+        "ABC"
+      ],
+      "family_id": "speaker_pole_mount_socket",
+      "sample_id": "92ef4ed0-4956-4cb0-bf7a-eeaab369ba61",
+      "timeout_seconds": 5
+    },
+    {
+      "conditions": [
+        "A",
+        "AB",
+        "ABC"
+      ],
+      "family_id": "slotted_din_rail_th35_7_5",
+      "sample_id": "9463c632-1c66-41af-8e33-6f0be70cdbb9",
+      "timeout_seconds": 5
+    },
+    {
+      "conditions": [
+        "RULE"
+      ],
+      "family_id": "clevis_fork_head",
+      "sample_id": "9ec73e9d-489f-4e5d-bb93-3abcce0d7d76",
+      "timeout_seconds": 5
+    },
+    {
+      "conditions": [
+        "A",
+        "AB",
+        "ABC"
+      ],
+      "family_id": "clevis_fork_head",
+      "sample_id": "9f208139-2ea0-45a5-a91d-a208efc2292e",
+      "timeout_seconds": 5
+    },
+    {
+      "conditions": [
+        "A",
+        "AB",
+        "ABC"
+      ],
+      "family_id": "speaker_pole_mount_socket",
+      "sample_id": "a2274967-4239-4d89-b78f-284118883e41",
+      "timeout_seconds": 5
+    },
+    {
+      "conditions": [
+        "A",
+        "AB",
+        "ABC"
+      ],
+      "family_id": "stop_bar_tailpiece",
+      "sample_id": "ac7a3516-9222-4fc7-9975-9e229cb85aeb",
+      "timeout_seconds": 40
+    },
+    {
+      "conditions": [
+        "A",
+        "AB",
+        "ABC"
+      ],
+      "family_id": "speaker_pole_mount_socket",
+      "sample_id": "b29da5bd-8a43-4bdb-9682-9de18792a4bf",
+      "timeout_seconds": 5
+    },
+    {
+      "conditions": [
+        "A",
+        "AB",
+        "ABC"
+      ],
+      "family_id": "clevis_fork_head",
+      "sample_id": "d9f5ebfe-9e9a-4664-8b97-638346f17606",
+      "timeout_seconds": 5
+    },
+    {
+      "conditions": [
+        "RULE"
+      ],
+      "family_id": "stop_bar_tailpiece",
+      "sample_id": "e5e12252-abfd-4199-abe9-333dee051f0a",
+      "timeout_seconds": 40
+    },
+    {
+      "conditions": [
+        "A",
+        "AB",
+        "ABC"
+      ],
+      "family_id": "set_screw_shaft_collar",
+      "sample_id": "eacf77f8-5b51-42ae-94c2-7225fb2918d9",
+      "timeout_seconds": 5
+    },
+    {
+      "conditions": [
+        "A",
+        "AB",
+        "ABC"
+      ],
+      "family_id": "stop_bar_tailpiece",
+      "sample_id": "f5dfc2dd-a044-4bf6-a79b-ea32d519ace3",
+      "timeout_seconds": 40
+    },
+    {
+      "conditions": [
+        "RULE"
+      ],
+      "family_id": "speaker_pole_mount_socket",
+      "sample_id": "f5f99a82-cce9-4f2a-bdce-384b0de068a8",
+      "timeout_seconds": 5
+    },
+    {
+      "conditions": [
+        "A",
+        "AB",
+        "ABC"
+      ],
+      "family_id": "speaker_pole_mount_socket",
+      "sample_id": "fc93c4a8-a5b5-425d-b102-eed3fdf63f15",
+      "timeout_seconds": 5
+    },
+    {
+      "conditions": [
+        "A",
+        "AB",
+        "ABC"
+      ],
+      "family_id": "slotted_din_rail_th35_7_5",
+      "sample_id": "fd87e011-d643-4361-9ee2-aac515943471",
+      "timeout_seconds": 5
+    }
+  ],
+  "rounds": 3,
+  "runtime_inputs": {
+    "candidate": [
+      "run-manifest-v1.json",
+      "candidates-v1.json"
+    ],
+    "check": [
+      "requirements-v1.json",
+      "measurement-config-v1.json"
+    ]
+  },
+  "step_license": "license_scope_uncertain",
+  "version": "phase4.run-manifest.v1"
+}

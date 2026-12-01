@@ -1,0 +1,4910 @@
+{
+  "samples": [
+    {
+      "deformation": {
+        "expect_delta": {
+          "bore": 6,
+          "outer": 5,
+          "screw_length": -2
+        },
+        "held": [
+          "hole_count",
+          "primary_angle",
+          "primary_breakout",
+          "primary_center",
+          "primary_major_d",
+          "primary_minor_d",
+          "width"
+        ],
+        "id": "e58b68af-50ac-4fe9-ae60-810bb53b4abf",
+        "introduced": [],
+        "linked": [
+          "outer",
+          "screw_length"
+        ],
+        "primary": "bore",
+        "retired": []
+      },
+      "family_id": "set_screw_shaft_collar",
+      "id": "0300c4e0-1256-4667-a256-7359675f95dc",
+      "license": "license_scope_uncertain",
+      "reference_by_state": {},
+      "states": {
+        "nominal": {
+          "bore": {
+            "check": "axial-cylinders",
+            "domain": "geometry",
+            "expected": 24,
+            "source": "src/schema/set_screw_shaft_collar.py",
+            "tolerance": 1e-05,
+            "unit": "mm"
+          },
+          "hole_count": {
+            "check": "radial-axis-count",
+            "domain": "geometry",
+            "expected": 1,
+            "source": "agent-work/typed-cad-ir/IR-001-v0/mapping.md",
+            "tolerance": 0,
+            "unit": "1"
+          },
+          "outer": {
+            "check": "axial-cylinders",
+            "domain": "geometry",
+            "expected": 40,
+            "source": "src/schema/set_screw_shaft_collar.py",
+            "tolerance": 1e-05,
+            "unit": "mm"
+          },
+          "primary_angle": {
+            "check": "radial-axis-angle",
+            "domain": "geometry",
+            "expected": 0,
+            "source": "agent-work/typed-cad-ir/IR-001-v0/mapping.md",
+            "tolerance": 1e-05,
+            "unit": "deg"
+          },
+          "primary_breakout": {
+            "check": "radial-segment-void",
+            "domain": "geometry",
+            "expected": true,
+            "source": "agent-work/typed-cad-ir/IR-001-v0/mapping.md",
+            "tolerance": 0,
+            "unit": "1"
+          },
+          "primary_center": {
+            "check": "radial-axis-height",
+            "domain": "geometry",
+            "expected": 8.0,
+            "source": "agent-work/typed-cad-ir/IR-001-v0/mapping.md",
+            "tolerance": 1e-05,
+            "unit": "mm"
+          },
+          "primary_major_d": {
+            "check": "ring-major-diameter",
+            "domain": "geometry",
+            "expected": 8,
+            "source": "agent-work/typed-cad-ir/IR-001-v0/mapping.md",
+            "tolerance": 1e-05,
+            "unit": "mm"
+          },
+          "primary_minor_d": {
+            "check": "ring-minor-diameter",
+            "domain": "geometry",
+            "expected": 6.64675,
+            "source": "agent-work/typed-cad-ir/IR-001-v0/mapping.md",
+            "tolerance": 1e-05,
+            "unit": "mm"
+          },
+          "screw_length": {
+            "check": "catalog-parameter",
+            "domain": "catalog",
+            "expected": 12,
+            "source": "src/schema/set_screw_shaft_collar.py",
+            "tolerance": 0,
+            "unit": "mm"
+          },
+          "width": {
+            "check": "bbox-z-range",
+            "domain": "geometry",
+            "expected": 16,
+            "source": "src/schema/set_screw_shaft_collar.py",
+            "tolerance": 1e-05,
+            "unit": "mm"
+          }
+        },
+        "variation": {
+          "bore": {
+            "check": "axial-cylinders",
+            "domain": "geometry",
+            "expected": 30,
+            "source": "src/schema/set_screw_shaft_collar.py",
+            "tolerance": 1e-05,
+            "unit": "mm"
+          },
+          "hole_count": {
+            "check": "radial-axis-count",
+            "domain": "geometry",
+            "expected": 1,
+            "source": "agent-work/typed-cad-ir/IR-001-v0/mapping.md",
+            "tolerance": 0,
+            "unit": "1"
+          },
+          "outer": {
+            "check": "axial-cylinders",
+            "domain": "geometry",
+            "expected": 45,
+            "source": "src/schema/set_screw_shaft_collar.py",
+            "tolerance": 1e-05,
+            "unit": "mm"
+          },
+          "primary_angle": {
+            "check": "radial-axis-angle",
+            "domain": "geometry",
+            "expected": 0,
+            "source": "agent-work/typed-cad-ir/IR-001-v0/mapping.md",
+            "tolerance": 1e-05,
+            "unit": "deg"
+          },
+          "primary_breakout": {
+            "check": "radial-segment-void",
+            "domain": "geometry",
+            "expected": true,
+            "source": "agent-work/typed-cad-ir/IR-001-v0/mapping.md",
+            "tolerance": 0,
+            "unit": "1"
+          },
+          "primary_center": {
+            "check": "radial-axis-height",
+            "domain": "geometry",
+            "expected": 8.0,
+            "source": "agent-work/typed-cad-ir/IR-001-v0/mapping.md",
+            "tolerance": 1e-05,
+            "unit": "mm"
+          },
+          "primary_major_d": {
+            "check": "ring-major-diameter",
+            "domain": "geometry",
+            "expected": 8,
+            "source": "agent-work/typed-cad-ir/IR-001-v0/mapping.md",
+            "tolerance": 1e-05,
+            "unit": "mm"
+          },
+          "primary_minor_d": {
+            "check": "ring-minor-diameter",
+            "domain": "geometry",
+            "expected": 6.64675,
+            "source": "agent-work/typed-cad-ir/IR-001-v0/mapping.md",
+            "tolerance": 1e-05,
+            "unit": "mm"
+          },
+          "screw_length": {
+            "check": "catalog-parameter",
+            "domain": "catalog",
+            "expected": 10,
+            "source": "src/schema/set_screw_shaft_collar.py",
+            "tolerance": 0,
+            "unit": "mm"
+          },
+          "width": {
+            "check": "bbox-z-range",
+            "domain": "geometry",
+            "expected": 16,
+            "source": "src/schema/set_screw_shaft_collar.py",
+            "tolerance": 1e-05,
+            "unit": "mm"
+          }
+        }
+      }
+    },
+    {
+      "deformation": {
+        "expect_delta": {
+          "rail.length": 50,
+          "rail.slot_count": 2
+        },
+        "held": [
+          "rail.height",
+          "rail.slot_length",
+          "rail.slot_pitch",
+          "rail.slot_width",
+          "rail.thickness",
+          "rail.width"
+        ],
+        "id": "7a74f849-f879-43b8-9b12-c84691de0d8f",
+        "introduced": [],
+        "linked": [
+          "rail.slot_count"
+        ],
+        "primary": "rail.length",
+        "retired": []
+      },
+      "family_id": "slotted_din_rail_th35_7_5",
+      "id": "0867f638-ef12-4a71-bd0e-f365120cc6a4",
+      "license": "license_scope_uncertain",
+      "reference_by_state": {},
+      "states": {
+        "nominal": {
+          "rail.height": {
+            "check": "bbox-profile-height",
+            "domain": "geometry",
+            "expected": 7.5,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "rail.length": {
+            "check": "bbox-long-axis",
+            "domain": "geometry",
+            "expected": 50,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "rail.slot_count": {
+            "check": "through-slot-count",
+            "domain": "geometry",
+            "expected": 2,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.0,
+            "unit": "1"
+          },
+          "rail.slot_length": {
+            "check": "slot-profile-length",
+            "domain": "geometry",
+            "expected": 18.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "rail.slot_pitch": {
+            "check": "slot-center-spacing",
+            "domain": "geometry",
+            "expected": 25.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "rail.slot_width": {
+            "check": "slot-profile-width",
+            "domain": "geometry",
+            "expected": 6.3,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "rail.thickness": {
+            "check": "sheet-wall-distance",
+            "domain": "geometry",
+            "expected": 1.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "rail.width": {
+            "check": "bbox-profile-width",
+            "domain": "geometry",
+            "expected": 35.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          }
+        },
+        "variation": {
+          "rail.height": {
+            "check": "bbox-profile-height",
+            "domain": "geometry",
+            "expected": 7.5,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "rail.length": {
+            "check": "bbox-long-axis",
+            "domain": "geometry",
+            "expected": 100,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "rail.slot_count": {
+            "check": "through-slot-count",
+            "domain": "geometry",
+            "expected": 4,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.0,
+            "unit": "1"
+          },
+          "rail.slot_length": {
+            "check": "slot-profile-length",
+            "domain": "geometry",
+            "expected": 18.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "rail.slot_pitch": {
+            "check": "slot-center-spacing",
+            "domain": "geometry",
+            "expected": 25.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "rail.slot_width": {
+            "check": "slot-profile-width",
+            "domain": "geometry",
+            "expected": 6.3,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "rail.thickness": {
+            "check": "sheet-wall-distance",
+            "domain": "geometry",
+            "expected": 1.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "rail.width": {
+            "check": "bbox-profile-width",
+            "domain": "geometry",
+            "expected": 35.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          }
+        }
+      }
+    },
+    {
+      "deformation": {
+        "expect_delta": {
+          "rail.length": -50,
+          "rail.slot_count": -2
+        },
+        "held": [
+          "rail.height",
+          "rail.slot_length",
+          "rail.slot_pitch",
+          "rail.slot_width",
+          "rail.thickness",
+          "rail.width"
+        ],
+        "id": "f50b5885-e23a-4111-8ee3-8fad0e78bb88",
+        "introduced": [],
+        "linked": [
+          "rail.slot_count"
+        ],
+        "primary": "rail.length",
+        "retired": []
+      },
+      "family_id": "slotted_din_rail_th35_7_5",
+      "id": "1ff340a3-c19a-4f9f-a6e3-5b64ab0ea61b",
+      "license": "license_scope_uncertain",
+      "reference_by_state": {},
+      "states": {
+        "nominal": {
+          "rail.height": {
+            "check": "bbox-profile-height",
+            "domain": "geometry",
+            "expected": 7.5,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "rail.length": {
+            "check": "bbox-long-axis",
+            "domain": "geometry",
+            "expected": 100,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "rail.slot_count": {
+            "check": "through-slot-count",
+            "domain": "geometry",
+            "expected": 4,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.0,
+            "unit": "1"
+          },
+          "rail.slot_length": {
+            "check": "slot-profile-length",
+            "domain": "geometry",
+            "expected": 18.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "rail.slot_pitch": {
+            "check": "slot-center-spacing",
+            "domain": "geometry",
+            "expected": 25.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "rail.slot_width": {
+            "check": "slot-profile-width",
+            "domain": "geometry",
+            "expected": 6.3,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "rail.thickness": {
+            "check": "sheet-wall-distance",
+            "domain": "geometry",
+            "expected": 1.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "rail.width": {
+            "check": "bbox-profile-width",
+            "domain": "geometry",
+            "expected": 35.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          }
+        },
+        "variation": {
+          "rail.height": {
+            "check": "bbox-profile-height",
+            "domain": "geometry",
+            "expected": 7.5,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "rail.length": {
+            "check": "bbox-long-axis",
+            "domain": "geometry",
+            "expected": 50,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "rail.slot_count": {
+            "check": "through-slot-count",
+            "domain": "geometry",
+            "expected": 2,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.0,
+            "unit": "1"
+          },
+          "rail.slot_length": {
+            "check": "slot-profile-length",
+            "domain": "geometry",
+            "expected": 18.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "rail.slot_pitch": {
+            "check": "slot-center-spacing",
+            "domain": "geometry",
+            "expected": 25.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "rail.slot_width": {
+            "check": "slot-profile-width",
+            "domain": "geometry",
+            "expected": 6.3,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "rail.thickness": {
+            "check": "sheet-wall-distance",
+            "domain": "geometry",
+            "expected": 1.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "rail.width": {
+            "check": "bbox-profile-width",
+            "domain": "geometry",
+            "expected": 35.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          }
+        }
+      }
+    },
+    {
+      "deformation": {
+        "expect_delta": {
+          "stop_bar.string_pitch": 0.09999999999999964
+        },
+        "held": [
+          "stop_bar.crest_height",
+          "stop_bar.crown_height",
+          "stop_bar.entry_depth",
+          "stop_bar.entry_diameter",
+          "stop_bar.overall_length",
+          "stop_bar.ramp_height",
+          "stop_bar.section_contours",
+          "stop_bar.section_width",
+          "stop_bar.shoulder_height",
+          "stop_bar.slot_width",
+          "stop_bar.slots_through",
+          "stop_bar.string_axis_elevation",
+          "stop_bar.string_count",
+          "stop_bar.strings_through",
+          "stop_bar.stud_span",
+          "stop_bar.web_diameter"
+        ],
+        "id": "4b67c5d2-f5f2-4d52-98a5-86e322ebcbcb",
+        "introduced": [],
+        "linked": [],
+        "primary": "stop_bar.string_pitch",
+        "retired": []
+      },
+      "family_id": "stop_bar_tailpiece",
+      "id": "2c6a6e31-04ad-413e-a425-23a7c4db4039",
+      "license": "license_scope_uncertain",
+      "reference_by_state": {
+        "nominal": "work/stage4/freeze-v1/reference/stop_bar_tailpiece/10.3.step",
+        "variation": "work/stage4/freeze-v1/reference/stop_bar_tailpiece/10.4.step"
+      },
+      "states": {
+        "nominal": {
+          "stop_bar.crest_height": {
+            "check": "crest-height",
+            "domain": "geometry",
+            "expected": 12.75,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "stop_bar.crown_height": {
+            "check": "crown-height",
+            "domain": "geometry",
+            "expected": 12.20065937331,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.002,
+            "unit": "mm"
+          },
+          "stop_bar.entry_depth": {
+            "check": "entry-depth",
+            "domain": "geometry",
+            "expected": 4.5,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "stop_bar.entry_diameter": {
+            "check": "entry-diameter",
+            "domain": "geometry",
+            "expected": 5.1,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "stop_bar.overall_length": {
+            "check": "overall-length",
+            "domain": "geometry",
+            "expected": 102,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "stop_bar.ramp_height": {
+            "check": "ramp-height",
+            "domain": "geometry",
+            "expected": 9.220237620756,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.002,
+            "unit": "mm"
+          },
+          "stop_bar.section_contours": {
+            "check": "section-contours",
+            "domain": "geometry",
+            "expected": true,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0,
+            "unit": "1"
+          },
+          "stop_bar.section_width": {
+            "check": "section-width",
+            "domain": "geometry",
+            "expected": 18,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "stop_bar.shoulder_height": {
+            "check": "shoulder-height",
+            "domain": "geometry",
+            "expected": 7.043295881563,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.002,
+            "unit": "mm"
+          },
+          "stop_bar.slot_width": {
+            "check": "slot-width",
+            "domain": "geometry",
+            "expected": 8,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "stop_bar.slots_through": {
+            "check": "slots-through",
+            "domain": "geometry",
+            "expected": true,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0,
+            "unit": "1"
+          },
+          "stop_bar.string_axis_elevation": {
+            "check": "string-axis-elevation",
+            "domain": "geometry",
+            "expected": true,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0,
+            "unit": "1"
+          },
+          "stop_bar.string_count": {
+            "check": "string-count",
+            "domain": "geometry",
+            "expected": 6,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0,
+            "unit": "1"
+          },
+          "stop_bar.string_pitch": {
+            "check": "string-pitch",
+            "domain": "geometry",
+            "expected": 10.3,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "stop_bar.strings_through": {
+            "check": "strings-through",
+            "domain": "geometry",
+            "expected": true,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0,
+            "unit": "1"
+          },
+          "stop_bar.stud_span": {
+            "check": "stud-span",
+            "domain": "geometry",
+            "expected": 82,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "stop_bar.web_diameter": {
+            "check": "web-diameter",
+            "domain": "geometry",
+            "expected": 3,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          }
+        },
+        "variation": {
+          "stop_bar.crest_height": {
+            "check": "crest-height",
+            "domain": "geometry",
+            "expected": 12.75,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "stop_bar.crown_height": {
+            "check": "crown-height",
+            "domain": "geometry",
+            "expected": 12.20065937331,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.002,
+            "unit": "mm"
+          },
+          "stop_bar.entry_depth": {
+            "check": "entry-depth",
+            "domain": "geometry",
+            "expected": 4.5,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "stop_bar.entry_diameter": {
+            "check": "entry-diameter",
+            "domain": "geometry",
+            "expected": 5.1,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "stop_bar.overall_length": {
+            "check": "overall-length",
+            "domain": "geometry",
+            "expected": 102,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "stop_bar.ramp_height": {
+            "check": "ramp-height",
+            "domain": "geometry",
+            "expected": 9.220237620756,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.002,
+            "unit": "mm"
+          },
+          "stop_bar.section_contours": {
+            "check": "section-contours",
+            "domain": "geometry",
+            "expected": true,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0,
+            "unit": "1"
+          },
+          "stop_bar.section_width": {
+            "check": "section-width",
+            "domain": "geometry",
+            "expected": 18,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "stop_bar.shoulder_height": {
+            "check": "shoulder-height",
+            "domain": "geometry",
+            "expected": 7.043295881563,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.002,
+            "unit": "mm"
+          },
+          "stop_bar.slot_width": {
+            "check": "slot-width",
+            "domain": "geometry",
+            "expected": 8,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "stop_bar.slots_through": {
+            "check": "slots-through",
+            "domain": "geometry",
+            "expected": true,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0,
+            "unit": "1"
+          },
+          "stop_bar.string_axis_elevation": {
+            "check": "string-axis-elevation",
+            "domain": "geometry",
+            "expected": true,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0,
+            "unit": "1"
+          },
+          "stop_bar.string_count": {
+            "check": "string-count",
+            "domain": "geometry",
+            "expected": 6,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0,
+            "unit": "1"
+          },
+          "stop_bar.string_pitch": {
+            "check": "string-pitch",
+            "domain": "geometry",
+            "expected": 10.4,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "stop_bar.strings_through": {
+            "check": "strings-through",
+            "domain": "geometry",
+            "expected": true,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0,
+            "unit": "1"
+          },
+          "stop_bar.stud_span": {
+            "check": "stud-span",
+            "domain": "geometry",
+            "expected": 82,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "stop_bar.web_diameter": {
+            "check": "web-diameter",
+            "domain": "geometry",
+            "expected": 3,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          }
+        }
+      }
+    },
+    {
+      "deformation": {
+        "expect_delta": {
+          "stop_bar.string_pitch": 0.09999999999999964
+        },
+        "held": [
+          "stop_bar.crest_height",
+          "stop_bar.crown_height",
+          "stop_bar.entry_depth",
+          "stop_bar.entry_diameter",
+          "stop_bar.overall_length",
+          "stop_bar.ramp_height",
+          "stop_bar.section_contours",
+          "stop_bar.section_width",
+          "stop_bar.shoulder_height",
+          "stop_bar.slot_width",
+          "stop_bar.slots_through",
+          "stop_bar.string_axis_elevation",
+          "stop_bar.string_count",
+          "stop_bar.strings_through",
+          "stop_bar.stud_span",
+          "stop_bar.web_diameter"
+        ],
+        "id": "3379db3f-bd83-4a33-848b-fb11a3bd2861",
+        "introduced": [],
+        "linked": [],
+        "primary": "stop_bar.string_pitch",
+        "retired": []
+      },
+      "family_id": "stop_bar_tailpiece",
+      "id": "41475bdb-5eea-4f73-88ec-8933fcca4378",
+      "license": "license_scope_uncertain",
+      "reference_by_state": {
+        "nominal": "work/stage4/freeze-v1/reference/stop_bar_tailpiece/10.3.step",
+        "variation": "work/stage4/freeze-v1/reference/stop_bar_tailpiece/10.4.step"
+      },
+      "states": {
+        "nominal": {
+          "stop_bar.crest_height": {
+            "check": "crest-height",
+            "domain": "geometry",
+            "expected": 12.75,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "stop_bar.crown_height": {
+            "check": "crown-height",
+            "domain": "geometry",
+            "expected": 12.20065937331,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.002,
+            "unit": "mm"
+          },
+          "stop_bar.entry_depth": {
+            "check": "entry-depth",
+            "domain": "geometry",
+            "expected": 4.5,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "stop_bar.entry_diameter": {
+            "check": "entry-diameter",
+            "domain": "geometry",
+            "expected": 5.1,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "stop_bar.overall_length": {
+            "check": "overall-length",
+            "domain": "geometry",
+            "expected": 102,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "stop_bar.ramp_height": {
+            "check": "ramp-height",
+            "domain": "geometry",
+            "expected": 9.220237620756,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.002,
+            "unit": "mm"
+          },
+          "stop_bar.section_contours": {
+            "check": "section-contours",
+            "domain": "geometry",
+            "expected": true,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0,
+            "unit": "1"
+          },
+          "stop_bar.section_width": {
+            "check": "section-width",
+            "domain": "geometry",
+            "expected": 18,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "stop_bar.shoulder_height": {
+            "check": "shoulder-height",
+            "domain": "geometry",
+            "expected": 7.043295881563,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.002,
+            "unit": "mm"
+          },
+          "stop_bar.slot_width": {
+            "check": "slot-width",
+            "domain": "geometry",
+            "expected": 8,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "stop_bar.slots_through": {
+            "check": "slots-through",
+            "domain": "geometry",
+            "expected": true,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0,
+            "unit": "1"
+          },
+          "stop_bar.string_axis_elevation": {
+            "check": "string-axis-elevation",
+            "domain": "geometry",
+            "expected": true,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0,
+            "unit": "1"
+          },
+          "stop_bar.string_count": {
+            "check": "string-count",
+            "domain": "geometry",
+            "expected": 6,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0,
+            "unit": "1"
+          },
+          "stop_bar.string_pitch": {
+            "check": "string-pitch",
+            "domain": "geometry",
+            "expected": 10.3,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "stop_bar.strings_through": {
+            "check": "strings-through",
+            "domain": "geometry",
+            "expected": true,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0,
+            "unit": "1"
+          },
+          "stop_bar.stud_span": {
+            "check": "stud-span",
+            "domain": "geometry",
+            "expected": 82,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "stop_bar.web_diameter": {
+            "check": "web-diameter",
+            "domain": "geometry",
+            "expected": 3,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          }
+        },
+        "variation": {
+          "stop_bar.crest_height": {
+            "check": "crest-height",
+            "domain": "geometry",
+            "expected": 12.75,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "stop_bar.crown_height": {
+            "check": "crown-height",
+            "domain": "geometry",
+            "expected": 12.20065937331,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.002,
+            "unit": "mm"
+          },
+          "stop_bar.entry_depth": {
+            "check": "entry-depth",
+            "domain": "geometry",
+            "expected": 4.5,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "stop_bar.entry_diameter": {
+            "check": "entry-diameter",
+            "domain": "geometry",
+            "expected": 5.1,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "stop_bar.overall_length": {
+            "check": "overall-length",
+            "domain": "geometry",
+            "expected": 102,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "stop_bar.ramp_height": {
+            "check": "ramp-height",
+            "domain": "geometry",
+            "expected": 9.220237620756,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.002,
+            "unit": "mm"
+          },
+          "stop_bar.section_contours": {
+            "check": "section-contours",
+            "domain": "geometry",
+            "expected": true,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0,
+            "unit": "1"
+          },
+          "stop_bar.section_width": {
+            "check": "section-width",
+            "domain": "geometry",
+            "expected": 18,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "stop_bar.shoulder_height": {
+            "check": "shoulder-height",
+            "domain": "geometry",
+            "expected": 7.043295881563,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.002,
+            "unit": "mm"
+          },
+          "stop_bar.slot_width": {
+            "check": "slot-width",
+            "domain": "geometry",
+            "expected": 8,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "stop_bar.slots_through": {
+            "check": "slots-through",
+            "domain": "geometry",
+            "expected": true,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0,
+            "unit": "1"
+          },
+          "stop_bar.string_axis_elevation": {
+            "check": "string-axis-elevation",
+            "domain": "geometry",
+            "expected": true,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0,
+            "unit": "1"
+          },
+          "stop_bar.string_count": {
+            "check": "string-count",
+            "domain": "geometry",
+            "expected": 6,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0,
+            "unit": "1"
+          },
+          "stop_bar.string_pitch": {
+            "check": "string-pitch",
+            "domain": "geometry",
+            "expected": 10.4,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "stop_bar.strings_through": {
+            "check": "strings-through",
+            "domain": "geometry",
+            "expected": true,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0,
+            "unit": "1"
+          },
+          "stop_bar.stud_span": {
+            "check": "stud-span",
+            "domain": "geometry",
+            "expected": 82,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "stop_bar.web_diameter": {
+            "check": "web-diameter",
+            "domain": "geometry",
+            "expected": 3,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          }
+        }
+      }
+    },
+    {
+      "deformation": {
+        "expect_delta": {
+          "rail.length": -50,
+          "rail.slot_count": -2
+        },
+        "held": [
+          "rail.height",
+          "rail.slot_length",
+          "rail.slot_pitch",
+          "rail.slot_width",
+          "rail.thickness",
+          "rail.width"
+        ],
+        "id": "0c9ad635-79ef-4f06-a63d-d97c582d1387",
+        "introduced": [],
+        "linked": [
+          "rail.slot_count"
+        ],
+        "primary": "rail.length",
+        "retired": []
+      },
+      "family_id": "slotted_din_rail_th35_7_5",
+      "id": "569a3920-7902-48ca-a9db-95385bba0af9",
+      "license": "license_scope_uncertain",
+      "reference_by_state": {},
+      "states": {
+        "nominal": {
+          "rail.height": {
+            "check": "bbox-profile-height",
+            "domain": "geometry",
+            "expected": 7.5,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "rail.length": {
+            "check": "bbox-long-axis",
+            "domain": "geometry",
+            "expected": 100,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "rail.slot_count": {
+            "check": "through-slot-count",
+            "domain": "geometry",
+            "expected": 4,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.0,
+            "unit": "1"
+          },
+          "rail.slot_length": {
+            "check": "slot-profile-length",
+            "domain": "geometry",
+            "expected": 18.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "rail.slot_pitch": {
+            "check": "slot-center-spacing",
+            "domain": "geometry",
+            "expected": 25.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "rail.slot_width": {
+            "check": "slot-profile-width",
+            "domain": "geometry",
+            "expected": 6.3,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "rail.thickness": {
+            "check": "sheet-wall-distance",
+            "domain": "geometry",
+            "expected": 1.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "rail.width": {
+            "check": "bbox-profile-width",
+            "domain": "geometry",
+            "expected": 35.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          }
+        },
+        "variation": {
+          "rail.height": {
+            "check": "bbox-profile-height",
+            "domain": "geometry",
+            "expected": 7.5,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "rail.length": {
+            "check": "bbox-long-axis",
+            "domain": "geometry",
+            "expected": 50,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "rail.slot_count": {
+            "check": "through-slot-count",
+            "domain": "geometry",
+            "expected": 2,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.0,
+            "unit": "1"
+          },
+          "rail.slot_length": {
+            "check": "slot-profile-length",
+            "domain": "geometry",
+            "expected": 18.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "rail.slot_pitch": {
+            "check": "slot-center-spacing",
+            "domain": "geometry",
+            "expected": 25.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "rail.slot_width": {
+            "check": "slot-profile-width",
+            "domain": "geometry",
+            "expected": 6.3,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "rail.thickness": {
+            "check": "sheet-wall-distance",
+            "domain": "geometry",
+            "expected": 1.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "rail.width": {
+            "check": "bbox-profile-width",
+            "domain": "geometry",
+            "expected": 35.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          }
+        }
+      }
+    },
+    {
+      "deformation": {
+        "expect_delta": {
+          "bore": 10,
+          "hole_count": 1,
+          "outer": 10,
+          "primary_center": 1.0,
+          "primary_major_d": 2,
+          "primary_minor_d": 1.7293499999999984,
+          "width": 2
+        },
+        "held": [
+          "primary_angle",
+          "primary_breakout",
+          "screw_length"
+        ],
+        "id": "6053b5eb-3dc3-407e-94da-53ef896987da",
+        "introduced": [
+          "secondary_angle",
+          "secondary_breakout",
+          "secondary_center",
+          "secondary_major_d",
+          "secondary_minor_d"
+        ],
+        "linked": [
+          "hole_count",
+          "outer",
+          "primary_center",
+          "primary_major_d",
+          "primary_minor_d",
+          "width"
+        ],
+        "primary": "bore",
+        "retired": []
+      },
+      "family_id": "set_screw_shaft_collar",
+      "id": "5b1c8922-9e72-4942-ac36-0941f3f520cd",
+      "license": "license_scope_uncertain",
+      "reference_by_state": {},
+      "states": {
+        "nominal": {
+          "bore": {
+            "check": "axial-cylinders",
+            "domain": "geometry",
+            "expected": 70,
+            "source": "src/schema/set_screw_shaft_collar.py",
+            "tolerance": 1e-05,
+            "unit": "mm"
+          },
+          "hole_count": {
+            "check": "radial-axis-count",
+            "domain": "geometry",
+            "expected": 1,
+            "source": "agent-work/typed-cad-ir/IR-001-v0/mapping.md",
+            "tolerance": 0,
+            "unit": "1"
+          },
+          "outer": {
+            "check": "axial-cylinders",
+            "domain": "geometry",
+            "expected": 100,
+            "source": "src/schema/set_screw_shaft_collar.py",
+            "tolerance": 1e-05,
+            "unit": "mm"
+          },
+          "primary_angle": {
+            "check": "radial-axis-angle",
+            "domain": "geometry",
+            "expected": 0,
+            "source": "agent-work/typed-cad-ir/IR-001-v0/mapping.md",
+            "tolerance": 1e-05,
+            "unit": "deg"
+          },
+          "primary_breakout": {
+            "check": "radial-segment-void",
+            "domain": "geometry",
+            "expected": true,
+            "source": "agent-work/typed-cad-ir/IR-001-v0/mapping.md",
+            "tolerance": 0,
+            "unit": "1"
+          },
+          "primary_center": {
+            "check": "radial-axis-height",
+            "domain": "geometry",
+            "expected": 10.0,
+            "source": "agent-work/typed-cad-ir/IR-001-v0/mapping.md",
+            "tolerance": 1e-05,
+            "unit": "mm"
+          },
+          "primary_major_d": {
+            "check": "ring-major-diameter",
+            "domain": "geometry",
+            "expected": 10,
+            "source": "agent-work/typed-cad-ir/IR-001-v0/mapping.md",
+            "tolerance": 1e-05,
+            "unit": "mm"
+          },
+          "primary_minor_d": {
+            "check": "ring-minor-diameter",
+            "domain": "geometry",
+            "expected": 8.376100000000001,
+            "source": "agent-work/typed-cad-ir/IR-001-v0/mapping.md",
+            "tolerance": 1e-05,
+            "unit": "mm"
+          },
+          "screw_length": {
+            "check": "catalog-parameter",
+            "domain": "catalog",
+            "expected": 20,
+            "source": "src/schema/set_screw_shaft_collar.py",
+            "tolerance": 0,
+            "unit": "mm"
+          },
+          "width": {
+            "check": "bbox-z-range",
+            "domain": "geometry",
+            "expected": 20,
+            "source": "src/schema/set_screw_shaft_collar.py",
+            "tolerance": 1e-05,
+            "unit": "mm"
+          }
+        },
+        "variation": {
+          "bore": {
+            "check": "axial-cylinders",
+            "domain": "geometry",
+            "expected": 80,
+            "source": "src/schema/set_screw_shaft_collar.py",
+            "tolerance": 1e-05,
+            "unit": "mm"
+          },
+          "hole_count": {
+            "check": "radial-axis-count",
+            "domain": "geometry",
+            "expected": 2,
+            "source": "agent-work/typed-cad-ir/IR-001-v0/mapping.md",
+            "tolerance": 0,
+            "unit": "1"
+          },
+          "outer": {
+            "check": "axial-cylinders",
+            "domain": "geometry",
+            "expected": 110,
+            "source": "src/schema/set_screw_shaft_collar.py",
+            "tolerance": 1e-05,
+            "unit": "mm"
+          },
+          "primary_angle": {
+            "check": "radial-axis-angle",
+            "domain": "geometry",
+            "expected": 0,
+            "source": "agent-work/typed-cad-ir/IR-001-v0/mapping.md",
+            "tolerance": 1e-05,
+            "unit": "deg"
+          },
+          "primary_breakout": {
+            "check": "radial-segment-void",
+            "domain": "geometry",
+            "expected": true,
+            "source": "agent-work/typed-cad-ir/IR-001-v0/mapping.md",
+            "tolerance": 0,
+            "unit": "1"
+          },
+          "primary_center": {
+            "check": "radial-axis-height",
+            "domain": "geometry",
+            "expected": 11.0,
+            "source": "agent-work/typed-cad-ir/IR-001-v0/mapping.md",
+            "tolerance": 1e-05,
+            "unit": "mm"
+          },
+          "primary_major_d": {
+            "check": "ring-major-diameter",
+            "domain": "geometry",
+            "expected": 12,
+            "source": "agent-work/typed-cad-ir/IR-001-v0/mapping.md",
+            "tolerance": 1e-05,
+            "unit": "mm"
+          },
+          "primary_minor_d": {
+            "check": "ring-minor-diameter",
+            "domain": "geometry",
+            "expected": 10.10545,
+            "source": "agent-work/typed-cad-ir/IR-001-v0/mapping.md",
+            "tolerance": 1e-05,
+            "unit": "mm"
+          },
+          "screw_length": {
+            "check": "catalog-parameter",
+            "domain": "catalog",
+            "expected": 20,
+            "source": "src/schema/set_screw_shaft_collar.py",
+            "tolerance": 0,
+            "unit": "mm"
+          },
+          "secondary_angle": {
+            "check": "radial-axis-angle",
+            "domain": "geometry",
+            "expected": 135,
+            "source": "agent-work/typed-cad-ir/IR-001-v0/mapping.md",
+            "tolerance": 1e-05,
+            "unit": "deg"
+          },
+          "secondary_breakout": {
+            "check": "radial-segment-void",
+            "domain": "geometry",
+            "expected": true,
+            "source": "agent-work/typed-cad-ir/IR-001-v0/mapping.md",
+            "tolerance": 0,
+            "unit": "1"
+          },
+          "secondary_center": {
+            "check": "radial-axis-height",
+            "domain": "geometry",
+            "expected": 11.0,
+            "source": "agent-work/typed-cad-ir/IR-001-v0/mapping.md",
+            "tolerance": 1e-05,
+            "unit": "mm"
+          },
+          "secondary_major_d": {
+            "check": "ring-major-diameter",
+            "domain": "geometry",
+            "expected": 12,
+            "source": "agent-work/typed-cad-ir/IR-001-v0/mapping.md",
+            "tolerance": 1e-05,
+            "unit": "mm"
+          },
+          "secondary_minor_d": {
+            "check": "ring-minor-diameter",
+            "domain": "geometry",
+            "expected": 10.10545,
+            "source": "agent-work/typed-cad-ir/IR-001-v0/mapping.md",
+            "tolerance": 1e-05,
+            "unit": "mm"
+          },
+          "width": {
+            "check": "bbox-z-range",
+            "domain": "geometry",
+            "expected": 22,
+            "source": "src/schema/set_screw_shaft_collar.py",
+            "tolerance": 1e-05,
+            "unit": "mm"
+          }
+        }
+      }
+    },
+    {
+      "deformation": {
+        "expect_delta": {
+          "clevis.pin_hole_axis_height": 12.0,
+          "clevis.total_length": 12.134703425099996
+        },
+        "held": [
+          "clevis.fork_gap",
+          "clevis.head_width",
+          "clevis.pin_hole_diameter"
+        ],
+        "id": "87ed2c67-df34-49a3-922f-9dbf856bc034",
+        "introduced": [],
+        "linked": [
+          "clevis.pin_hole_axis_height"
+        ],
+        "primary": "clevis.total_length",
+        "retired": []
+      },
+      "family_id": "clevis_fork_head",
+      "id": "5fe80036-ebba-4231-bf3c-dd54833ffb1b",
+      "license": "license_scope_uncertain",
+      "reference_by_state": {},
+      "states": {
+        "nominal": {
+          "clevis.fork_gap": {
+            "check": "parallel-fork-face-distance",
+            "domain": "geometry",
+            "expected": 6.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "clevis.head_width": {
+            "check": "head-bbox-width",
+            "domain": "geometry",
+            "expected": 12.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "clevis.pin_hole_axis_height": {
+            "check": "transverse-cylinder-axis",
+            "domain": "geometry",
+            "expected": 24.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "clevis.pin_hole_diameter": {
+            "check": "transverse-cylinder-diameter",
+            "domain": "geometry",
+            "expected": 6.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "clevis.total_length": {
+            "check": "catalog-overall-length-brep",
+            "domain": "geometry",
+            "expected": 30.6042320024,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          }
+        },
+        "variation": {
+          "clevis.fork_gap": {
+            "check": "parallel-fork-face-distance",
+            "domain": "geometry",
+            "expected": 6.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "clevis.head_width": {
+            "check": "head-bbox-width",
+            "domain": "geometry",
+            "expected": 12.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "clevis.pin_hole_axis_height": {
+            "check": "transverse-cylinder-axis",
+            "domain": "geometry",
+            "expected": 36.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "clevis.pin_hole_diameter": {
+            "check": "transverse-cylinder-diameter",
+            "domain": "geometry",
+            "expected": 6.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "clevis.total_length": {
+            "check": "catalog-overall-length-brep",
+            "domain": "geometry",
+            "expected": 42.738935427499996,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          }
+        }
+      }
+    },
+    {
+      "deformation": {
+        "expect_delta": {
+          "clevis.pin_hole_axis_height": -12.0,
+          "clevis.total_length": -12.134703425099996
+        },
+        "held": [
+          "clevis.fork_gap",
+          "clevis.head_width",
+          "clevis.pin_hole_diameter"
+        ],
+        "id": "7aa29400-ee54-4424-9a9f-f0b0a02e7de0",
+        "introduced": [],
+        "linked": [
+          "clevis.pin_hole_axis_height"
+        ],
+        "primary": "clevis.total_length",
+        "retired": []
+      },
+      "family_id": "clevis_fork_head",
+      "id": "615935b0-6c3f-4e3a-be3d-1fc3f45d536d",
+      "license": "license_scope_uncertain",
+      "reference_by_state": {},
+      "states": {
+        "nominal": {
+          "clevis.fork_gap": {
+            "check": "parallel-fork-face-distance",
+            "domain": "geometry",
+            "expected": 6.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "clevis.head_width": {
+            "check": "head-bbox-width",
+            "domain": "geometry",
+            "expected": 12.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "clevis.pin_hole_axis_height": {
+            "check": "transverse-cylinder-axis",
+            "domain": "geometry",
+            "expected": 36.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "clevis.pin_hole_diameter": {
+            "check": "transverse-cylinder-diameter",
+            "domain": "geometry",
+            "expected": 6.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "clevis.total_length": {
+            "check": "catalog-overall-length-brep",
+            "domain": "geometry",
+            "expected": 42.738935427499996,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          }
+        },
+        "variation": {
+          "clevis.fork_gap": {
+            "check": "parallel-fork-face-distance",
+            "domain": "geometry",
+            "expected": 6.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "clevis.head_width": {
+            "check": "head-bbox-width",
+            "domain": "geometry",
+            "expected": 12.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "clevis.pin_hole_axis_height": {
+            "check": "transverse-cylinder-axis",
+            "domain": "geometry",
+            "expected": 24.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "clevis.pin_hole_diameter": {
+            "check": "transverse-cylinder-diameter",
+            "domain": "geometry",
+            "expected": 6.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "clevis.total_length": {
+            "check": "catalog-overall-length-brep",
+            "domain": "geometry",
+            "expected": 30.6042320024,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          }
+        }
+      }
+    },
+    {
+      "deformation": {
+        "expect_delta": {
+          "bore": 10,
+          "hole_count": 1,
+          "outer": 10,
+          "primary_center": 1.0,
+          "primary_major_d": 2,
+          "primary_minor_d": 1.7293499999999984,
+          "width": 2
+        },
+        "held": [
+          "primary_angle",
+          "primary_breakout",
+          "screw_length"
+        ],
+        "id": "b2bf73fc-c59e-4c3b-9cef-3d66a265a49d",
+        "introduced": [
+          "secondary_angle",
+          "secondary_breakout",
+          "secondary_center",
+          "secondary_major_d",
+          "secondary_minor_d"
+        ],
+        "linked": [
+          "hole_count",
+          "outer",
+          "primary_center",
+          "primary_major_d",
+          "primary_minor_d",
+          "width"
+        ],
+        "primary": "bore",
+        "retired": []
+      },
+      "family_id": "set_screw_shaft_collar",
+      "id": "7bc1192a-c3dc-45a7-a275-2a6cb3f53735",
+      "license": "license_scope_uncertain",
+      "reference_by_state": {},
+      "states": {
+        "nominal": {
+          "bore": {
+            "check": "axial-cylinders",
+            "domain": "geometry",
+            "expected": 70,
+            "source": "src/schema/set_screw_shaft_collar.py",
+            "tolerance": 1e-05,
+            "unit": "mm"
+          },
+          "hole_count": {
+            "check": "radial-axis-count",
+            "domain": "geometry",
+            "expected": 1,
+            "source": "agent-work/typed-cad-ir/IR-001-v0/mapping.md",
+            "tolerance": 0,
+            "unit": "1"
+          },
+          "outer": {
+            "check": "axial-cylinders",
+            "domain": "geometry",
+            "expected": 100,
+            "source": "src/schema/set_screw_shaft_collar.py",
+            "tolerance": 1e-05,
+            "unit": "mm"
+          },
+          "primary_angle": {
+            "check": "radial-axis-angle",
+            "domain": "geometry",
+            "expected": 0,
+            "source": "agent-work/typed-cad-ir/IR-001-v0/mapping.md",
+            "tolerance": 1e-05,
+            "unit": "deg"
+          },
+          "primary_breakout": {
+            "check": "radial-segment-void",
+            "domain": "geometry",
+            "expected": true,
+            "source": "agent-work/typed-cad-ir/IR-001-v0/mapping.md",
+            "tolerance": 0,
+            "unit": "1"
+          },
+          "primary_center": {
+            "check": "radial-axis-height",
+            "domain": "geometry",
+            "expected": 10.0,
+            "source": "agent-work/typed-cad-ir/IR-001-v0/mapping.md",
+            "tolerance": 1e-05,
+            "unit": "mm"
+          },
+          "primary_major_d": {
+            "check": "ring-major-diameter",
+            "domain": "geometry",
+            "expected": 10,
+            "source": "agent-work/typed-cad-ir/IR-001-v0/mapping.md",
+            "tolerance": 1e-05,
+            "unit": "mm"
+          },
+          "primary_minor_d": {
+            "check": "ring-minor-diameter",
+            "domain": "geometry",
+            "expected": 8.376100000000001,
+            "source": "agent-work/typed-cad-ir/IR-001-v0/mapping.md",
+            "tolerance": 1e-05,
+            "unit": "mm"
+          },
+          "screw_length": {
+            "check": "catalog-parameter",
+            "domain": "catalog",
+            "expected": 20,
+            "source": "src/schema/set_screw_shaft_collar.py",
+            "tolerance": 0,
+            "unit": "mm"
+          },
+          "width": {
+            "check": "bbox-z-range",
+            "domain": "geometry",
+            "expected": 20,
+            "source": "src/schema/set_screw_shaft_collar.py",
+            "tolerance": 1e-05,
+            "unit": "mm"
+          }
+        },
+        "variation": {
+          "bore": {
+            "check": "axial-cylinders",
+            "domain": "geometry",
+            "expected": 80,
+            "source": "src/schema/set_screw_shaft_collar.py",
+            "tolerance": 1e-05,
+            "unit": "mm"
+          },
+          "hole_count": {
+            "check": "radial-axis-count",
+            "domain": "geometry",
+            "expected": 2,
+            "source": "agent-work/typed-cad-ir/IR-001-v0/mapping.md",
+            "tolerance": 0,
+            "unit": "1"
+          },
+          "outer": {
+            "check": "axial-cylinders",
+            "domain": "geometry",
+            "expected": 110,
+            "source": "src/schema/set_screw_shaft_collar.py",
+            "tolerance": 1e-05,
+            "unit": "mm"
+          },
+          "primary_angle": {
+            "check": "radial-axis-angle",
+            "domain": "geometry",
+            "expected": 0,
+            "source": "agent-work/typed-cad-ir/IR-001-v0/mapping.md",
+            "tolerance": 1e-05,
+            "unit": "deg"
+          },
+          "primary_breakout": {
+            "check": "radial-segment-void",
+            "domain": "geometry",
+            "expected": true,
+            "source": "agent-work/typed-cad-ir/IR-001-v0/mapping.md",
+            "tolerance": 0,
+            "unit": "1"
+          },
+          "primary_center": {
+            "check": "radial-axis-height",
+            "domain": "geometry",
+            "expected": 11.0,
+            "source": "agent-work/typed-cad-ir/IR-001-v0/mapping.md",
+            "tolerance": 1e-05,
+            "unit": "mm"
+          },
+          "primary_major_d": {
+            "check": "ring-major-diameter",
+            "domain": "geometry",
+            "expected": 12,
+            "source": "agent-work/typed-cad-ir/IR-001-v0/mapping.md",
+            "tolerance": 1e-05,
+            "unit": "mm"
+          },
+          "primary_minor_d": {
+            "check": "ring-minor-diameter",
+            "domain": "geometry",
+            "expected": 10.10545,
+            "source": "agent-work/typed-cad-ir/IR-001-v0/mapping.md",
+            "tolerance": 1e-05,
+            "unit": "mm"
+          },
+          "screw_length": {
+            "check": "catalog-parameter",
+            "domain": "catalog",
+            "expected": 20,
+            "source": "src/schema/set_screw_shaft_collar.py",
+            "tolerance": 0,
+            "unit": "mm"
+          },
+          "secondary_angle": {
+            "check": "radial-axis-angle",
+            "domain": "geometry",
+            "expected": 135,
+            "source": "agent-work/typed-cad-ir/IR-001-v0/mapping.md",
+            "tolerance": 1e-05,
+            "unit": "deg"
+          },
+          "secondary_breakout": {
+            "check": "radial-segment-void",
+            "domain": "geometry",
+            "expected": true,
+            "source": "agent-work/typed-cad-ir/IR-001-v0/mapping.md",
+            "tolerance": 0,
+            "unit": "1"
+          },
+          "secondary_center": {
+            "check": "radial-axis-height",
+            "domain": "geometry",
+            "expected": 11.0,
+            "source": "agent-work/typed-cad-ir/IR-001-v0/mapping.md",
+            "tolerance": 1e-05,
+            "unit": "mm"
+          },
+          "secondary_major_d": {
+            "check": "ring-major-diameter",
+            "domain": "geometry",
+            "expected": 12,
+            "source": "agent-work/typed-cad-ir/IR-001-v0/mapping.md",
+            "tolerance": 1e-05,
+            "unit": "mm"
+          },
+          "secondary_minor_d": {
+            "check": "ring-minor-diameter",
+            "domain": "geometry",
+            "expected": 10.10545,
+            "source": "agent-work/typed-cad-ir/IR-001-v0/mapping.md",
+            "tolerance": 1e-05,
+            "unit": "mm"
+          },
+          "width": {
+            "check": "bbox-z-range",
+            "domain": "geometry",
+            "expected": 22,
+            "source": "src/schema/set_screw_shaft_collar.py",
+            "tolerance": 1e-05,
+            "unit": "mm"
+          }
+        }
+      }
+    },
+    {
+      "deformation": {
+        "expect_delta": {
+          "stop_bar.string_pitch": -0.09999999999999964
+        },
+        "held": [
+          "stop_bar.crest_height",
+          "stop_bar.crown_height",
+          "stop_bar.entry_depth",
+          "stop_bar.entry_diameter",
+          "stop_bar.overall_length",
+          "stop_bar.ramp_height",
+          "stop_bar.section_contours",
+          "stop_bar.section_width",
+          "stop_bar.shoulder_height",
+          "stop_bar.slot_width",
+          "stop_bar.slots_through",
+          "stop_bar.string_axis_elevation",
+          "stop_bar.string_count",
+          "stop_bar.strings_through",
+          "stop_bar.stud_span",
+          "stop_bar.web_diameter"
+        ],
+        "id": "64d3826b-944f-440b-8f39-b6b05ba5111f",
+        "introduced": [],
+        "linked": [],
+        "primary": "stop_bar.string_pitch",
+        "retired": []
+      },
+      "family_id": "stop_bar_tailpiece",
+      "id": "7d10f3eb-92ea-4fb2-8916-824cc827f9a1",
+      "license": "license_scope_uncertain",
+      "reference_by_state": {
+        "nominal": "work/stage4/freeze-v1/reference/stop_bar_tailpiece/10.4.step",
+        "variation": "work/stage4/freeze-v1/reference/stop_bar_tailpiece/10.3.step"
+      },
+      "states": {
+        "nominal": {
+          "stop_bar.crest_height": {
+            "check": "crest-height",
+            "domain": "geometry",
+            "expected": 12.75,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "stop_bar.crown_height": {
+            "check": "crown-height",
+            "domain": "geometry",
+            "expected": 12.20065937331,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.002,
+            "unit": "mm"
+          },
+          "stop_bar.entry_depth": {
+            "check": "entry-depth",
+            "domain": "geometry",
+            "expected": 4.5,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "stop_bar.entry_diameter": {
+            "check": "entry-diameter",
+            "domain": "geometry",
+            "expected": 5.1,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "stop_bar.overall_length": {
+            "check": "overall-length",
+            "domain": "geometry",
+            "expected": 102,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "stop_bar.ramp_height": {
+            "check": "ramp-height",
+            "domain": "geometry",
+            "expected": 9.220237620756,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.002,
+            "unit": "mm"
+          },
+          "stop_bar.section_contours": {
+            "check": "section-contours",
+            "domain": "geometry",
+            "expected": true,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0,
+            "unit": "1"
+          },
+          "stop_bar.section_width": {
+            "check": "section-width",
+            "domain": "geometry",
+            "expected": 18,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "stop_bar.shoulder_height": {
+            "check": "shoulder-height",
+            "domain": "geometry",
+            "expected": 7.043295881563,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.002,
+            "unit": "mm"
+          },
+          "stop_bar.slot_width": {
+            "check": "slot-width",
+            "domain": "geometry",
+            "expected": 8,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "stop_bar.slots_through": {
+            "check": "slots-through",
+            "domain": "geometry",
+            "expected": true,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0,
+            "unit": "1"
+          },
+          "stop_bar.string_axis_elevation": {
+            "check": "string-axis-elevation",
+            "domain": "geometry",
+            "expected": true,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0,
+            "unit": "1"
+          },
+          "stop_bar.string_count": {
+            "check": "string-count",
+            "domain": "geometry",
+            "expected": 6,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0,
+            "unit": "1"
+          },
+          "stop_bar.string_pitch": {
+            "check": "string-pitch",
+            "domain": "geometry",
+            "expected": 10.4,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "stop_bar.strings_through": {
+            "check": "strings-through",
+            "domain": "geometry",
+            "expected": true,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0,
+            "unit": "1"
+          },
+          "stop_bar.stud_span": {
+            "check": "stud-span",
+            "domain": "geometry",
+            "expected": 82,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "stop_bar.web_diameter": {
+            "check": "web-diameter",
+            "domain": "geometry",
+            "expected": 3,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          }
+        },
+        "variation": {
+          "stop_bar.crest_height": {
+            "check": "crest-height",
+            "domain": "geometry",
+            "expected": 12.75,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "stop_bar.crown_height": {
+            "check": "crown-height",
+            "domain": "geometry",
+            "expected": 12.20065937331,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.002,
+            "unit": "mm"
+          },
+          "stop_bar.entry_depth": {
+            "check": "entry-depth",
+            "domain": "geometry",
+            "expected": 4.5,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "stop_bar.entry_diameter": {
+            "check": "entry-diameter",
+            "domain": "geometry",
+            "expected": 5.1,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "stop_bar.overall_length": {
+            "check": "overall-length",
+            "domain": "geometry",
+            "expected": 102,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "stop_bar.ramp_height": {
+            "check": "ramp-height",
+            "domain": "geometry",
+            "expected": 9.220237620756,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.002,
+            "unit": "mm"
+          },
+          "stop_bar.section_contours": {
+            "check": "section-contours",
+            "domain": "geometry",
+            "expected": true,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0,
+            "unit": "1"
+          },
+          "stop_bar.section_width": {
+            "check": "section-width",
+            "domain": "geometry",
+            "expected": 18,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "stop_bar.shoulder_height": {
+            "check": "shoulder-height",
+            "domain": "geometry",
+            "expected": 7.043295881563,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.002,
+            "unit": "mm"
+          },
+          "stop_bar.slot_width": {
+            "check": "slot-width",
+            "domain": "geometry",
+            "expected": 8,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "stop_bar.slots_through": {
+            "check": "slots-through",
+            "domain": "geometry",
+            "expected": true,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0,
+            "unit": "1"
+          },
+          "stop_bar.string_axis_elevation": {
+            "check": "string-axis-elevation",
+            "domain": "geometry",
+            "expected": true,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0,
+            "unit": "1"
+          },
+          "stop_bar.string_count": {
+            "check": "string-count",
+            "domain": "geometry",
+            "expected": 6,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0,
+            "unit": "1"
+          },
+          "stop_bar.string_pitch": {
+            "check": "string-pitch",
+            "domain": "geometry",
+            "expected": 10.3,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "stop_bar.strings_through": {
+            "check": "strings-through",
+            "domain": "geometry",
+            "expected": true,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0,
+            "unit": "1"
+          },
+          "stop_bar.stud_span": {
+            "check": "stud-span",
+            "domain": "geometry",
+            "expected": 82,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "stop_bar.web_diameter": {
+            "check": "web-diameter",
+            "domain": "geometry",
+            "expected": 3,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          }
+        }
+      }
+    },
+    {
+      "deformation": {
+        "expect_delta": {
+          "bore": 6,
+          "outer": 5,
+          "screw_length": -2
+        },
+        "held": [
+          "hole_count",
+          "primary_angle",
+          "primary_breakout",
+          "primary_center",
+          "primary_major_d",
+          "primary_minor_d",
+          "width"
+        ],
+        "id": "b843ecf0-f25f-4a54-a30b-ea04f950a649",
+        "introduced": [],
+        "linked": [
+          "outer",
+          "screw_length"
+        ],
+        "primary": "bore",
+        "retired": []
+      },
+      "family_id": "set_screw_shaft_collar",
+      "id": "81818691-bd40-4653-b4a0-77451cd337c2",
+      "license": "license_scope_uncertain",
+      "reference_by_state": {},
+      "states": {
+        "nominal": {
+          "bore": {
+            "check": "axial-cylinders",
+            "domain": "geometry",
+            "expected": 24,
+            "source": "src/schema/set_screw_shaft_collar.py",
+            "tolerance": 1e-05,
+            "unit": "mm"
+          },
+          "hole_count": {
+            "check": "radial-axis-count",
+            "domain": "geometry",
+            "expected": 1,
+            "source": "agent-work/typed-cad-ir/IR-001-v0/mapping.md",
+            "tolerance": 0,
+            "unit": "1"
+          },
+          "outer": {
+            "check": "axial-cylinders",
+            "domain": "geometry",
+            "expected": 40,
+            "source": "src/schema/set_screw_shaft_collar.py",
+            "tolerance": 1e-05,
+            "unit": "mm"
+          },
+          "primary_angle": {
+            "check": "radial-axis-angle",
+            "domain": "geometry",
+            "expected": 0,
+            "source": "agent-work/typed-cad-ir/IR-001-v0/mapping.md",
+            "tolerance": 1e-05,
+            "unit": "deg"
+          },
+          "primary_breakout": {
+            "check": "radial-segment-void",
+            "domain": "geometry",
+            "expected": true,
+            "source": "agent-work/typed-cad-ir/IR-001-v0/mapping.md",
+            "tolerance": 0,
+            "unit": "1"
+          },
+          "primary_center": {
+            "check": "radial-axis-height",
+            "domain": "geometry",
+            "expected": 8.0,
+            "source": "agent-work/typed-cad-ir/IR-001-v0/mapping.md",
+            "tolerance": 1e-05,
+            "unit": "mm"
+          },
+          "primary_major_d": {
+            "check": "ring-major-diameter",
+            "domain": "geometry",
+            "expected": 8,
+            "source": "agent-work/typed-cad-ir/IR-001-v0/mapping.md",
+            "tolerance": 1e-05,
+            "unit": "mm"
+          },
+          "primary_minor_d": {
+            "check": "ring-minor-diameter",
+            "domain": "geometry",
+            "expected": 6.64675,
+            "source": "agent-work/typed-cad-ir/IR-001-v0/mapping.md",
+            "tolerance": 1e-05,
+            "unit": "mm"
+          },
+          "screw_length": {
+            "check": "catalog-parameter",
+            "domain": "catalog",
+            "expected": 12,
+            "source": "src/schema/set_screw_shaft_collar.py",
+            "tolerance": 0,
+            "unit": "mm"
+          },
+          "width": {
+            "check": "bbox-z-range",
+            "domain": "geometry",
+            "expected": 16,
+            "source": "src/schema/set_screw_shaft_collar.py",
+            "tolerance": 1e-05,
+            "unit": "mm"
+          }
+        },
+        "variation": {
+          "bore": {
+            "check": "axial-cylinders",
+            "domain": "geometry",
+            "expected": 30,
+            "source": "src/schema/set_screw_shaft_collar.py",
+            "tolerance": 1e-05,
+            "unit": "mm"
+          },
+          "hole_count": {
+            "check": "radial-axis-count",
+            "domain": "geometry",
+            "expected": 1,
+            "source": "agent-work/typed-cad-ir/IR-001-v0/mapping.md",
+            "tolerance": 0,
+            "unit": "1"
+          },
+          "outer": {
+            "check": "axial-cylinders",
+            "domain": "geometry",
+            "expected": 45,
+            "source": "src/schema/set_screw_shaft_collar.py",
+            "tolerance": 1e-05,
+            "unit": "mm"
+          },
+          "primary_angle": {
+            "check": "radial-axis-angle",
+            "domain": "geometry",
+            "expected": 0,
+            "source": "agent-work/typed-cad-ir/IR-001-v0/mapping.md",
+            "tolerance": 1e-05,
+            "unit": "deg"
+          },
+          "primary_breakout": {
+            "check": "radial-segment-void",
+            "domain": "geometry",
+            "expected": true,
+            "source": "agent-work/typed-cad-ir/IR-001-v0/mapping.md",
+            "tolerance": 0,
+            "unit": "1"
+          },
+          "primary_center": {
+            "check": "radial-axis-height",
+            "domain": "geometry",
+            "expected": 8.0,
+            "source": "agent-work/typed-cad-ir/IR-001-v0/mapping.md",
+            "tolerance": 1e-05,
+            "unit": "mm"
+          },
+          "primary_major_d": {
+            "check": "ring-major-diameter",
+            "domain": "geometry",
+            "expected": 8,
+            "source": "agent-work/typed-cad-ir/IR-001-v0/mapping.md",
+            "tolerance": 1e-05,
+            "unit": "mm"
+          },
+          "primary_minor_d": {
+            "check": "ring-minor-diameter",
+            "domain": "geometry",
+            "expected": 6.64675,
+            "source": "agent-work/typed-cad-ir/IR-001-v0/mapping.md",
+            "tolerance": 1e-05,
+            "unit": "mm"
+          },
+          "screw_length": {
+            "check": "catalog-parameter",
+            "domain": "catalog",
+            "expected": 10,
+            "source": "src/schema/set_screw_shaft_collar.py",
+            "tolerance": 0,
+            "unit": "mm"
+          },
+          "width": {
+            "check": "bbox-z-range",
+            "domain": "geometry",
+            "expected": 16,
+            "source": "src/schema/set_screw_shaft_collar.py",
+            "tolerance": 1e-05,
+            "unit": "mm"
+          }
+        }
+      }
+    },
+    {
+      "deformation": {
+        "expect_delta": {
+          "clevis.pin_hole_axis_height": 12.0,
+          "clevis.total_length": 12.134703425099996
+        },
+        "held": [
+          "clevis.fork_gap",
+          "clevis.head_width",
+          "clevis.pin_hole_diameter"
+        ],
+        "id": "9f212b81-f3ff-43e1-b38d-33de788a74e0",
+        "introduced": [],
+        "linked": [
+          "clevis.pin_hole_axis_height"
+        ],
+        "primary": "clevis.total_length",
+        "retired": []
+      },
+      "family_id": "clevis_fork_head",
+      "id": "878d4f80-f193-4648-9dc6-b740157caf51",
+      "license": "license_scope_uncertain",
+      "reference_by_state": {},
+      "states": {
+        "nominal": {
+          "clevis.fork_gap": {
+            "check": "parallel-fork-face-distance",
+            "domain": "geometry",
+            "expected": 6.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "clevis.head_width": {
+            "check": "head-bbox-width",
+            "domain": "geometry",
+            "expected": 12.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "clevis.pin_hole_axis_height": {
+            "check": "transverse-cylinder-axis",
+            "domain": "geometry",
+            "expected": 24.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "clevis.pin_hole_diameter": {
+            "check": "transverse-cylinder-diameter",
+            "domain": "geometry",
+            "expected": 6.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "clevis.total_length": {
+            "check": "catalog-overall-length-brep",
+            "domain": "geometry",
+            "expected": 30.6042320024,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          }
+        },
+        "variation": {
+          "clevis.fork_gap": {
+            "check": "parallel-fork-face-distance",
+            "domain": "geometry",
+            "expected": 6.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "clevis.head_width": {
+            "check": "head-bbox-width",
+            "domain": "geometry",
+            "expected": 12.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "clevis.pin_hole_axis_height": {
+            "check": "transverse-cylinder-axis",
+            "domain": "geometry",
+            "expected": 36.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "clevis.pin_hole_diameter": {
+            "check": "transverse-cylinder-diameter",
+            "domain": "geometry",
+            "expected": 6.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "clevis.total_length": {
+            "check": "catalog-overall-length-brep",
+            "domain": "geometry",
+            "expected": 42.738935427499996,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          }
+        }
+      }
+    },
+    {
+      "deformation": {
+        "expect_delta": {
+          "socket.cup_depth": 19
+        },
+        "held": [
+          "socket.bottom_fillet_radius",
+          "socket.closed_bottom",
+          "socket.flange_od",
+          "socket.flange_thickness",
+          "socket.mount_hole_bcd",
+          "socket.mount_hole_count",
+          "socket.mount_hole_diameter",
+          "socket.mount_hole_layout"
+        ],
+        "id": "97e7948d-4d68-46be-971a-a09b7847f3aa",
+        "introduced": [],
+        "linked": [],
+        "primary": "socket.cup_depth",
+        "retired": []
+      },
+      "family_id": "speaker_pole_mount_socket",
+      "id": "8e43fa9c-e2a9-43dd-a73b-ddb4e5d4f541",
+      "license": "license_scope_uncertain",
+      "reference_by_state": {
+        "nominal": "work/stage4/freeze-v1/reference/speaker_pole_mount_socket/76.step",
+        "variation": "work/stage4/freeze-v1/reference/speaker_pole_mount_socket/95.step"
+      },
+      "states": {
+        "nominal": {
+          "socket.bottom_fillet_radius": {
+            "check": "external-bottom-quarter-torus",
+            "domain": "geometry",
+            "expected": 3,
+            "source": "work/benchcad-source/benchcad-2-035f467-raw/designs/speaker_pole_mount_socket/part.py",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "socket.closed_bottom": {
+            "check": "bottom-face-continuity",
+            "domain": "geometry",
+            "expected": true,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.0,
+            "unit": "1"
+          },
+          "socket.cup_depth": {
+            "check": "axial-cavity-depth",
+            "domain": "geometry",
+            "expected": 76,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "socket.flange_od": {
+            "check": "flange-bbox-diameter",
+            "domain": "geometry",
+            "expected": 118.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "socket.flange_thickness": {
+            "check": "flange-axial-thickness",
+            "domain": "geometry",
+            "expected": 2.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "socket.mount_hole_bcd": {
+            "check": "mounting-hole-center-circle",
+            "domain": "geometry",
+            "expected": 82.6,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "socket.mount_hole_count": {
+            "check": "mounting-cylinder-count",
+            "domain": "geometry",
+            "expected": 4,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.0,
+            "unit": "1"
+          },
+          "socket.mount_hole_diameter": {
+            "check": "mounting-cylinder-diameter",
+            "domain": "geometry",
+            "expected": 6.6,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "socket.mount_hole_layout": {
+            "check": "cardinal-mount-axis-layout",
+            "domain": "geometry",
+            "expected": true,
+            "source": "work/benchcad-source/benchcad-2-035f467-raw/designs/speaker_pole_mount_socket/part.py",
+            "tolerance": 0,
+            "unit": "1"
+          }
+        },
+        "variation": {
+          "socket.bottom_fillet_radius": {
+            "check": "external-bottom-quarter-torus",
+            "domain": "geometry",
+            "expected": 3,
+            "source": "work/benchcad-source/benchcad-2-035f467-raw/designs/speaker_pole_mount_socket/part.py",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "socket.closed_bottom": {
+            "check": "bottom-face-continuity",
+            "domain": "geometry",
+            "expected": true,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.0,
+            "unit": "1"
+          },
+          "socket.cup_depth": {
+            "check": "axial-cavity-depth",
+            "domain": "geometry",
+            "expected": 95,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "socket.flange_od": {
+            "check": "flange-bbox-diameter",
+            "domain": "geometry",
+            "expected": 118.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "socket.flange_thickness": {
+            "check": "flange-axial-thickness",
+            "domain": "geometry",
+            "expected": 2.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "socket.mount_hole_bcd": {
+            "check": "mounting-hole-center-circle",
+            "domain": "geometry",
+            "expected": 82.6,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "socket.mount_hole_count": {
+            "check": "mounting-cylinder-count",
+            "domain": "geometry",
+            "expected": 4,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.0,
+            "unit": "1"
+          },
+          "socket.mount_hole_diameter": {
+            "check": "mounting-cylinder-diameter",
+            "domain": "geometry",
+            "expected": 6.6,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "socket.mount_hole_layout": {
+            "check": "cardinal-mount-axis-layout",
+            "domain": "geometry",
+            "expected": true,
+            "source": "work/benchcad-source/benchcad-2-035f467-raw/designs/speaker_pole_mount_socket/part.py",
+            "tolerance": 0,
+            "unit": "1"
+          }
+        }
+      }
+    },
+    {
+      "deformation": {
+        "expect_delta": {
+          "socket.cup_depth": -19
+        },
+        "held": [
+          "socket.bottom_fillet_radius",
+          "socket.closed_bottom",
+          "socket.flange_od",
+          "socket.flange_thickness",
+          "socket.mount_hole_bcd",
+          "socket.mount_hole_count",
+          "socket.mount_hole_diameter",
+          "socket.mount_hole_layout"
+        ],
+        "id": "e85ec34c-709c-44fb-abd7-eb14348ee0b0",
+        "introduced": [],
+        "linked": [],
+        "primary": "socket.cup_depth",
+        "retired": []
+      },
+      "family_id": "speaker_pole_mount_socket",
+      "id": "92ef4ed0-4956-4cb0-bf7a-eeaab369ba61",
+      "license": "license_scope_uncertain",
+      "reference_by_state": {
+        "nominal": "work/stage4/freeze-v1/reference/speaker_pole_mount_socket/95.step",
+        "variation": "work/stage4/freeze-v1/reference/speaker_pole_mount_socket/76.step"
+      },
+      "states": {
+        "nominal": {
+          "socket.bottom_fillet_radius": {
+            "check": "external-bottom-quarter-torus",
+            "domain": "geometry",
+            "expected": 3,
+            "source": "work/benchcad-source/benchcad-2-035f467-raw/designs/speaker_pole_mount_socket/part.py",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "socket.closed_bottom": {
+            "check": "bottom-face-continuity",
+            "domain": "geometry",
+            "expected": true,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.0,
+            "unit": "1"
+          },
+          "socket.cup_depth": {
+            "check": "axial-cavity-depth",
+            "domain": "geometry",
+            "expected": 95,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "socket.flange_od": {
+            "check": "flange-bbox-diameter",
+            "domain": "geometry",
+            "expected": 118.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "socket.flange_thickness": {
+            "check": "flange-axial-thickness",
+            "domain": "geometry",
+            "expected": 2.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "socket.mount_hole_bcd": {
+            "check": "mounting-hole-center-circle",
+            "domain": "geometry",
+            "expected": 82.6,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "socket.mount_hole_count": {
+            "check": "mounting-cylinder-count",
+            "domain": "geometry",
+            "expected": 4,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.0,
+            "unit": "1"
+          },
+          "socket.mount_hole_diameter": {
+            "check": "mounting-cylinder-diameter",
+            "domain": "geometry",
+            "expected": 6.6,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "socket.mount_hole_layout": {
+            "check": "cardinal-mount-axis-layout",
+            "domain": "geometry",
+            "expected": true,
+            "source": "work/benchcad-source/benchcad-2-035f467-raw/designs/speaker_pole_mount_socket/part.py",
+            "tolerance": 0,
+            "unit": "1"
+          }
+        },
+        "variation": {
+          "socket.bottom_fillet_radius": {
+            "check": "external-bottom-quarter-torus",
+            "domain": "geometry",
+            "expected": 3,
+            "source": "work/benchcad-source/benchcad-2-035f467-raw/designs/speaker_pole_mount_socket/part.py",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "socket.closed_bottom": {
+            "check": "bottom-face-continuity",
+            "domain": "geometry",
+            "expected": true,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.0,
+            "unit": "1"
+          },
+          "socket.cup_depth": {
+            "check": "axial-cavity-depth",
+            "domain": "geometry",
+            "expected": 76,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "socket.flange_od": {
+            "check": "flange-bbox-diameter",
+            "domain": "geometry",
+            "expected": 118.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "socket.flange_thickness": {
+            "check": "flange-axial-thickness",
+            "domain": "geometry",
+            "expected": 2.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "socket.mount_hole_bcd": {
+            "check": "mounting-hole-center-circle",
+            "domain": "geometry",
+            "expected": 82.6,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "socket.mount_hole_count": {
+            "check": "mounting-cylinder-count",
+            "domain": "geometry",
+            "expected": 4,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.0,
+            "unit": "1"
+          },
+          "socket.mount_hole_diameter": {
+            "check": "mounting-cylinder-diameter",
+            "domain": "geometry",
+            "expected": 6.6,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "socket.mount_hole_layout": {
+            "check": "cardinal-mount-axis-layout",
+            "domain": "geometry",
+            "expected": true,
+            "source": "work/benchcad-source/benchcad-2-035f467-raw/designs/speaker_pole_mount_socket/part.py",
+            "tolerance": 0,
+            "unit": "1"
+          }
+        }
+      }
+    },
+    {
+      "deformation": {
+        "expect_delta": {
+          "rail.length": 50,
+          "rail.slot_count": 2
+        },
+        "held": [
+          "rail.height",
+          "rail.slot_length",
+          "rail.slot_pitch",
+          "rail.slot_width",
+          "rail.thickness",
+          "rail.width"
+        ],
+        "id": "26317567-9bfc-4b0c-b38c-70e8d54274cd",
+        "introduced": [],
+        "linked": [
+          "rail.slot_count"
+        ],
+        "primary": "rail.length",
+        "retired": []
+      },
+      "family_id": "slotted_din_rail_th35_7_5",
+      "id": "9463c632-1c66-41af-8e33-6f0be70cdbb9",
+      "license": "license_scope_uncertain",
+      "reference_by_state": {},
+      "states": {
+        "nominal": {
+          "rail.height": {
+            "check": "bbox-profile-height",
+            "domain": "geometry",
+            "expected": 7.5,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "rail.length": {
+            "check": "bbox-long-axis",
+            "domain": "geometry",
+            "expected": 50,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "rail.slot_count": {
+            "check": "through-slot-count",
+            "domain": "geometry",
+            "expected": 2,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.0,
+            "unit": "1"
+          },
+          "rail.slot_length": {
+            "check": "slot-profile-length",
+            "domain": "geometry",
+            "expected": 18.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "rail.slot_pitch": {
+            "check": "slot-center-spacing",
+            "domain": "geometry",
+            "expected": 25.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "rail.slot_width": {
+            "check": "slot-profile-width",
+            "domain": "geometry",
+            "expected": 6.3,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "rail.thickness": {
+            "check": "sheet-wall-distance",
+            "domain": "geometry",
+            "expected": 1.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "rail.width": {
+            "check": "bbox-profile-width",
+            "domain": "geometry",
+            "expected": 35.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          }
+        },
+        "variation": {
+          "rail.height": {
+            "check": "bbox-profile-height",
+            "domain": "geometry",
+            "expected": 7.5,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "rail.length": {
+            "check": "bbox-long-axis",
+            "domain": "geometry",
+            "expected": 100,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "rail.slot_count": {
+            "check": "through-slot-count",
+            "domain": "geometry",
+            "expected": 4,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.0,
+            "unit": "1"
+          },
+          "rail.slot_length": {
+            "check": "slot-profile-length",
+            "domain": "geometry",
+            "expected": 18.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "rail.slot_pitch": {
+            "check": "slot-center-spacing",
+            "domain": "geometry",
+            "expected": 25.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "rail.slot_width": {
+            "check": "slot-profile-width",
+            "domain": "geometry",
+            "expected": 6.3,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "rail.thickness": {
+            "check": "sheet-wall-distance",
+            "domain": "geometry",
+            "expected": 1.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "rail.width": {
+            "check": "bbox-profile-width",
+            "domain": "geometry",
+            "expected": 35.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          }
+        }
+      }
+    },
+    {
+      "deformation": {
+        "expect_delta": {
+          "clevis.pin_hole_axis_height": 12.0,
+          "clevis.total_length": 12.134703425099996
+        },
+        "held": [
+          "clevis.fork_gap",
+          "clevis.head_width",
+          "clevis.pin_hole_diameter"
+        ],
+        "id": "3b2b8faa-411e-4619-993b-4ccca36d833a",
+        "introduced": [],
+        "linked": [
+          "clevis.pin_hole_axis_height"
+        ],
+        "primary": "clevis.total_length",
+        "retired": []
+      },
+      "family_id": "clevis_fork_head",
+      "id": "9f208139-2ea0-45a5-a91d-a208efc2292e",
+      "license": "license_scope_uncertain",
+      "reference_by_state": {},
+      "states": {
+        "nominal": {
+          "clevis.fork_gap": {
+            "check": "parallel-fork-face-distance",
+            "domain": "geometry",
+            "expected": 6.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "clevis.head_width": {
+            "check": "head-bbox-width",
+            "domain": "geometry",
+            "expected": 12.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "clevis.pin_hole_axis_height": {
+            "check": "transverse-cylinder-axis",
+            "domain": "geometry",
+            "expected": 24.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "clevis.pin_hole_diameter": {
+            "check": "transverse-cylinder-diameter",
+            "domain": "geometry",
+            "expected": 6.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "clevis.total_length": {
+            "check": "catalog-overall-length-brep",
+            "domain": "geometry",
+            "expected": 30.6042320024,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          }
+        },
+        "variation": {
+          "clevis.fork_gap": {
+            "check": "parallel-fork-face-distance",
+            "domain": "geometry",
+            "expected": 6.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "clevis.head_width": {
+            "check": "head-bbox-width",
+            "domain": "geometry",
+            "expected": 12.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "clevis.pin_hole_axis_height": {
+            "check": "transverse-cylinder-axis",
+            "domain": "geometry",
+            "expected": 36.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "clevis.pin_hole_diameter": {
+            "check": "transverse-cylinder-diameter",
+            "domain": "geometry",
+            "expected": 6.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "clevis.total_length": {
+            "check": "catalog-overall-length-brep",
+            "domain": "geometry",
+            "expected": 42.738935427499996,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          }
+        }
+      }
+    },
+    {
+      "deformation": {
+        "expect_delta": {
+          "socket.cup_depth": -19
+        },
+        "held": [
+          "socket.bottom_fillet_radius",
+          "socket.closed_bottom",
+          "socket.flange_od",
+          "socket.flange_thickness",
+          "socket.mount_hole_bcd",
+          "socket.mount_hole_count",
+          "socket.mount_hole_diameter",
+          "socket.mount_hole_layout"
+        ],
+        "id": "1181ccc1-72ab-46e2-817a-5267eed0add2",
+        "introduced": [],
+        "linked": [],
+        "primary": "socket.cup_depth",
+        "retired": []
+      },
+      "family_id": "speaker_pole_mount_socket",
+      "id": "a2274967-4239-4d89-b78f-284118883e41",
+      "license": "license_scope_uncertain",
+      "reference_by_state": {
+        "nominal": "work/stage4/freeze-v1/reference/speaker_pole_mount_socket/95.step",
+        "variation": "work/stage4/freeze-v1/reference/speaker_pole_mount_socket/76.step"
+      },
+      "states": {
+        "nominal": {
+          "socket.bottom_fillet_radius": {
+            "check": "external-bottom-quarter-torus",
+            "domain": "geometry",
+            "expected": 3,
+            "source": "work/benchcad-source/benchcad-2-035f467-raw/designs/speaker_pole_mount_socket/part.py",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "socket.closed_bottom": {
+            "check": "bottom-face-continuity",
+            "domain": "geometry",
+            "expected": true,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.0,
+            "unit": "1"
+          },
+          "socket.cup_depth": {
+            "check": "axial-cavity-depth",
+            "domain": "geometry",
+            "expected": 95,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "socket.flange_od": {
+            "check": "flange-bbox-diameter",
+            "domain": "geometry",
+            "expected": 118.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "socket.flange_thickness": {
+            "check": "flange-axial-thickness",
+            "domain": "geometry",
+            "expected": 2.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "socket.mount_hole_bcd": {
+            "check": "mounting-hole-center-circle",
+            "domain": "geometry",
+            "expected": 82.6,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "socket.mount_hole_count": {
+            "check": "mounting-cylinder-count",
+            "domain": "geometry",
+            "expected": 4,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.0,
+            "unit": "1"
+          },
+          "socket.mount_hole_diameter": {
+            "check": "mounting-cylinder-diameter",
+            "domain": "geometry",
+            "expected": 6.6,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "socket.mount_hole_layout": {
+            "check": "cardinal-mount-axis-layout",
+            "domain": "geometry",
+            "expected": true,
+            "source": "work/benchcad-source/benchcad-2-035f467-raw/designs/speaker_pole_mount_socket/part.py",
+            "tolerance": 0,
+            "unit": "1"
+          }
+        },
+        "variation": {
+          "socket.bottom_fillet_radius": {
+            "check": "external-bottom-quarter-torus",
+            "domain": "geometry",
+            "expected": 3,
+            "source": "work/benchcad-source/benchcad-2-035f467-raw/designs/speaker_pole_mount_socket/part.py",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "socket.closed_bottom": {
+            "check": "bottom-face-continuity",
+            "domain": "geometry",
+            "expected": true,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.0,
+            "unit": "1"
+          },
+          "socket.cup_depth": {
+            "check": "axial-cavity-depth",
+            "domain": "geometry",
+            "expected": 76,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "socket.flange_od": {
+            "check": "flange-bbox-diameter",
+            "domain": "geometry",
+            "expected": 118.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "socket.flange_thickness": {
+            "check": "flange-axial-thickness",
+            "domain": "geometry",
+            "expected": 2.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "socket.mount_hole_bcd": {
+            "check": "mounting-hole-center-circle",
+            "domain": "geometry",
+            "expected": 82.6,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "socket.mount_hole_count": {
+            "check": "mounting-cylinder-count",
+            "domain": "geometry",
+            "expected": 4,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.0,
+            "unit": "1"
+          },
+          "socket.mount_hole_diameter": {
+            "check": "mounting-cylinder-diameter",
+            "domain": "geometry",
+            "expected": 6.6,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "socket.mount_hole_layout": {
+            "check": "cardinal-mount-axis-layout",
+            "domain": "geometry",
+            "expected": true,
+            "source": "work/benchcad-source/benchcad-2-035f467-raw/designs/speaker_pole_mount_socket/part.py",
+            "tolerance": 0,
+            "unit": "1"
+          }
+        }
+      }
+    },
+    {
+      "deformation": {
+        "expect_delta": {
+          "stop_bar.string_pitch": 0.09999999999999964
+        },
+        "held": [
+          "stop_bar.crest_height",
+          "stop_bar.crown_height",
+          "stop_bar.entry_depth",
+          "stop_bar.entry_diameter",
+          "stop_bar.overall_length",
+          "stop_bar.ramp_height",
+          "stop_bar.section_contours",
+          "stop_bar.section_width",
+          "stop_bar.shoulder_height",
+          "stop_bar.slot_width",
+          "stop_bar.slots_through",
+          "stop_bar.string_axis_elevation",
+          "stop_bar.string_count",
+          "stop_bar.strings_through",
+          "stop_bar.stud_span",
+          "stop_bar.web_diameter"
+        ],
+        "id": "ccedce4d-bc56-4310-b8f3-7a7f1fc31bc1",
+        "introduced": [],
+        "linked": [],
+        "primary": "stop_bar.string_pitch",
+        "retired": []
+      },
+      "family_id": "stop_bar_tailpiece",
+      "id": "ac7a3516-9222-4fc7-9975-9e229cb85aeb",
+      "license": "license_scope_uncertain",
+      "reference_by_state": {
+        "nominal": "work/stage4/freeze-v1/reference/stop_bar_tailpiece/10.3.step",
+        "variation": "work/stage4/freeze-v1/reference/stop_bar_tailpiece/10.4.step"
+      },
+      "states": {
+        "nominal": {
+          "stop_bar.crest_height": {
+            "check": "crest-height",
+            "domain": "geometry",
+            "expected": 12.75,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "stop_bar.crown_height": {
+            "check": "crown-height",
+            "domain": "geometry",
+            "expected": 12.20065937331,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.002,
+            "unit": "mm"
+          },
+          "stop_bar.entry_depth": {
+            "check": "entry-depth",
+            "domain": "geometry",
+            "expected": 4.5,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "stop_bar.entry_diameter": {
+            "check": "entry-diameter",
+            "domain": "geometry",
+            "expected": 5.1,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "stop_bar.overall_length": {
+            "check": "overall-length",
+            "domain": "geometry",
+            "expected": 102,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "stop_bar.ramp_height": {
+            "check": "ramp-height",
+            "domain": "geometry",
+            "expected": 9.220237620756,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.002,
+            "unit": "mm"
+          },
+          "stop_bar.section_contours": {
+            "check": "section-contours",
+            "domain": "geometry",
+            "expected": true,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0,
+            "unit": "1"
+          },
+          "stop_bar.section_width": {
+            "check": "section-width",
+            "domain": "geometry",
+            "expected": 18,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "stop_bar.shoulder_height": {
+            "check": "shoulder-height",
+            "domain": "geometry",
+            "expected": 7.043295881563,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.002,
+            "unit": "mm"
+          },
+          "stop_bar.slot_width": {
+            "check": "slot-width",
+            "domain": "geometry",
+            "expected": 8,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "stop_bar.slots_through": {
+            "check": "slots-through",
+            "domain": "geometry",
+            "expected": true,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0,
+            "unit": "1"
+          },
+          "stop_bar.string_axis_elevation": {
+            "check": "string-axis-elevation",
+            "domain": "geometry",
+            "expected": true,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0,
+            "unit": "1"
+          },
+          "stop_bar.string_count": {
+            "check": "string-count",
+            "domain": "geometry",
+            "expected": 6,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0,
+            "unit": "1"
+          },
+          "stop_bar.string_pitch": {
+            "check": "string-pitch",
+            "domain": "geometry",
+            "expected": 10.3,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "stop_bar.strings_through": {
+            "check": "strings-through",
+            "domain": "geometry",
+            "expected": true,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0,
+            "unit": "1"
+          },
+          "stop_bar.stud_span": {
+            "check": "stud-span",
+            "domain": "geometry",
+            "expected": 82,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "stop_bar.web_diameter": {
+            "check": "web-diameter",
+            "domain": "geometry",
+            "expected": 3,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          }
+        },
+        "variation": {
+          "stop_bar.crest_height": {
+            "check": "crest-height",
+            "domain": "geometry",
+            "expected": 12.75,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "stop_bar.crown_height": {
+            "check": "crown-height",
+            "domain": "geometry",
+            "expected": 12.20065937331,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.002,
+            "unit": "mm"
+          },
+          "stop_bar.entry_depth": {
+            "check": "entry-depth",
+            "domain": "geometry",
+            "expected": 4.5,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "stop_bar.entry_diameter": {
+            "check": "entry-diameter",
+            "domain": "geometry",
+            "expected": 5.1,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "stop_bar.overall_length": {
+            "check": "overall-length",
+            "domain": "geometry",
+            "expected": 102,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "stop_bar.ramp_height": {
+            "check": "ramp-height",
+            "domain": "geometry",
+            "expected": 9.220237620756,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.002,
+            "unit": "mm"
+          },
+          "stop_bar.section_contours": {
+            "check": "section-contours",
+            "domain": "geometry",
+            "expected": true,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0,
+            "unit": "1"
+          },
+          "stop_bar.section_width": {
+            "check": "section-width",
+            "domain": "geometry",
+            "expected": 18,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "stop_bar.shoulder_height": {
+            "check": "shoulder-height",
+            "domain": "geometry",
+            "expected": 7.043295881563,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.002,
+            "unit": "mm"
+          },
+          "stop_bar.slot_width": {
+            "check": "slot-width",
+            "domain": "geometry",
+            "expected": 8,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "stop_bar.slots_through": {
+            "check": "slots-through",
+            "domain": "geometry",
+            "expected": true,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0,
+            "unit": "1"
+          },
+          "stop_bar.string_axis_elevation": {
+            "check": "string-axis-elevation",
+            "domain": "geometry",
+            "expected": true,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0,
+            "unit": "1"
+          },
+          "stop_bar.string_count": {
+            "check": "string-count",
+            "domain": "geometry",
+            "expected": 6,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0,
+            "unit": "1"
+          },
+          "stop_bar.string_pitch": {
+            "check": "string-pitch",
+            "domain": "geometry",
+            "expected": 10.4,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "stop_bar.strings_through": {
+            "check": "strings-through",
+            "domain": "geometry",
+            "expected": true,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0,
+            "unit": "1"
+          },
+          "stop_bar.stud_span": {
+            "check": "stud-span",
+            "domain": "geometry",
+            "expected": 82,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "stop_bar.web_diameter": {
+            "check": "web-diameter",
+            "domain": "geometry",
+            "expected": 3,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          }
+        }
+      }
+    },
+    {
+      "deformation": {
+        "expect_delta": {
+          "socket.cup_depth": 19
+        },
+        "held": [
+          "socket.bottom_fillet_radius",
+          "socket.closed_bottom",
+          "socket.flange_od",
+          "socket.flange_thickness",
+          "socket.mount_hole_bcd",
+          "socket.mount_hole_count",
+          "socket.mount_hole_diameter",
+          "socket.mount_hole_layout"
+        ],
+        "id": "db0d0e0b-f3f7-4e7d-b244-abf1f79b6c9b",
+        "introduced": [],
+        "linked": [],
+        "primary": "socket.cup_depth",
+        "retired": []
+      },
+      "family_id": "speaker_pole_mount_socket",
+      "id": "b29da5bd-8a43-4bdb-9682-9de18792a4bf",
+      "license": "license_scope_uncertain",
+      "reference_by_state": {
+        "nominal": "work/stage4/freeze-v1/reference/speaker_pole_mount_socket/76.step",
+        "variation": "work/stage4/freeze-v1/reference/speaker_pole_mount_socket/95.step"
+      },
+      "states": {
+        "nominal": {
+          "socket.bottom_fillet_radius": {
+            "check": "external-bottom-quarter-torus",
+            "domain": "geometry",
+            "expected": 3,
+            "source": "work/benchcad-source/benchcad-2-035f467-raw/designs/speaker_pole_mount_socket/part.py",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "socket.closed_bottom": {
+            "check": "bottom-face-continuity",
+            "domain": "geometry",
+            "expected": true,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.0,
+            "unit": "1"
+          },
+          "socket.cup_depth": {
+            "check": "axial-cavity-depth",
+            "domain": "geometry",
+            "expected": 76,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "socket.flange_od": {
+            "check": "flange-bbox-diameter",
+            "domain": "geometry",
+            "expected": 118.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "socket.flange_thickness": {
+            "check": "flange-axial-thickness",
+            "domain": "geometry",
+            "expected": 2.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "socket.mount_hole_bcd": {
+            "check": "mounting-hole-center-circle",
+            "domain": "geometry",
+            "expected": 82.6,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "socket.mount_hole_count": {
+            "check": "mounting-cylinder-count",
+            "domain": "geometry",
+            "expected": 4,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.0,
+            "unit": "1"
+          },
+          "socket.mount_hole_diameter": {
+            "check": "mounting-cylinder-diameter",
+            "domain": "geometry",
+            "expected": 6.6,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "socket.mount_hole_layout": {
+            "check": "cardinal-mount-axis-layout",
+            "domain": "geometry",
+            "expected": true,
+            "source": "work/benchcad-source/benchcad-2-035f467-raw/designs/speaker_pole_mount_socket/part.py",
+            "tolerance": 0,
+            "unit": "1"
+          }
+        },
+        "variation": {
+          "socket.bottom_fillet_radius": {
+            "check": "external-bottom-quarter-torus",
+            "domain": "geometry",
+            "expected": 3,
+            "source": "work/benchcad-source/benchcad-2-035f467-raw/designs/speaker_pole_mount_socket/part.py",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "socket.closed_bottom": {
+            "check": "bottom-face-continuity",
+            "domain": "geometry",
+            "expected": true,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.0,
+            "unit": "1"
+          },
+          "socket.cup_depth": {
+            "check": "axial-cavity-depth",
+            "domain": "geometry",
+            "expected": 95,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "socket.flange_od": {
+            "check": "flange-bbox-diameter",
+            "domain": "geometry",
+            "expected": 118.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "socket.flange_thickness": {
+            "check": "flange-axial-thickness",
+            "domain": "geometry",
+            "expected": 2.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "socket.mount_hole_bcd": {
+            "check": "mounting-hole-center-circle",
+            "domain": "geometry",
+            "expected": 82.6,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "socket.mount_hole_count": {
+            "check": "mounting-cylinder-count",
+            "domain": "geometry",
+            "expected": 4,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.0,
+            "unit": "1"
+          },
+          "socket.mount_hole_diameter": {
+            "check": "mounting-cylinder-diameter",
+            "domain": "geometry",
+            "expected": 6.6,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "socket.mount_hole_layout": {
+            "check": "cardinal-mount-axis-layout",
+            "domain": "geometry",
+            "expected": true,
+            "source": "work/benchcad-source/benchcad-2-035f467-raw/designs/speaker_pole_mount_socket/part.py",
+            "tolerance": 0,
+            "unit": "1"
+          }
+        }
+      }
+    },
+    {
+      "deformation": {
+        "expect_delta": {
+          "clevis.pin_hole_axis_height": -12.0,
+          "clevis.total_length": -12.134703425099996
+        },
+        "held": [
+          "clevis.fork_gap",
+          "clevis.head_width",
+          "clevis.pin_hole_diameter"
+        ],
+        "id": "c0a91003-e320-4c63-869c-0fa2560d1341",
+        "introduced": [],
+        "linked": [
+          "clevis.pin_hole_axis_height"
+        ],
+        "primary": "clevis.total_length",
+        "retired": []
+      },
+      "family_id": "clevis_fork_head",
+      "id": "d9f5ebfe-9e9a-4664-8b97-638346f17606",
+      "license": "license_scope_uncertain",
+      "reference_by_state": {},
+      "states": {
+        "nominal": {
+          "clevis.fork_gap": {
+            "check": "parallel-fork-face-distance",
+            "domain": "geometry",
+            "expected": 6.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "clevis.head_width": {
+            "check": "head-bbox-width",
+            "domain": "geometry",
+            "expected": 12.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "clevis.pin_hole_axis_height": {
+            "check": "transverse-cylinder-axis",
+            "domain": "geometry",
+            "expected": 36.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "clevis.pin_hole_diameter": {
+            "check": "transverse-cylinder-diameter",
+            "domain": "geometry",
+            "expected": 6.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "clevis.total_length": {
+            "check": "catalog-overall-length-brep",
+            "domain": "geometry",
+            "expected": 42.738935427499996,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          }
+        },
+        "variation": {
+          "clevis.fork_gap": {
+            "check": "parallel-fork-face-distance",
+            "domain": "geometry",
+            "expected": 6.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "clevis.head_width": {
+            "check": "head-bbox-width",
+            "domain": "geometry",
+            "expected": 12.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "clevis.pin_hole_axis_height": {
+            "check": "transverse-cylinder-axis",
+            "domain": "geometry",
+            "expected": 24.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "clevis.pin_hole_diameter": {
+            "check": "transverse-cylinder-diameter",
+            "domain": "geometry",
+            "expected": 6.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "clevis.total_length": {
+            "check": "catalog-overall-length-brep",
+            "domain": "geometry",
+            "expected": 30.6042320024,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          }
+        }
+      }
+    },
+    {
+      "deformation": {
+        "expect_delta": {
+          "bore": 6,
+          "outer": 5,
+          "screw_length": -2
+        },
+        "held": [
+          "hole_count",
+          "primary_angle",
+          "primary_breakout",
+          "primary_center",
+          "primary_major_d",
+          "primary_minor_d",
+          "width"
+        ],
+        "id": "635efaad-39c9-4dc2-8d96-761c35073081",
+        "introduced": [],
+        "linked": [
+          "outer",
+          "screw_length"
+        ],
+        "primary": "bore",
+        "retired": []
+      },
+      "family_id": "set_screw_shaft_collar",
+      "id": "eacf77f8-5b51-42ae-94c2-7225fb2918d9",
+      "license": "license_scope_uncertain",
+      "reference_by_state": {},
+      "states": {
+        "nominal": {
+          "bore": {
+            "check": "axial-cylinders",
+            "domain": "geometry",
+            "expected": 24,
+            "source": "src/schema/set_screw_shaft_collar.py",
+            "tolerance": 1e-05,
+            "unit": "mm"
+          },
+          "hole_count": {
+            "check": "radial-axis-count",
+            "domain": "geometry",
+            "expected": 1,
+            "source": "agent-work/typed-cad-ir/IR-001-v0/mapping.md",
+            "tolerance": 0,
+            "unit": "1"
+          },
+          "outer": {
+            "check": "axial-cylinders",
+            "domain": "geometry",
+            "expected": 40,
+            "source": "src/schema/set_screw_shaft_collar.py",
+            "tolerance": 1e-05,
+            "unit": "mm"
+          },
+          "primary_angle": {
+            "check": "radial-axis-angle",
+            "domain": "geometry",
+            "expected": 0,
+            "source": "agent-work/typed-cad-ir/IR-001-v0/mapping.md",
+            "tolerance": 1e-05,
+            "unit": "deg"
+          },
+          "primary_breakout": {
+            "check": "radial-segment-void",
+            "domain": "geometry",
+            "expected": true,
+            "source": "agent-work/typed-cad-ir/IR-001-v0/mapping.md",
+            "tolerance": 0,
+            "unit": "1"
+          },
+          "primary_center": {
+            "check": "radial-axis-height",
+            "domain": "geometry",
+            "expected": 8.0,
+            "source": "agent-work/typed-cad-ir/IR-001-v0/mapping.md",
+            "tolerance": 1e-05,
+            "unit": "mm"
+          },
+          "primary_major_d": {
+            "check": "ring-major-diameter",
+            "domain": "geometry",
+            "expected": 8,
+            "source": "agent-work/typed-cad-ir/IR-001-v0/mapping.md",
+            "tolerance": 1e-05,
+            "unit": "mm"
+          },
+          "primary_minor_d": {
+            "check": "ring-minor-diameter",
+            "domain": "geometry",
+            "expected": 6.64675,
+            "source": "agent-work/typed-cad-ir/IR-001-v0/mapping.md",
+            "tolerance": 1e-05,
+            "unit": "mm"
+          },
+          "screw_length": {
+            "check": "catalog-parameter",
+            "domain": "catalog",
+            "expected": 12,
+            "source": "src/schema/set_screw_shaft_collar.py",
+            "tolerance": 0,
+            "unit": "mm"
+          },
+          "width": {
+            "check": "bbox-z-range",
+            "domain": "geometry",
+            "expected": 16,
+            "source": "src/schema/set_screw_shaft_collar.py",
+            "tolerance": 1e-05,
+            "unit": "mm"
+          }
+        },
+        "variation": {
+          "bore": {
+            "check": "axial-cylinders",
+            "domain": "geometry",
+            "expected": 30,
+            "source": "src/schema/set_screw_shaft_collar.py",
+            "tolerance": 1e-05,
+            "unit": "mm"
+          },
+          "hole_count": {
+            "check": "radial-axis-count",
+            "domain": "geometry",
+            "expected": 1,
+            "source": "agent-work/typed-cad-ir/IR-001-v0/mapping.md",
+            "tolerance": 0,
+            "unit": "1"
+          },
+          "outer": {
+            "check": "axial-cylinders",
+            "domain": "geometry",
+            "expected": 45,
+            "source": "src/schema/set_screw_shaft_collar.py",
+            "tolerance": 1e-05,
+            "unit": "mm"
+          },
+          "primary_angle": {
+            "check": "radial-axis-angle",
+            "domain": "geometry",
+            "expected": 0,
+            "source": "agent-work/typed-cad-ir/IR-001-v0/mapping.md",
+            "tolerance": 1e-05,
+            "unit": "deg"
+          },
+          "primary_breakout": {
+            "check": "radial-segment-void",
+            "domain": "geometry",
+            "expected": true,
+            "source": "agent-work/typed-cad-ir/IR-001-v0/mapping.md",
+            "tolerance": 0,
+            "unit": "1"
+          },
+          "primary_center": {
+            "check": "radial-axis-height",
+            "domain": "geometry",
+            "expected": 8.0,
+            "source": "agent-work/typed-cad-ir/IR-001-v0/mapping.md",
+            "tolerance": 1e-05,
+            "unit": "mm"
+          },
+          "primary_major_d": {
+            "check": "ring-major-diameter",
+            "domain": "geometry",
+            "expected": 8,
+            "source": "agent-work/typed-cad-ir/IR-001-v0/mapping.md",
+            "tolerance": 1e-05,
+            "unit": "mm"
+          },
+          "primary_minor_d": {
+            "check": "ring-minor-diameter",
+            "domain": "geometry",
+            "expected": 6.64675,
+            "source": "agent-work/typed-cad-ir/IR-001-v0/mapping.md",
+            "tolerance": 1e-05,
+            "unit": "mm"
+          },
+          "screw_length": {
+            "check": "catalog-parameter",
+            "domain": "catalog",
+            "expected": 10,
+            "source": "src/schema/set_screw_shaft_collar.py",
+            "tolerance": 0,
+            "unit": "mm"
+          },
+          "width": {
+            "check": "bbox-z-range",
+            "domain": "geometry",
+            "expected": 16,
+            "source": "src/schema/set_screw_shaft_collar.py",
+            "tolerance": 1e-05,
+            "unit": "mm"
+          }
+        }
+      }
+    },
+    {
+      "deformation": {
+        "expect_delta": {
+          "stop_bar.string_pitch": -0.09999999999999964
+        },
+        "held": [
+          "stop_bar.crest_height",
+          "stop_bar.crown_height",
+          "stop_bar.entry_depth",
+          "stop_bar.entry_diameter",
+          "stop_bar.overall_length",
+          "stop_bar.ramp_height",
+          "stop_bar.section_contours",
+          "stop_bar.section_width",
+          "stop_bar.shoulder_height",
+          "stop_bar.slot_width",
+          "stop_bar.slots_through",
+          "stop_bar.string_axis_elevation",
+          "stop_bar.string_count",
+          "stop_bar.strings_through",
+          "stop_bar.stud_span",
+          "stop_bar.web_diameter"
+        ],
+        "id": "19cead4a-16e4-4ac3-8258-70c4a37a5319",
+        "introduced": [],
+        "linked": [],
+        "primary": "stop_bar.string_pitch",
+        "retired": []
+      },
+      "family_id": "stop_bar_tailpiece",
+      "id": "f5dfc2dd-a044-4bf6-a79b-ea32d519ace3",
+      "license": "license_scope_uncertain",
+      "reference_by_state": {
+        "nominal": "work/stage4/freeze-v1/reference/stop_bar_tailpiece/10.4.step",
+        "variation": "work/stage4/freeze-v1/reference/stop_bar_tailpiece/10.3.step"
+      },
+      "states": {
+        "nominal": {
+          "stop_bar.crest_height": {
+            "check": "crest-height",
+            "domain": "geometry",
+            "expected": 12.75,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "stop_bar.crown_height": {
+            "check": "crown-height",
+            "domain": "geometry",
+            "expected": 12.20065937331,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.002,
+            "unit": "mm"
+          },
+          "stop_bar.entry_depth": {
+            "check": "entry-depth",
+            "domain": "geometry",
+            "expected": 4.5,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "stop_bar.entry_diameter": {
+            "check": "entry-diameter",
+            "domain": "geometry",
+            "expected": 5.1,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "stop_bar.overall_length": {
+            "check": "overall-length",
+            "domain": "geometry",
+            "expected": 102,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "stop_bar.ramp_height": {
+            "check": "ramp-height",
+            "domain": "geometry",
+            "expected": 9.220237620756,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.002,
+            "unit": "mm"
+          },
+          "stop_bar.section_contours": {
+            "check": "section-contours",
+            "domain": "geometry",
+            "expected": true,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0,
+            "unit": "1"
+          },
+          "stop_bar.section_width": {
+            "check": "section-width",
+            "domain": "geometry",
+            "expected": 18,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "stop_bar.shoulder_height": {
+            "check": "shoulder-height",
+            "domain": "geometry",
+            "expected": 7.043295881563,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.002,
+            "unit": "mm"
+          },
+          "stop_bar.slot_width": {
+            "check": "slot-width",
+            "domain": "geometry",
+            "expected": 8,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "stop_bar.slots_through": {
+            "check": "slots-through",
+            "domain": "geometry",
+            "expected": true,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0,
+            "unit": "1"
+          },
+          "stop_bar.string_axis_elevation": {
+            "check": "string-axis-elevation",
+            "domain": "geometry",
+            "expected": true,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0,
+            "unit": "1"
+          },
+          "stop_bar.string_count": {
+            "check": "string-count",
+            "domain": "geometry",
+            "expected": 6,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0,
+            "unit": "1"
+          },
+          "stop_bar.string_pitch": {
+            "check": "string-pitch",
+            "domain": "geometry",
+            "expected": 10.4,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "stop_bar.strings_through": {
+            "check": "strings-through",
+            "domain": "geometry",
+            "expected": true,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0,
+            "unit": "1"
+          },
+          "stop_bar.stud_span": {
+            "check": "stud-span",
+            "domain": "geometry",
+            "expected": 82,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "stop_bar.web_diameter": {
+            "check": "web-diameter",
+            "domain": "geometry",
+            "expected": 3,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          }
+        },
+        "variation": {
+          "stop_bar.crest_height": {
+            "check": "crest-height",
+            "domain": "geometry",
+            "expected": 12.75,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "stop_bar.crown_height": {
+            "check": "crown-height",
+            "domain": "geometry",
+            "expected": 12.20065937331,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.002,
+            "unit": "mm"
+          },
+          "stop_bar.entry_depth": {
+            "check": "entry-depth",
+            "domain": "geometry",
+            "expected": 4.5,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "stop_bar.entry_diameter": {
+            "check": "entry-diameter",
+            "domain": "geometry",
+            "expected": 5.1,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "stop_bar.overall_length": {
+            "check": "overall-length",
+            "domain": "geometry",
+            "expected": 102,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "stop_bar.ramp_height": {
+            "check": "ramp-height",
+            "domain": "geometry",
+            "expected": 9.220237620756,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.002,
+            "unit": "mm"
+          },
+          "stop_bar.section_contours": {
+            "check": "section-contours",
+            "domain": "geometry",
+            "expected": true,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0,
+            "unit": "1"
+          },
+          "stop_bar.section_width": {
+            "check": "section-width",
+            "domain": "geometry",
+            "expected": 18,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "stop_bar.shoulder_height": {
+            "check": "shoulder-height",
+            "domain": "geometry",
+            "expected": 7.043295881563,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.002,
+            "unit": "mm"
+          },
+          "stop_bar.slot_width": {
+            "check": "slot-width",
+            "domain": "geometry",
+            "expected": 8,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "stop_bar.slots_through": {
+            "check": "slots-through",
+            "domain": "geometry",
+            "expected": true,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0,
+            "unit": "1"
+          },
+          "stop_bar.string_axis_elevation": {
+            "check": "string-axis-elevation",
+            "domain": "geometry",
+            "expected": true,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0,
+            "unit": "1"
+          },
+          "stop_bar.string_count": {
+            "check": "string-count",
+            "domain": "geometry",
+            "expected": 6,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0,
+            "unit": "1"
+          },
+          "stop_bar.string_pitch": {
+            "check": "string-pitch",
+            "domain": "geometry",
+            "expected": 10.3,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "stop_bar.strings_through": {
+            "check": "strings-through",
+            "domain": "geometry",
+            "expected": true,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0,
+            "unit": "1"
+          },
+          "stop_bar.stud_span": {
+            "check": "stud-span",
+            "domain": "geometry",
+            "expected": 82,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "stop_bar.web_diameter": {
+            "check": "web-diameter",
+            "domain": "geometry",
+            "expected": 3,
+            "source": "agent-work/data/PHASE-3/stop-bar-requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          }
+        }
+      }
+    },
+    {
+      "deformation": {
+        "expect_delta": {
+          "socket.cup_depth": 19
+        },
+        "held": [
+          "socket.bottom_fillet_radius",
+          "socket.closed_bottom",
+          "socket.flange_od",
+          "socket.flange_thickness",
+          "socket.mount_hole_bcd",
+          "socket.mount_hole_count",
+          "socket.mount_hole_diameter",
+          "socket.mount_hole_layout"
+        ],
+        "id": "9aacc450-1acf-4ed1-bef5-1b2e9a33b722",
+        "introduced": [],
+        "linked": [],
+        "primary": "socket.cup_depth",
+        "retired": []
+      },
+      "family_id": "speaker_pole_mount_socket",
+      "id": "fc93c4a8-a5b5-425d-b102-eed3fdf63f15",
+      "license": "license_scope_uncertain",
+      "reference_by_state": {
+        "nominal": "work/stage4/freeze-v1/reference/speaker_pole_mount_socket/76.step",
+        "variation": "work/stage4/freeze-v1/reference/speaker_pole_mount_socket/95.step"
+      },
+      "states": {
+        "nominal": {
+          "socket.bottom_fillet_radius": {
+            "check": "external-bottom-quarter-torus",
+            "domain": "geometry",
+            "expected": 3,
+            "source": "work/benchcad-source/benchcad-2-035f467-raw/designs/speaker_pole_mount_socket/part.py",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "socket.closed_bottom": {
+            "check": "bottom-face-continuity",
+            "domain": "geometry",
+            "expected": true,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.0,
+            "unit": "1"
+          },
+          "socket.cup_depth": {
+            "check": "axial-cavity-depth",
+            "domain": "geometry",
+            "expected": 76,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "socket.flange_od": {
+            "check": "flange-bbox-diameter",
+            "domain": "geometry",
+            "expected": 118.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "socket.flange_thickness": {
+            "check": "flange-axial-thickness",
+            "domain": "geometry",
+            "expected": 2.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "socket.mount_hole_bcd": {
+            "check": "mounting-hole-center-circle",
+            "domain": "geometry",
+            "expected": 82.6,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "socket.mount_hole_count": {
+            "check": "mounting-cylinder-count",
+            "domain": "geometry",
+            "expected": 4,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.0,
+            "unit": "1"
+          },
+          "socket.mount_hole_diameter": {
+            "check": "mounting-cylinder-diameter",
+            "domain": "geometry",
+            "expected": 6.6,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "socket.mount_hole_layout": {
+            "check": "cardinal-mount-axis-layout",
+            "domain": "geometry",
+            "expected": true,
+            "source": "work/benchcad-source/benchcad-2-035f467-raw/designs/speaker_pole_mount_socket/part.py",
+            "tolerance": 0,
+            "unit": "1"
+          }
+        },
+        "variation": {
+          "socket.bottom_fillet_radius": {
+            "check": "external-bottom-quarter-torus",
+            "domain": "geometry",
+            "expected": 3,
+            "source": "work/benchcad-source/benchcad-2-035f467-raw/designs/speaker_pole_mount_socket/part.py",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "socket.closed_bottom": {
+            "check": "bottom-face-continuity",
+            "domain": "geometry",
+            "expected": true,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.0,
+            "unit": "1"
+          },
+          "socket.cup_depth": {
+            "check": "axial-cavity-depth",
+            "domain": "geometry",
+            "expected": 95,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "socket.flange_od": {
+            "check": "flange-bbox-diameter",
+            "domain": "geometry",
+            "expected": 118.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "socket.flange_thickness": {
+            "check": "flange-axial-thickness",
+            "domain": "geometry",
+            "expected": 2.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "socket.mount_hole_bcd": {
+            "check": "mounting-hole-center-circle",
+            "domain": "geometry",
+            "expected": 82.6,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "socket.mount_hole_count": {
+            "check": "mounting-cylinder-count",
+            "domain": "geometry",
+            "expected": 4,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.0,
+            "unit": "1"
+          },
+          "socket.mount_hole_diameter": {
+            "check": "mounting-cylinder-diameter",
+            "domain": "geometry",
+            "expected": 6.6,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "socket.mount_hole_layout": {
+            "check": "cardinal-mount-axis-layout",
+            "domain": "geometry",
+            "expected": true,
+            "source": "work/benchcad-source/benchcad-2-035f467-raw/designs/speaker_pole_mount_socket/part.py",
+            "tolerance": 0,
+            "unit": "1"
+          }
+        }
+      }
+    },
+    {
+      "deformation": {
+        "expect_delta": {
+          "rail.length": -50,
+          "rail.slot_count": -2
+        },
+        "held": [
+          "rail.height",
+          "rail.slot_length",
+          "rail.slot_pitch",
+          "rail.slot_width",
+          "rail.thickness",
+          "rail.width"
+        ],
+        "id": "22d44a93-dc56-4c80-a34f-1c758e09446a",
+        "introduced": [],
+        "linked": [
+          "rail.slot_count"
+        ],
+        "primary": "rail.length",
+        "retired": []
+      },
+      "family_id": "slotted_din_rail_th35_7_5",
+      "id": "fd87e011-d643-4361-9ee2-aac515943471",
+      "license": "license_scope_uncertain",
+      "reference_by_state": {},
+      "states": {
+        "nominal": {
+          "rail.height": {
+            "check": "bbox-profile-height",
+            "domain": "geometry",
+            "expected": 7.5,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "rail.length": {
+            "check": "bbox-long-axis",
+            "domain": "geometry",
+            "expected": 100,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "rail.slot_count": {
+            "check": "through-slot-count",
+            "domain": "geometry",
+            "expected": 4,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.0,
+            "unit": "1"
+          },
+          "rail.slot_length": {
+            "check": "slot-profile-length",
+            "domain": "geometry",
+            "expected": 18.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "rail.slot_pitch": {
+            "check": "slot-center-spacing",
+            "domain": "geometry",
+            "expected": 25.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "rail.slot_width": {
+            "check": "slot-profile-width",
+            "domain": "geometry",
+            "expected": 6.3,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "rail.thickness": {
+            "check": "sheet-wall-distance",
+            "domain": "geometry",
+            "expected": 1.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "rail.width": {
+            "check": "bbox-profile-width",
+            "domain": "geometry",
+            "expected": 35.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          }
+        },
+        "variation": {
+          "rail.height": {
+            "check": "bbox-profile-height",
+            "domain": "geometry",
+            "expected": 7.5,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "rail.length": {
+            "check": "bbox-long-axis",
+            "domain": "geometry",
+            "expected": 50,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "rail.slot_count": {
+            "check": "through-slot-count",
+            "domain": "geometry",
+            "expected": 2,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.0,
+            "unit": "1"
+          },
+          "rail.slot_length": {
+            "check": "slot-profile-length",
+            "domain": "geometry",
+            "expected": 18.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "rail.slot_pitch": {
+            "check": "slot-center-spacing",
+            "domain": "geometry",
+            "expected": 25.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "rail.slot_width": {
+            "check": "slot-profile-width",
+            "domain": "geometry",
+            "expected": 6.3,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "rail.thickness": {
+            "check": "sheet-wall-distance",
+            "domain": "geometry",
+            "expected": 1.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          },
+          "rail.width": {
+            "check": "bbox-profile-width",
+            "domain": "geometry",
+            "expected": 35.0,
+            "source": "agent-work/data/PHASE-3/requirements-v1.json",
+            "tolerance": 0.001,
+            "unit": "mm"
+          }
+        }
+      }
+    }
+  ],
+  "version": "phase4.requirements.v1"
+}

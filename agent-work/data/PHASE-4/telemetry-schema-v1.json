@@ -1,0 +1,515 @@
+{
+  "$defs": {
+    "artifact": {
+      "additionalProperties": false,
+      "properties": {
+        "bytes": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "path": {
+          "pattern": "^(?!.*(?:^|/)\\.{1,2}(?:/|$))[-A-Za-z0-9_.]+(?:/[-A-Za-z0-9_.]+)*$",
+          "type": "string"
+        },
+        "role": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "role",
+        "path",
+        "sha256",
+        "bytes"
+      ],
+      "type": "object"
+    },
+    "binding": {
+      "additionalProperties": false,
+      "properties": {
+        "dependency_ids": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "mutability": {
+          "enum": [
+            "locked",
+            "editable"
+          ]
+        },
+        "node_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "role": {
+          "enum": [
+            "realizes",
+            "supports"
+          ]
+        },
+        "target": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "node_id",
+        "target",
+        "role",
+        "mutability",
+        "dependency_ids"
+      ],
+      "type": "object"
+    },
+    "counts": {
+      "additionalProperties": false,
+      "properties": {
+        "measurements": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "native_builds": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "reference_builds": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "step_exports": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "step_imports": {
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "native_builds",
+        "reference_builds",
+        "measurements",
+        "step_exports",
+        "step_imports"
+      ],
+      "type": "object"
+    },
+    "event": {
+      "additionalProperties": false,
+      "properties": {
+        "attempt": {
+          "const": 1
+        },
+        "bindings": {
+          "items": {
+            "$ref": "#/$defs/binding"
+          },
+          "type": "array"
+        },
+        "condition": {
+          "enum": [
+            "A",
+            "AB",
+            "ABC",
+            "RULE"
+          ]
+        },
+        "counts": {
+          "$ref": "#/$defs/counts"
+        },
+        "deformation_id": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "elapsed_ns": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "environment_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "evidence_id": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "external": {
+          "$ref": "#/$defs/external"
+        },
+        "family_id": {
+          "enum": [
+            "set_screw_shaft_collar",
+            "slotted_din_rail_th35_7_5",
+            "clevis_fork_head",
+            "speaker_pole_mount_socket",
+            "stop_bar_tailpiece"
+          ]
+        },
+        "inputs": {
+          "items": {
+            "$ref": "#/$defs/artifact"
+          },
+          "type": "array"
+        },
+        "method_version": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "outputs": {
+          "items": {
+            "$ref": "#/$defs/artifact"
+          },
+          "type": "array"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "requirement_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "run_id": {
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+          "type": "string"
+        },
+        "sample_id": {
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "phase4.telemetry.v1"
+        },
+        "stage": {
+          "enum": [
+            "plan",
+            "input_validation",
+            "rules",
+            "build",
+            "native",
+            "step_export",
+            "step_readback",
+            "measurement",
+            "deformation",
+            "terminal"
+          ]
+        },
+        "status": {
+          "enum": [
+            "planned",
+            "running",
+            "pass",
+            "fail",
+            "rejected",
+            "timeout",
+            "blocked",
+            "unverifiable",
+            "not_run"
+          ]
+        },
+        "wall_time": {
+          "format": "date-time",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema_version",
+        "run_id",
+        "sample_id",
+        "family_id",
+        "condition",
+        "requirement_id",
+        "deformation_id",
+        "evidence_id",
+        "attempt",
+        "stage",
+        "wall_time",
+        "elapsed_ns",
+        "status",
+        "reason",
+        "method_version",
+        "bindings",
+        "environment_sha256",
+        "inputs",
+        "outputs",
+        "counts",
+        "external"
+      ],
+      "type": "object"
+    },
+    "external": {
+      "additionalProperties": false,
+      "properties": {
+        "cost": {
+          "const": 0
+        },
+        "http_requests": {
+          "const": 0
+        },
+        "input_tokens": {
+          "const": 0
+        },
+        "model_calls": {
+          "const": 0
+        },
+        "output_tokens": {
+          "const": 0
+        }
+      },
+      "required": [
+        "http_requests",
+        "model_calls",
+        "input_tokens",
+        "output_tokens",
+        "cost"
+      ],
+      "type": "object"
+    },
+    "summary": {
+      "additionalProperties": false,
+      "properties": {
+        "counts": {
+          "$ref": "#/$defs/counts"
+        },
+        "environment_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "events_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "external": {
+          "$ref": "#/$defs/external"
+        },
+        "groups": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "condition": {
+                "enum": [
+                  "A",
+                  "AB",
+                  "ABC",
+                  "RULE"
+                ]
+              },
+              "elapsed_ns": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "family_id": {
+                "enum": [
+                  "set_screw_shaft_collar",
+                  "slotted_din_rail_th35_7_5",
+                  "clevis_fork_head",
+                  "speaker_pole_mount_socket",
+                  "stop_bar_tailpiece",
+                  "all"
+                ]
+              },
+              "physical_counts": {
+                "$ref": "#/$defs/counts"
+              },
+              "planned": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "terminal_counts": {
+                "additionalProperties": false,
+                "properties": {
+                  "blocked": {
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "fail": {
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "not_run": {
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "pass": {
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "rejected": {
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "timeout": {
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "unverifiable": {
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "pass",
+                  "fail",
+                  "rejected",
+                  "timeout",
+                  "blocked",
+                  "unverifiable",
+                  "not_run"
+                ],
+                "type": "object"
+              }
+            },
+            "required": [
+              "family_id",
+              "condition",
+              "planned",
+              "terminal_counts",
+              "physical_counts",
+              "elapsed_ns"
+            ],
+            "type": "object"
+          },
+          "maxItems": 24,
+          "minItems": 24,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "manifest_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "run_id": {
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "phase4.summary.v1"
+        },
+        "slots": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "condition": {
+                "enum": [
+                  "A",
+                  "AB",
+                  "ABC",
+                  "RULE"
+                ]
+              },
+              "elapsed_ns": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "physical_evidence_ids": {
+                "items": {
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+                  "type": "string"
+                },
+                "type": "array",
+                "uniqueItems": true
+              },
+              "reason": {
+                "anyOf": [
+                  {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "sample_id": {
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+                "type": "string"
+              },
+              "status": {
+                "enum": [
+                  "pass",
+                  "fail",
+                  "rejected",
+                  "timeout",
+                  "blocked",
+                  "unverifiable",
+                  "not_run"
+                ]
+              }
+            },
+            "required": [
+              "sample_id",
+              "condition",
+              "status",
+              "reason",
+              "elapsed_ns",
+              "physical_evidence_ids"
+            ],
+            "type": "object"
+          },
+          "maxItems": 80,
+          "minItems": 80,
+          "type": "array",
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "schema_version",
+        "run_id",
+        "events_sha256",
+        "manifest_sha256",
+        "environment_sha256",
+        "slots",
+        "groups",
+        "counts",
+        "external"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "urn:cadv2:phase4:telemetry:v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/event"
+    },
+    {
+      "$ref": "#/$defs/summary"
+    }
+  ]
+}
